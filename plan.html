@@ -224,6 +224,24 @@ input[type=text]:focus,input[type=number]:focus,input[type=time]:focus,select:fo
 .pend-chip{border:1px solid transparent;border-left:4px solid var(--c);background:var(--surface);padding:5px 11px;font-weight:600;font-size:.85rem;touch-action:none;cursor:grab;border-radius:8px}
 .pend-chip.sel{border-color:var(--accent);border-left-color:var(--c)}
 .pend-del{border:0;background:none;color:var(--bad);text-decoration:underline;font-size:.78rem;padding:0}
+/* 블록 직접 만들기 */
+.maker{border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin:12px 0 10px;background:var(--surface)}
+.mk-head{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px;margin-bottom:8px}
+.mk-head h4{margin:0;font-size:.95rem}
+.mk-head .muted{font-size:.8rem}
+.mk-row{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px}
+.mk-sw{width:10px;height:30px;border-radius:4px;background:var(--line)}
+.mk-row select{min-width:120px}
+.mk-len{display:inline-flex;align-items:center;gap:4px}
+.mk-len button{width:30px;height:30px;border:1px solid var(--line);border-radius:8px;background:var(--surface);font-size:1rem;line-height:1}
+.mk-len input{width:64px;text-align:center}
+.mk-len .u{font-size:.85rem;color:var(--muted)}
+.mk-quick{display:inline-flex;gap:6px}
+.mk-quick button{border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:4px 10px;font-size:.8rem}
+.pend.mine{border-color:var(--line);background:#F7F7F7}
+.pend.mine p b{color:var(--ink)}
+.pend-chip.mine{border-style:dashed;border-color:var(--line);border-left:4px solid var(--c)}
+.blk.mine b::before{content:"✎ ";font-weight:500;opacity:.7}
 .tt .day.placing{cursor:copy}
 .legend{display:flex;flex-wrap:wrap;gap:6px 16px;margin-top:14px;font-size:.83rem}
 .legend span{display:inline-flex;align-items:center;gap:6px}
@@ -329,7 +347,7 @@ input[type=text]:focus,input[type=number]:focus,input[type=time]:focus,select:fo
   .hero{background:none;color:var(--ink);padding:0}
   .hero::before,.hero::after,.eyebrow,.brand p{display:none}
   .logo{color:var(--ink)}
-  .top .dday-wrap,.tabs,.tasks,.sheet-head .tools,.week-bar .btn,.go,.notes,.hint,.pend{display:none !important}
+  .top .dday-wrap,.tabs,.tasks,.sheet-head .tools,.week-bar .btn,.go,.notes,.hint,.pend,.maker{display:none !important}
   .panel{border:0;padding:0}
   .layout{display:block}
   .panel:not(#p-week){display:none !important}
@@ -707,10 +725,24 @@ body{background-image:none!important}
             </div>
           </div>
         </section>
+        <div class="maker" id="maker" role="group" aria-labelledby="mkH">
+          <div class="mk-head"><h4 id="mkH">블록 직접 만들기</h4><span class="muted">과목과 시간을 정해 블록을 만든 뒤, 끌어서 시간표에 놓으세요.</span></div>
+          <div class="mk-row">
+            <span class="mk-sw" id="mkSw"></span>
+            <select id="mkSub" aria-label="블록 과목"></select>
+            <div class="mk-len">
+              <button type="button" data-mk="-10" aria-label="10분 줄이기">−</button>
+              <input type="number" id="mkLen" value="50" min="10" max="300" step="10" inputmode="numeric" aria-label="블록 길이(분)"><span class="u">분</span>
+              <button type="button" data-mk="10" aria-label="10분 늘리기">+</button>
+            </div>
+            <span class="mk-quick"><button type="button" data-mkq="30">30분</button><button type="button" data-mkq="50">50분</button><button type="button" data-mkq="90">1시간 30분</button></span>
+            <button type="button" class="btn primary" id="mkAdd">블록 만들기</button>
+          </div>
+        </div>
         <ul class="notes" id="notes"></ul>
         <div id="sheet"></div>
         <div class="legend" id="legend"></div>
-        <p class="hint" id="sheetHint" style="margin-top:10px">블록을 누르면 펼쳐져서 그 시간에 할 일을 적고 체크할 수 있어요. 빠르게 두 번 누르면 지우기 막대가 떠요. 블록을 끌어서 같은 과목 블록 위에 놓으면 합쳐지고, 빈 칸에 놓으면 그리로 옮겨지고, 블록 사이에 놓으면 뒤 블록을 밀어 끼워 넣어요(끄는 동안 연하게 미리 보여요). 꽉 찬 칸에 놓으면 다른 블록을 빼고 넣을지 물어봐요. 빠진 시간은 ‘남은 시간’에 모여서, 지우거나 다른 곳에 놓을 수 있어요.</p>
+        <p class="hint" id="sheetHint" style="margin-top:10px">블록을 누르면 펼쳐져서 그 시간에 할 일을 적고 체크할 수 있어요. 빠르게 두 번 누르면 지우기 막대가 떠요. 블록을 끌어서 같은 과목 블록 위에 놓으면 합쳐지고, 빈 칸에 놓으면 그리로 옮겨지고, 블록 사이에 놓으면 뒤 블록을 밀어 끼워 넣어요(끄는 동안 연하게 미리 보여요). 꽉 찬 칸에 놓으면 다른 블록을 빼고 넣을지 물어봐요. 빠진 시간은 ‘남은 시간’에 모여서, 지우거나 다른 곳에 놓을 수 있어요. ‘블록 직접 만들기’로 만든 블록(✎)은 다시 배분해도 그 자리에 남고, 그 시간만큼 빼고 나머지를 배분해요.</p>
       </div>
     </div>
   </section>
@@ -790,7 +822,7 @@ body{background-image:none!important}
    사용자 데이터(localStorage)는 STORE_KEY 아래에 따로 있어서
    파일을 새 버전으로 바꿔도 그대로 남는다.
    ========================================================= */
-const APP_VERSION = "1.6.1";
+const APP_VERSION = "1.7.0";
 const SCHOOL_DATA = {
   version: "2026-02-25",
   source: "동탄국제고 홈페이지 ‘2026학년도 학사일정 안내’(2026. 2. 25. 게시)",
@@ -928,8 +960,24 @@ function migrate(s){
     if(s.settings.useLate===undefined) s.settings.useLate=false;
   }
   s.notes = s.notes||{}; s.subLearn = s.subLearn||{}; s.subLearnN = s.subLearnN||0;
+  ensureExtraSessions(s);
   s.schema = SCHEMA;
   return s;
+}
+// 아침 자습·연등 칸이 저장된 자습 칸에 빠져 있으면(예전 기록·직접 고친 칸) 다시 넣어 둔다.
+// 체크를 켰는데 칸이 없어서 '자습 가능' 시간이 늘지 않던 문제를 막는다.
+function ensureExtraSessions(st){
+  const set=st.settings; if(!set || !set.sessions) return;
+  for(let d=1; d<=5; d++){
+    const arr=set.sessions[d]; if(!Array.isArray(arr) || !arr.length) continue;
+    arr.forEach(x=>{ if(x.added) return;
+      if(x.s==="06:30" && x.e==="07:30"){ x.kind="morning"; x.reserve=false; }
+      if((x.s==="24:00" && x.e==="25:30") || (x.s==="00:00" && x.e==="01:30")){ x.kind="late"; x.s="24:00"; x.e="25:30"; } });
+    const has = (s,e) => arr.some(x=>x.s===s && x.e===e);
+    if(!arr.some(x=>x.kind==="morning") && !has("06:30","07:30")) arr.push({s:"06:30",e:"07:30",label:"아침 자습",kind:"morning"});
+    if(!arr.some(x=>x.kind==="late") && !has("24:00","25:30")) arr.push({s:"24:00",e:"25:30",label:"연등",kind:"late"});
+    arr.sort((a,b)=>a.s.localeCompare(b.s));
+  }
 }
 let memoryOnly = false;
 function load(){
@@ -1081,13 +1129,14 @@ function studyDays(){
     const offSessions = [];
     const useBase = base.filter(x=>{ const o = blockedBy ? "hol" : slotOff(d,x); if(o){ offSessions.push({s:toMin(x.s),e:toMin(x.e),label:x.label||"",why:o}); return false; } return true; });
     const raw = useBase.concat(extra.filter(x=>x.wd===d))
-      .map(x=>({s:toMin(x.s), e:toMin(x.e), label:x.label||"", reserve:!!x.reserve}))
+      .map(x=>({s:toMin(x.s), e:toMin(x.e), label:x.label||"", reserve:!!x.reserve, extra:x.kind==="morning"||x.kind==="late"}))
       .filter(x=>x.e>x.s).sort((a,b)=>a.s-b.s);
     const sessions=[];   // 겹치는 시간대는 하나로 합친다 (붙어 있기만 한 칸은 따로 둔다)
-    raw.forEach(x=>{ const l=sessions[sessions.length-1]; if(l && x.s<l.e){ l.e=Math.max(l.e,x.e); l.reserve = l.reserve && x.reserve; } else sessions.push({...x}); });
+    raw.forEach(x=>{ const l=sessions[sessions.length-1]; if(l && x.s<l.e){ l.e=Math.max(l.e,x.e); l.reserve = l.reserve && x.reserve; l.extra = l.extra && x.extra; } else sessions.push({...x}); });
     const cap = sessions.reduce((a,x)=>a+Math.floor((x.e-x.s)/UNIT)*UNIT,0);
     const hasExtra = extra.some(x=>x.wd===d);
-    return {wd:d, date, blockedBy, hasExtra, sessions, offSessions, cap};
+    const xcap = sessions.filter(x=>x.extra).reduce((a,x)=>a+Math.floor((x.e-x.s)/UNIT)*UNIT,0);
+    return {wd:d, date, blockedBy, hasExtra, sessions, offSessions, cap, xcap};
   });
 }
 
@@ -1125,7 +1174,11 @@ function distribute(seed, keep){
   const usable = days.filter(d=>d.cap>0);
   const minC = Math.max(UNIT, Math.round(S.settings.minChunk/UNIT)*UNIT);
   const maxC = Math.max(minC, Math.round(S.settings.maxChunk/UNIT)*UNIT);
-  const free = {}; usable.forEach(d=>free[d.wd]=d.cap);
+  // 아침 자습·연등은 정규 자습(1~5)으로 모자랄 때만 쓴다: 할 일이 정규 자습 시간 안에 들어가면 그 두 칸은 빼고 나눈다
+  const baseCap = d => d.sessions.filter(x=>!x.extra).reduce((a,x)=>a+Math.floor((x.e-x.s)/UNIT)*UNIT,0);
+  const needAll = allTasks().reduce((a,t)=>a+Math.ceil(Math.max(0,amount(t.id).min-(doneMin[t.id]||0))/UNIT)*UNIT,0);
+  const baseOnly = needAll <= usable.reduce((a,d)=>a+baseCap(d),0);
+  const free = {}; usable.forEach(d=>free[d.wd]= baseOnly ? baseCap(d) : d.cap);
   const pos = {}; usable.forEach((d,i)=>pos[d.wd]=i);
   const order=[1,2,3,4,5,6,0];
   const share = {};      // taskId -> {wd: minutes}
@@ -1206,9 +1259,10 @@ function distribute(seed, keep){
   const addOv = (id,min,why="cap") => { const o=overflow.find(x=>x.id===id && x.why===why); if(o) o.min+=min; else overflow.push({id,min,why}); };
   const blocks=[];
   for(const d of usable){
-    // 50분 덩어리 먼저: 50분짜리 칸에 딱 맞게, 그다음 긴 칸(마지막 자습), 아침 칸 순서
+    // 50분 덩어리 먼저: 50분짜리 칸에 딱 맞게, 그다음 긴 칸(마지막 자습), 아침 자습·연등 순서
+    //  (아침 자습·연등을 켜도 자습 1~5가 비지 않도록, 그 두 칸은 맨 나중에 채운다)
     const ses = d.sessions.map(x=>({...x}));
-    const fitRank = x => { const L=x.e-x.s; return x.reserve ? 3 : L<=60 ? 0 : 1; };
+    const fitRank = x => { const L=x.e-x.s; return x.reserve ? 3 : x.extra ? 2 : L<=60 ? 0 : 1; };
     const lastOn = {};
     tasks.filter(t=>t.b50 && share[t.id] && share[t.id][d.wd]).forEach(t=>{
       for(let k=share[t.id][d.wd]/50; k>0; k--){
@@ -1221,7 +1275,7 @@ function distribute(seed, keep){
     d.sessions = ses.filter(x=>x.e-x.s>=UNIT);
     const items = tasks.filter(t=>!t.b50 && share[t.id] && share[t.id][d.wd])
       .map(t=>({id:t.id, rem:share[t.id][d.wd], due:dueRank(t), r:rand()}));
-    const fillOrder = d.sessions.filter(x=>!x.reserve).concat(d.sessions.filter(x=>x.reserve));
+    const fillOrder = d.sessions.filter(x=>!x.reserve && !x.extra).concat(d.sessions.filter(x=>!x.reserve && x.extra), d.sessions.filter(x=>x.reserve));
     const caps = fillOrder.map(x=>Math.floor((x.e-x.s)/UNIT)*UNIT);
     let prev=null, run=0;
     for(let si=0; si<fillOrder.length; si++){
@@ -1326,7 +1380,7 @@ function renderTasks(){
       </div>
     </li>`;
   }).join("");
-  renderSum();
+  renderSum(); try{ renderMaker(); }catch(e){}
 }
 function renderSum(){
   const total = allTasks().reduce((a,t)=>a+Math.ceil(amount(t.id).min/UNIT)*UNIT,0);
@@ -1334,10 +1388,13 @@ function renderSum(){
   const pct = cap? Math.min(100, total/cap*100) : (total?100:0);
   const over = total>cap;
   const names = days.filter(d=>d.cap>0).map(d=>WD[d.wd]).join(", ");
+  const xcap = days.reduce((a,d)=>a+(d.xcap||0),0);
+  const xname = [S.settings.useMorning?"아침 자습":"", S.settings.useLate?"연등":""].filter(Boolean).join("·");
   document.getElementById("sum").innerHTML =
-    `할 일 <b>${human(total)}</b> / 자습 가능 <b>${human(cap)}</b>
+    `할 일 <b>${human(total)}</b> / 자습 가능 <b>${human(cap)}</b>${xcap?`<span class="muted" style="font-size:.8rem"> (${xname} ${human(xcap)} 포함)</span>`:""}
      <div class="bar"><i class="${over?"over":""}" style="width:${pct}%"></i></div>
      <div class="muted" style="margin-top:6px">${names?names+"요일 자습 시간에 나눠 담아요.":"이번 주엔 자습할 수 있는 날이 없어요."}</div>
+     ${xcap && total<cap ? `<div class="muted" style="margin-top:4px;font-size:.8rem">자습 1~5를 먼저 채우고, 남는 할 일을 ${xname} 시간에 넣어요.</div>` : ""}
      ${over?`<div class="msg">${human(total-cap)}이 넘쳐요. 예상 시간을 줄이거나 설정에서 자습 시간을 늘려 주세요.</div>`:""}`;
 }
 
@@ -1489,7 +1546,7 @@ function renderSheetInner(){
   if(w.plan && w.stale) noteItems.unshift(`<li>자습 시간이 바뀌었어요. ‘시간표 배분하기’를 다시 눌러 주세요.</li>`);
   if(!w.plan){
     notes.innerHTML = noteItems.join("");
-    box.innerHTML = `<div class="tt-scroll"><div class="empty"><b>아직 배분하지 않았어요</b>할 일별 예상 시간을 적고 ‘시간표 배분하기’를 눌러 주세요.</div></div>`;
+    box.innerHTML = `<div class="tt-scroll"><div class="empty"><b>아직 배분하지 않았어요</b>할 일별 예상 시간을 적고 ‘시간표 배분하기’를 누르거나, 위에서 블록을 직접 만들어 놓으세요.</div></div>`;
     legend.innerHTML=""; return;
   }
   const plan=w.plan;
@@ -1515,9 +1572,14 @@ function renderSheetInner(){
   TT = {segs, rowPx, CUT, px};
   const pend = plan.pending||[];
   let h = "";
-  if(pend.length){
-    h += `<div class="pend" role="region" aria-label="남은 시간"><p><b>남은 시간</b> 칸에 다 안 들어가서 남았어요. 칩을 누른 뒤 시간표에서 넣을 곳을 누르세요(화면을 내려도 돼요). 끌어다 놓아도 돼요.</p><div class="pend-list">${pend.map((p,k)=>{ const t=taskById(p.id); if(!t) return "";
-      return `<span class="pend-item"><button type="button" class="pend-chip ${k===placing?"sel":""}" aria-pressed="${k===placing}" data-pend="${k}" style="--c:${t.color}" aria-label="${esc(t.name)} ${human(p.len)} 남음, 놓을 블록으로 고르기">${esc(t.name)} ${human(p.len)}</button><button type="button" class="pend-del" data-pdel="${k}">삭제</button></span>`; }).join("")}</div></div>`;
+  const chip = (p,k) => { const t=taskById(p.id); if(!t) return "";
+      return `<span class="pend-item"><button type="button" class="pend-chip ${p.custom?"mine":""} ${k===placing?"sel":""}" aria-pressed="${k===placing}" data-pend="${k}" style="--c:${t.color}" aria-label="${esc(t.name)} ${human(p.len)}${p.custom?" 내가 만든 블록":" 남음"}, 놓을 블록으로 고르기">${esc(t.name)} ${human(p.len)}</button><button type="button" class="pend-del" data-pdel="${k}">삭제</button></span>`; };
+  const mineIdx = pend.map((p,k)=>p.custom?k:-1).filter(k=>k>=0), restIdx = pend.map((p,k)=>p.custom?-1:k).filter(k=>k>=0);
+  if(mineIdx.length){
+    h += `<div class="pend mine" role="region" aria-label="내가 만든 블록"><p><b>내가 만든 블록</b> 끌어서 시간표에 놓거나, 칩을 누른 뒤 넣을 곳을 누르세요.</p><div class="pend-list">${mineIdx.map(k=>chip(pend[k],k)).join("")}</div></div>`;
+  }
+  if(restIdx.length){
+    h += `<div class="pend" role="region" aria-label="남은 시간"><p><b>남은 시간</b> 칸에 다 안 들어가서 남았어요. 칩을 누른 뒤 시간표에서 넣을 곳을 누르세요(화면을 내려도 돼요). 끌어다 놓아도 돼요.</p><div class="pend-list">${restIdx.map(k=>chip(pend[k],k)).join("")}</div></div>`;
   }
   h += `<div class="tt-scroll"><div class="tt" style="grid-template-columns:${cols}">`;
   h += `<div class="col-h"></div>`;
@@ -1548,7 +1610,7 @@ function renderSheetInner(){
       d.offSessions.forEach(x=>{ if(x.why==="hol") return; h+=`<div class="ses-off" style="top:${px(x.s)}px;height:${px(x.e)-px(x.s)}px"><em>사용 안 함</em></div>`; });
       plan.blocks.forEach((b,i)=>{ if(b.wd!==d.wd) return; const t=taskById(b.id); if(!t) return;
         const ht=px(b.e)-px(b.s); const short = ht<40;
-        h += `<button class="blk ${short?"short":""} ${b.done?"done":""} ${swapPick===i?"pick":""}" data-b="${i}"
+        h += `<button class="blk ${short?"short":""} ${b.mine?"mine":""} ${b.done?"done":""} ${swapPick===i?"pick":""}" data-b="${i}"
           style="top:${px(b.s)+1}px;height:${ht-2}px;--c:${t.color}"
           aria-label="${esc(t.name)} ${toHM(b.s)}부터 ${toHM(b.e)}까지${b.done?", 끝냄":""}">
           <b>${esc(t.name)}${b.cont?" (이어서)":""}</b><span>${toHM(b.s)}~${toHM(b.e)}</span>${blkTasksHtml(b, d.date)}</button>`;
@@ -1617,14 +1679,14 @@ function dayFree(wd, exclude){
 }
 function srcInfo(src){
   const plan=week().plan;
-  if(src.idx!=null){ const b=plan.blocks[src.idx]; return {id:b.id, len:b.e-b.s, done:b.done, tasks:b.tasks}; }
-  const p=plan.pending[src.pending]; return {id:p.id, len:p.len, done:false};
+  if(src.idx!=null){ const b=plan.blocks[src.idx]; return {id:b.id, len:b.e-b.s, done:b.done, tasks:b.tasks, mine:!!b.mine}; }
+  const p=plan.pending[src.pending]; return {id:p.id, len:p.len, done:false, mine:!!p.custom};
 }
 function removeSrc(src){ const plan=week().plan; if(src.idx!=null) plan.blocks.splice(src.idx,1); else plan.pending.splice(src.pending,1); }
 function addPending(id,len){ const plan=week().plan; plan.pending=plan.pending||[]; const p=plan.pending.find(x=>x.id===id); if(p) p.len+=len; else plan.pending.push({id,len}); }
 function tidy(){   // 같은 날 맞붙은 같은 과목 블록은 하나로
   const plan=week().plan; plan.blocks.sort((a,b)=>a.wd-b.wd || a.s-b.s);
-  const out=[]; plan.blocks.forEach(b=>{ const l=out[out.length-1]; if(l && l.wd===b.wd && l.id===b.id && l.e===b.s){ l.e=b.e; l.done=l.done&&b.done; if(b.tasks) l.tasks=(l.tasks||[]).concat(b.tasks); } else out.push(b); });
+  const out=[]; plan.blocks.forEach(b=>{ const l=out[out.length-1]; if(l && l.wd===b.wd && l.id===b.id && l.e===b.s){ l.e=b.e; l.done=l.done&&b.done; if(b.mine) l.mine=true; if(b.tasks) l.tasks=(l.tasks||[]).concat(b.tasks); } else out.push(b); });
   plan.blocks=out; fixNoteDates();
 }
 // 블록이 다른 요일로 옮겨지면, 그 블록의 할 일도 그 날짜 노트로 옮긴다
@@ -1661,7 +1723,7 @@ function applyInsert(wd, ip, src, id){
   const plan=week().plan; const info=srcInfo(src); const t=taskById(id); const name=t?t.name:"";
   snap(`${name} ${human(info.len)} 끼워 넣기`, true);
   ip.moves.forEach(mv=>{ const b=plan.blocks[mv.idx]; b.s=mv.s; b.e=mv.e; });
-  const nb={wd, s:ip.s0, e:ip.e0, id, cont:false, done:false}; if(info.tasks) nb.tasks=info.tasks;
+  const nb={wd, s:ip.s0, e:ip.e0, id, cont:false, done:false}; if(info.tasks) nb.tasks=info.tasks; if(info.mine) nb.mine=true;
   removeSrc(src); plan.blocks.push(nb);
   tidy(); selPend=0; save(); renderSheet();
   toast(`${eul(name)} ${WD[wd]}요일 ${toHM(ip.s0)}~${toHM(ip.e0)}에 넣었어요.` + (ip.moves.length?` 뒤 블록 ${ip.moves.length}개를 옮겼어요.`:""), undoAct);
@@ -1795,7 +1857,7 @@ function pushPlan(wd, m, remove, len){
     const cut=Math.min(b.e,e0)-Math.max(b.s,s0); displaced[b.id]=(displaced[b.id]||0)+cut; });
   return {ses, s0, e0, extra:len-L, displaced};
 }
-function applyPush(wd, m, remove, len, id, pendingIdx, label){
+function applyPush(wd, m, remove, len, id, pendingIdx, label, mine){
   const plan=week().plan; const pp=pushPlan(wd,m,remove,len); if(!pp) return;
   snap(label, true);
   const out=[];
@@ -1804,7 +1866,7 @@ function applyPush(wd, m, remove, len, id, pendingIdx, label){
     if(b.s<pp.s0) out.push({...b, e:pp.s0});
     if(b.e>pp.e0) out.push({...b, s:pp.e0});
   });
-  out.push({wd, s:pp.s0, e:pp.e0, id, cont:false, done:false});
+  out.push({wd, s:pp.s0, e:pp.e0, id, cont:false, done:false, ...(mine?{mine:true}:{})});
   plan.blocks=out;
   if(pendingIdx!=null) plan.pending.splice(pendingIdx,1);
   if(pp.extra>0) addPending(id, pp.extra);
@@ -1835,7 +1897,7 @@ function doFit(target, src){   // 빈 곳에 들어가는 만큼만 넣기
     let need=info.len;
     const ne=Math.min(iv[1], tb.e+need); need-=ne-tb.e;
     const ns=Math.max(iv[0], tb.s-need); need-=tb.s-ns;
-    tb.s=ns; tb.e=ne; tb.done = tb.done && info.done; if(info.tasks) tb.tasks=(tb.tasks||[]).concat(info.tasks);
+    tb.s=ns; tb.e=ne; tb.done = tb.done && info.done; if(info.mine) tb.mine=true; if(info.tasks) tb.tasks=(tb.tasks||[]).concat(info.tasks);
     removeSrc(src); if(need>0) addPending(info.id, need);
     tidy(); selPend=0; save(); renderSheet();
     toast(need>0 ? `${eul(name)} 합쳤어요. 칸에 다 안 들어간 ${human(need)}은 ‘남은 시간’에 있어요.` : `${eul(name)} ${WD[tb.wd]}요일 블록에 합쳤어요.`, undoAct);
@@ -1849,7 +1911,7 @@ function doFit(target, src){   // 빈 곳에 들어가는 만큼만 넣기
   if(s0+info.len>iv[1]) s0=Math.max(iv[0], iv[1]-info.len);
   const e0=Math.min(iv[1], s0+info.len); const left=info.len-(e0-s0);
   removeSrc(src);
-  plan.blocks.push({wd:target.wd, s:s0, e:e0, id:info.id, cont:false, done:info.done && !left, tasks:info.tasks});
+  plan.blocks.push({wd:target.wd, s:s0, e:e0, id:info.id, cont:false, done:info.done && !left, tasks:info.tasks, ...(info.mine?{mine:true}:{})});
   if(left>0) addPending(info.id, left);
   tidy(); selPend=0; save(); renderSheet();
   toast(left>0 ? `${eul(name)} ${WD[target.wd]}요일 ${toHM(s0)}부터 놓았어요. 칸에 다 안 들어간 ${human(left)}은 ‘남은 시간’에 있어요.` : `${eul(name)} ${WD[target.wd]}요일 ${toHM(s0)}부터 놓았어요.`, undoAct);
@@ -1894,7 +1956,7 @@ function dropOnto(target, src){
   const sesName=`${WD[wd]}요일 ${ses.label?ses.label+" ":""}(${toHM(ses.s)}~${toHM(ses.e)})`;
   if(!list.length && pp.extra>=info.len){ toast(`${sesName}은 이미 ${esc(name)}(으)로 꽉 차 있어요. 다른 칸에 놓아 주세요.`); return; }
   const opts=[{label: list.length ? `${list.join(", ")}을 ‘남은 시간’으로 빼고 넣기` : "넣기", primary:true,
-               run:()=>applyPush(wd, m, remove, len, info.id, pendingIdx, `${name} ${human(info.len)} 자리 만들어 넣기`)}];
+               run:()=>applyPush(wd, m, remove, len, info.id, pendingIdx, `${name} ${human(info.len)} 자리 만들어 넣기`, info.mine)}];
   if(fit>0) opts.push({label:`빈 곳에 ${human(fit)}만 넣기`, run:()=>doFit(fitTarget, src)});
   opts.push({label:"취소"});
   askChoice(`${esc(sesName)}에 빈 시간이 ${fit>0?human(fit)+"뿐이라":"없어서"} ${esc(name)} ${human(info.len)}이 다 들어가지 않아요.`, opts);
@@ -2119,8 +2181,8 @@ function closeTaskPop(){ document.querySelectorAll(".task-pop").forEach(p=>p.rem
 
 /* 아침 자습·연등 사용 */
 ["useMorning","useLate"].forEach(k=>{ const el=document.getElementById(k); el.checked=!!S.settings[k];
-  el.onchange=()=>{ snap(el.checked?(k==="useLate"?"연등 사용":"아침 자습 사용"):(k==="useLate"?"연등 안 씀":"아침 자습 안 씀")); S.settings[k]=el.checked; markStale(); save(); refreshWeek();
-    toast(el.checked ? `${k==="useLate"?"연등":"아침 자습"} 시간을 자습 시간에 넣었어요. ‘시간표 배분하기’를 누르면 다른 자습 시간과 똑같이 채워요.` : `${k==="useLate"?"연등":"아침 자습"} 시간을 뺐어요.`); }; });
+  el.onchange=()=>{ snap(el.checked?(k==="useLate"?"연등 사용":"아침 자습 사용"):(k==="useLate"?"연등 안 씀":"아침 자습 안 씀")); S.settings[k]=el.checked; ensureExtraSessions(S); markStale(); save(); refreshWeek();
+    toast(el.checked ? `${k==="useLate"?"연등":"아침 자습"} 시간을 자습 가능 시간에 더했어요. ‘시간표 배분하기’를 누르면 자습 1~5를 먼저 채우고 남는 할 일을 이 시간에 넣어요.` : `${k==="useLate"?"연등":"아침 자습"} 시간을 뺐어요.`); }; });
 /* ── 터치 끌기 보조 ─────────── */
 document.addEventListener("contextmenu", e=>{ if(e.target.closest && e.target.closest(".tt, .pend-chip")) e.preventDefault(); });
 document.addEventListener("touchmove", e=>{ if(drag) e.preventDefault(); }, {passive:false});
@@ -2299,17 +2361,44 @@ document.getElementById("addTask").onsubmit=e=>{ e.preventDefault(); const inp=d
   S.customTasks.push({id:"c"+Date.now().toString(36), name:v, color}); inp.value=""; save(); renderTasks(); };
 document.getElementById("runPlan").onclick=()=>{
   const total=allTasks().reduce((a,t)=>a+amount(t.id).min,0); if(!total){ toast("예상 시간을 먼저 적어 주세요."); return; }
-  const run = keep => { if(typeof setPlacing==="function") setPlacing(null);
-    snap(keep ? "시간표 다시 배분" : "시간표 배분", true);
-    week().plan = distribute(Math.floor(Math.random()*1e9), keep||[]); week().stale=false; swapPick=null; reapplyWeekNotes(); save(); renderSheet(); renderUndo();
-    toast(keep && keep.length ? `끝낸 블록 ${keep.length}개는 두고 나머지를 다시 배분했어요.` : "시간표를 배분했어요.", undoAct); };
   const pl = week().plan;
-  if(!pl || !pl.blocks.length){ run(null); return; }
-  const done = pl.blocks.filter(b=>b.done); const dm = done.reduce((a,b)=>a+b.e-b.s,0);
-  askChoice(`<b>지금 시간표를 지우고 다시 배분할까요?</b><small>${done.length
-      ? `끝낸 블록 ${done.length}개(${human(dm)})는 그 자리에 그대로 두고, 남은 할 일만 지금 이후의 빈 자습 시간에 다시 나눠요.`
+  const minePend = pl ? (pl.pending||[]).filter(p=>p.custom) : [];   // 아직 안 놓은 내 블록은 그대로 둔다
+  const run = keep => { if(typeof setPlacing==="function") setPlacing(null);
+    snap(keep && keep.length ? "시간표 다시 배분" : "시간표 배분", true);
+    const np = distribute(Math.floor(Math.random()*1e9), keep||[]); if(minePend.length) np.pending = minePend.map(p=>({...p}));
+    week().plan = np; week().stale=false; swapPick=null; reapplyWeekNotes(); save(); renderSheet(); renderUndo();
+    const nm = (keep||[]).filter(b=>b.mine).length, nd = (keep||[]).filter(b=>b.done && !b.mine).length;
+    const kept = [nd?`끝낸 블록 ${nd}개`:"", nm?`직접 놓은 블록 ${nm}개`:""].filter(Boolean).join("와 ");
+    toast(kept ? `${kept}는 두고 나머지를 배분했어요.` : "시간표를 배분했어요.", undoAct); };
+  const keepB = pl ? pl.blocks.filter(b=>b.done || b.mine) : [];
+  if(!pl || !pl.blocks.length || pl.blocks.every(b=>b.mine)){ run(keepB); return; }
+  const dm = keepB.reduce((a,b)=>a+b.e-b.s,0); const nMine = keepB.filter(b=>b.mine).length;
+  askChoice(`<b>지금 시간표를 지우고 다시 배분할까요?</b><small>${keepB.length
+      ? `${nMine?"직접 놓은 블록과 ":""}끝낸 블록 ${keepB.length}개(${human(dm)})는 그 자리에 그대로 두고, 남은 할 일만 지금 이후의 빈 자습 시간에 다시 나눠요.`
       : "아직 끝낸 블록이 없어서, 할 일 전체를 지금 이후의 자습 시간에 새로 나눠요."} 잘못 눌렀으면 ↶ 되돌리기로 돌아갈 수 있어요.</small>`,
-    [{label:"다시 배분하기", primary:true, run:()=>run(done)}, {label:"취소"}]); };
+    [{label:"다시 배분하기", primary:true, run:()=>run(keepB)}, {label:"취소"}]); };
+
+/* ── 블록 직접 만들기 ─────────── */
+function renderMaker(){
+  const sel=document.getElementById("mkSub"); if(!sel) return; const keep=sel.value;
+  sel.innerHTML = allTasks().map(t=>`<option value="${t.id}">${esc(t.name)}</option>`).join("");
+  if(keep && taskById(keep)) sel.value=keep;
+  const t=taskById(sel.value); document.getElementById("mkSw").style.background = t ? t.color : "var(--line)";
+}
+const mkLenVal = () => { const el=document.getElementById("mkLen"); let v=Math.round((+el.value||0)/UNIT)*UNIT; v=Math.max(UNIT,Math.min(300,v)); el.value=v; return v; };
+document.getElementById("mkSub").onchange=renderMaker;
+document.getElementById("mkLen").onchange=mkLenVal;
+document.querySelectorAll("[data-mk]").forEach(b=>b.onclick=()=>{ const el=document.getElementById("mkLen"); el.value=(+el.value||0)+ +b.dataset.mk; mkLenVal(); });
+document.querySelectorAll("[data-mkq]").forEach(b=>b.onclick=()=>{ document.getElementById("mkLen").value=b.dataset.mkq; mkLenVal(); });
+document.getElementById("mkAdd").onclick=()=>{
+  const id=document.getElementById("mkSub").value; const t=taskById(id); if(!t){ toast("과목을 골라 주세요."); return; }
+  const len=mkLenVal(); const w=week();
+  snap(`${t.name} ${human(len)} 블록 만들기`, true);
+  if(!w.plan) w.plan={blocks:[], pending:[], overflow:[], seed:0, at:Date.now(), weekDays:studyDays().map(d=>d.wd)};
+  w.plan.pending=w.plan.pending||[]; w.plan.pending.push({id, len, custom:true});
+  save(); renderSheet(); renderUndo();
+  const chipEl=document.querySelector(`.pend-chip[data-pend="${w.plan.pending.length-1}"]`); if(chipEl) chipEl.scrollIntoView({block:"nearest", behavior:"smooth"});
+  toast(`${t.name} ${human(len)} 블록을 만들었어요. ‘내가 만든 블록’에서 끌어서 시간표에 놓으세요.`, undoAct); };
 document.getElementById("resetPlan").onclick=()=>{ if(!week().plan){ toast("이번 주는 아직 배분한 시간표가 없어요."); return; }
   if(typeof setPlacing==="function") setPlacing(null);
   snap("시간표 초기화", true); week().plan=null; week().stale=false; swapPick=null; save(); renderSheet(); renderUndo();
