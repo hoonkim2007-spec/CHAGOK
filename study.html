@@ -270,6 +270,19 @@ td.low{color:var(--bad);font-weight:600} td.high{color:var(--ok)} td.few,td.mute
 .notelist li:first-child{border-top:0}
 .notelist .y{font-family:var(--serif);font-weight:700;font-size:1.1rem;line-height:1.35}
 .notelist .t{line-height:1.45}
+.st-back{position:fixed;inset:0;z-index:85;background:rgba(20,18,15,0);transition:background .4s ease}
+.st-back.on{background:rgba(20,18,15,.22);backdrop-filter:blur(2px);-webkit-backdrop-filter:blur(2px)}
+.st-card{position:fixed;z-index:86;overflow:hidden;background:#FFF1C9;border-radius:50%;box-shadow:0 0 0 rgba(0,0,0,0)}
+.st-card.open{background:#fff;box-shadow:0 24px 60px rgba(0,0,0,.22)}
+.st-in{opacity:0;transition:opacity .18s ease;padding:16px 16px 14px}
+.st-card.open .st-in{opacity:1;transition:opacity .24s ease .16s}
+.st-head{display:flex;align-items:flex-start;gap:10px;margin-bottom:10px}.st-head div{flex:1;min-width:0}
+.st-head b{display:block;font-size:1.05rem}.st-head span{display:block;font-size:.82rem;color:var(--muted);margin-top:2px}
+.st-x{border:0;background:#F1F1F1;border-radius:50%;width:32px;height:32px;font-size:1.1rem;cursor:pointer;color:inherit;flex:none}
+.st-card textarea{width:100%;min-height:110px;box-sizing:border-box;border:1px solid var(--line);border-radius:10px;padding:10px;font:inherit;font-size:.95rem;resize:vertical;background:#fff;color:inherit}
+.st-row{display:flex;gap:8px;margin-top:10px}.st-row .btn{flex:1;margin:0}
+.notelist .memo{grid-column:2;font-size:.88rem;background:#FFF6DA;border-radius:8px;padding:6px 9px;white-space:pre-wrap;line-height:1.45}
+
 .notelist .m{grid-column:2;font-size:.83rem;color:var(--muted);display:flex;flex-wrap:wrap;gap:4px 10px}
 .notelist .m .s-bad{color:var(--bad)}
 .notelist .m .s-ok{color:var(--ok)}
@@ -1219,7 +1232,8 @@ const NEW_D={
 "서울의 봄, 서울역 앞 대규모 집회":[5,15],
 "신군부, 비상계엄 전국 확대":[5,17],
 "5·18 민주화 운동":[5,18,"5월 18일~27일"],
-"경찰의 고문으로 대학생 사망(고문치사 사건)":[1,0],
+"경찰의 고문으로 대학생 사망(고문치사 사건)":[1,0,"1월 (은폐·조작 사실 폭로 5월 18일)"],
+"문송면 수은 중독 사망, 원진 레이온 사건 보도":[7,0,"원진 레이온 보도 7월 22일(『한겨레』)"],
 "4·13 호헌 조치 발표":[4,13],
 "직선제 개헌 요구 시위 도중 대학생이 최루탄에 맞아 중태에 빠짐":[6,9],
 "6월 민주 항쟁, 6·29 선언(대통령 직선제 수용)":[6,10,"6월 10일(국민 대회) · 26일(평화 대행진) · 29일(선언)"],
@@ -1726,6 +1740,9 @@ function save(){try{localStorage.setItem(KEY,JSON.stringify(prog))}catch(e){}}
 // 별표(중요 문제): id -> 표시한 시각
 let star={};try{star=JSON.parse(localStorage.getItem(KEY+"-star")||"{}")||{}}catch(e){star={}}
 const saveStar=()=>{try{localStorage.setItem(KEY+"-star",JSON.stringify(star))}catch(e){}};
+// 별표 메모: id -> 메모 (오답 노트에 함께 보임)
+let memo={};try{memo=JSON.parse(localStorage.getItem(KEY+"-memo")||"{}")||{}}catch(e){memo={}}
+const saveMemo=()=>{try{localStorage.setItem(KEY+"-memo",JSON.stringify(memo))}catch(e){}};
 // fix: the train question's answer key was wrong; clear records for the old item once
 try{if(!localStorage.getItem(KEY+"-fix-fin19")){delete prog["fin|1|9"];save();localStorage.setItem(KEY+"-fix-fin19","1")}}catch(e){}
 try{if(!localStorage.getItem(KEY+"-fix-train")){delete prog["jy|경성에서 부산으로 가는 기차는?"];save();localStorage.setItem(KEY+"-fix-train","1")}}catch(e){}
@@ -2761,7 +2778,7 @@ function genOne(sub,targets,used,exam){
     let claim;
     if(usePerson&&!truth&&!ALLPEOPLE.some(x=>!T.p.includes(x)))return null;if(usePerson){const name=truth?shuffle(T.p)[0]:shuffle(ALLPEOPLE.filter(x=>!T.p.includes(x)))[0];claim=`‘${T.t}’은(는) ${name}와(과) 관련된 사건이다.`}
     else claim=`‘${T.t}’은(는) ${truth?T.y:altYear(T.y)}년의 일이다.`;
-    return mkGen("ox",false,T,["O (맞다)","X (틀리다)"],truth?0:1,"다음 설명이 맞으면 O, 틀리면 X를 고르세요.",X.src(claim),`${T.y}년 · ${T.t}${T.p.length?` — ${T.p.join(", ")}`:""}`,[T,T]);
+    return mkGen("ox",false,T,["O (맞다)","X (틀리다)"],truth?0:1,"다음 설명이 맞으면 O, 틀리면 X를 고르세요.",X.src(claim),`${YK(T)} · ${T.t}${T.p.length?` — ${T.p.join(", ")}`:""}`,[T,T]);
   }
   if(sub==="first"){
     // the target itself is the answer: others are all later ("먼저") or all earlier ("나중")
@@ -2770,7 +2787,7 @@ function genOne(sub,targets,used,exam){
     if(cand(last).length<n-1)last=!last;
     const set=pickDistinct(cand(last),n,null,T);if(!set)return null;
     const sorted=set.slice().sort((a,b)=>a.y-b.y);const ansE=T;
-    return mkGen("first",false,ansE,set.map(e=>e.t),set.indexOf(ansE),`다음 중 가장 ${last?"나중에":"먼저"} 일어난 사건은?`,"",sorted.map(e=>`${e.y} ${e.t}`).join(" → "),set);
+    return mkGen("first",false,ansE,set.map(e=>e.t),set.indexOf(ansE),`다음 중 가장 ${last?"나중에":"먼저"} 일어난 사건은?`,"",sorted.map(e=>`${YK(e)} ${e.t}`).join(" → "),set);
   }
   if(sub==="between"){
     const lo=D.filter(e=>e.y<T.y&&e.y>=T.y-6),hi=D.filter(e=>e.y>T.y&&e.y<=T.y+6);
@@ -2779,7 +2796,7 @@ function genOne(sub,targets,used,exam){
     const outs=pickDistinct(D.filter(e=>(e.y<A.y||e.y>B.y)&&Math.abs(e.y-T.y)<=12),n-1,[T.y]);if(!outs)return null;
     const set=[T,...outs];
     return mkGen("between",exam,T,set.map(e=>e.t),0,"다음 (가)와 (나) 사이 시기에 있었던 사실로 옳은 것은?",X.two(A.t,B.t),
-      `(가) ${A.y}년, (나) ${B.y}년 → 정답은 ${T.y}년`,set,set.map(e=>`${e.y}년`));
+      `(가) ${YK(A)}, (나) ${YK(B)} → 정답은 ${YK(T)}`,set,set.map(e=>YK(e)));
   }
   if(sub==="same"){
     const mates=S.filter(e=>e.y===T.y&&e.id!==T.id&&noDigit(e));if(!mates.length)return null;
@@ -2791,7 +2808,7 @@ function genOne(sub,targets,used,exam){
     const others=pickDistinct(D.filter(e=>Math.abs(e.y-T.y)<=10),n-1,[T.y]);if(!others)return null;
     const fake=altYear(T.y);const set=[T,...others];
     const labels=set.map((e,i)=>`${i===0?fake:e.y}년 – ${e.t}`);
-    return mkGen("wrongYear",exam,T,labels,0,"사건과 연도의 연결이 옳지 않은 것은?","",`‘${T.t}’은(는) ${T.y}년이에요. (${fake}년 아님)`,set);
+    return mkGen("wrongYear",exam,T,labels,0,"사건과 연도의 연결이 옳지 않은 것은?","",`‘${T.t}’은(는) ${YK(T)}이에요. (${fake}년 아님)`,set);
   }
   if(sub==="wrongPerson"){
     if(!T.p.length)return null;
@@ -2806,7 +2823,7 @@ function genOne(sub,targets,used,exam){
     if(T.w)return null;const gi=GOVS.findIndex(g=>T.y>=g[1]&&T.y<=g[2]);if(gi<0)return null;
     const y0=Math.min(...S.map(e=>e.y)),y1=Math.max(...S.map(e=>e.y));const og=GOVS.map((_,i)=>i).filter(i=>i!==gi&&GOVS[i][1]<=y1&&GOVS[i][2]>=y0);if(og.length<2)return null;
     const pick=shuffle(og).slice(0,3).concat([gi]).sort((a,b)=>a-b);
-    return mkGen("rule",false,T,pick.map(i=>GOVS[i][0]),pick.indexOf(gi),"다음 사건이 일어난 시기의 정부는?",X.src(T.t),`${T.y}년, ${GOVS[gi][0]} 시기의 일이에요.`,pick.map(()=>T));
+    return mkGen("rule",false,T,pick.map(i=>GOVS[i][0]),pick.indexOf(gi),"다음 사건이 일어난 시기의 정부는?",X.src(T.t),`${YK(T)}, ${GOVS[gi][0]} 시기의 일이에요.`,pick.map(()=>T));
   }
   if(sub==="rule"){
     if(!(T.y<=1918||(T.y>=1920&&T.y<=1929)||T.y>=1938))return null;const E2=T;
@@ -2828,7 +2845,7 @@ function genOne(sub,targets,used,exam){
     const chosen=shuffle(pairs.map((_,i)=>i).filter(i=>i!==correct)).slice(0,4).concat([correct]).sort((a,b)=>a-b);
     const labels=chosen.map(i=>`${L[pairs[i][0]]}, ${L[pairs[i][1]]}`);
     return mkGen("bogi",true,T,labels,chosen.indexOf(correct),"연도와 사건이 바르게 연결된 것만을 <보기>에서 고른 것은?",X.bogi(stm),
-      s4.map((e,i)=>`${L[i]}. ${e.y}년 ${e.t}${trueIdx.includes(i)?" (옳음)":" (연도 틀림)"}`).join(" / "),[],[]);
+      s4.map((e,i)=>`${L[i]}. ${YK(e)} ${e.t}${trueIdx.includes(i)?" (옳음)":" (연도 틀림)"}`).join(" / "),[],[]);
   }
   if(sub==="order5"){
     const set=pickDistinct(D.filter(e=>Math.abs(e.y-T.y)<=10),4,null,T);if(!set)return null;
@@ -2908,7 +2925,7 @@ function buildWrite(exam,used,from){
   const k=shuffle(kinds)[0];
   if(k==="evYear"){const T=pickTarget(ev,used);used.add(T.id);
     return {mode:"write",opts:[],wk:k,exam,pts:exam?3:0,statKey:exam?"exam":"write",target:T,answers:[String(T.y)],shown:`${T.y}년`,isYear:true,
-      stem:"다음 사건이 일어난 해를 쓰시오.",box:X.src(T.t),ex:`${T.y}년 · ${T.t}${T.p.length?` — ${T.p.join(", ")}`:""}`}}
+      stem:"다음 사건이 일어난 해를 쓰시오.",box:X.src(T.t),ex:`${YK(T)} · ${T.t}${T.p.length?` — ${T.p.join(", ")}`:""}`}}
   if(k==="orgYear"){const T=pickTarget(sa.filter(x=>x.y),used);used.add(T.id);
     return {mode:"write",opts:[],wk:k,exam,pts:exam?3:0,statKey:exam?"exam":"write",target:T,answers:[String(T.y)],shown:`${T.y}년`,isYear:true,
       stem:`‘${T.n}’이(가) 만들어진 해를 쓰시오.`,box:X.src(T.c.replace(/^\d{4}년(\s*\d+월)?\s*/,"")),ex:`${T.n} — ${T.c}`}}
@@ -4524,15 +4541,15 @@ function renderNote(ev){
     b.setAttribute("aria-pressed",String(settings.noteSort===o.k));
     b.onclick=()=>{settings.noteSort=o.k;saveSet();renderNote(noteSet())};so.appendChild(b);
   });
-  const all=ev.filter(e=>!e.exam&&P(e.id).wrong>0);
+  const all=ev.filter(e=>!e.exam&&(P(e.id).wrong>0||memo[e.id]));
   const byYear=(a,b)=>yOf(a)-yOf(b);
   const cmp=settings.noteSort==="wrong"?(a,b)=>(P(b.id).wrong-P(a.id).wrong)||byYear(a,b):byYear;
-  const list=(settings.noteView==="todo"?all.filter(e=>P(e.id).box<3):all).slice().sort(cmp);
-  $("noteCnt").textContent=all.filter(e=>P(e.id).box<3).length||"";
+  const list=(settings.noteView==="todo"?all.filter(e=>P(e.id).box<3||memo[e.id]):all).slice().sort(cmp);
+  $("noteCnt").textContent=all.filter(e=>P(e.id).box<3||memo[e.id]).length||"";
   $("noteEmpty").classList.toggle("hidden",list.length>0);
   $("noteEmpty").textContent=all.length&&!list.length?"틀렸던 것을 모두 외웠어요.":"아직 틀린 문제가 없어요. 퀴즈를 풀면 틀린 사건, 사료, 지엽 문제가 여기에 모여요. (모의고사 오답은 아래 칸에 따로 모여요.)";
   $("noteList").innerHTML=list.map(e=>{const s=P(e.id);
-    return `<li><span class="y">${e.exam?e.pts+"점":e.kw?"핵심":e.jy||e.sa?(e.y||"–"):e.src?(e.y||"?"):e.y}</span><span class="t">${e.kw?"[핵심] ":e.src?"[사료] ":e.jy?"[지엽] ":e.exam?"[모의] ":e.sa?"[서술] ":""}${esc(e.t)}</span><span class="m">${e.sa?`<span>${esc(e.c)}</span>`:""}${e.jy?`<span>정답: ${esc(e.a)}</span>`:""}${e.exam?`<span>정답: ${esc(e.opts[e.a])}</span>`:""}${e.src?`<span>${esc(e.by)}${e.y?"":" · 연도 미표기"}</span>`:""}${e.p.length?`<span>${esc(e.p.join(", "))}</span>`:""}<span>주제 ${e.topic}</span><span class="${s.box>=3?"s-ok":"s-bad"}">${s.box>=3?"외움":`${s.wrong}번 틀림`}</span></span></li>`}).join("");
+    return `<li><span class="y">${e.exam?e.pts+"점":e.kw?"핵심":e.jy||e.sa?(e.y||"–"):e.src?(e.y||"?"):e.y}</span><span class="t">${e.kw?"[핵심] ":e.src?"[사료] ":e.jy?"[지엽] ":e.exam?"[모의] ":e.sa?"[서술] ":""}${esc(e.t)}</span><span class="m">${e.sa?`<span>${esc(e.c)}</span>`:""}${e.jy?`<span>정답: ${esc(e.a)}</span>`:""}${e.exam?`<span>정답: ${esc(e.opts[e.a])}</span>`:""}${e.src?`<span>${esc(e.by)}${e.y?"":" · 연도 미표기"}</span>`:""}${e.p.length?`<span>${esc(e.p.join(", "))}</span>`:""}<span>주제 ${e.topic}</span><span class="${s.box>=3?"s-ok":"s-bad"}">${s.box>=3?"외움":s.wrong?`${s.wrong}번 틀림`:"메모"}</span></span>${memo[e.id]?`<span class="memo">📝 ${esc(memo[e.id])}</span>`:""}</li>`}).join("");
 }
 function show(id){const w=document.getElementById("who");if(w)w.classList.toggle("hidden",id==="role"||["quiz","final","real"].includes(id));["role","subjects","intro","light","home","quiz","result","final","finalResult","real","realResult","eth"].forEach(s=>$(s).classList.toggle("hidden",s!==id));window.scrollTo(0,0)}
 
@@ -4544,7 +4561,9 @@ function pickTarget(ev,used){
   const fresh=pool0.filter(e=>!prog[e.id]);
   if(fresh.length)return fresh[Math.floor(Math.random()*fresh.length)];
   // 2) otherwise: weak items and items not seen for a while come up sooner
-  const src=pool0,now=Date.now();
+  // 아직 외우지 않은 것(서로 다른 날 3번 맞히기 전)이 있으면 그것부터, 다 외웠을 때만 외운 것도 섞는다
+  const yet=pool0.filter(e=>P(e.id).box<3);
+  const src=yet.length?yet:pool0,now=Date.now();
   const w=src.map(e=>{const s=P(e.id);
     const ageDays=s.last?(now-s.last)/864e5:7;             // old records without a timestamp count as long ago
     return (s.wrong>0&&s.box<3?3:1)/Math.pow(s.box+1,1.5)*(1+Math.min(ageDays,7))});
@@ -4984,6 +5003,7 @@ function mark(ev,ok){
   prog[ev.id]=s;save();
 }
 const YL=e=>e&&e.m?`${e.y}. ${e.m}.`:String(e.y);
+const YK=e=>`${e.y}년${e.m?" "+e.m+"월"+(e.d?" "+e.d+"일":""):""}`;
 function answer(btn,choice){
   const q=session.q,T=q.target;
   const isRight=o=>q.mode==="year"?o===(q.ansKey||T.y):(q.mode==="event"||q.mode==="pWhat")?o.id===T.id:o===q.ans;
@@ -5014,7 +5034,7 @@ function checkOrder(){
   const q=session.q;const sorted=q.opts.slice().sort((a,b)=>a.y-b.y);
   const ok=q.picked.every((e,i)=>e.y===sorted[i].y);
   q.done=true;[...$("opts").children].forEach((b,i)=>{const o=q.opts[i];const k=q.picked.indexOf(o);
-    b.classList.add(sorted[k].y===o.y?"ok":"bad");const y=document.createElement("span");y.className="yr";y.textContent=o.y;b.appendChild(y)});
+    b.classList.add(sorted[k].y===o.y?"ok":"bad");const y=document.createElement("span");y.className="yr";y.textContent=YL(o);b.appendChild(y)});
   $("orderRow").classList.add("hidden");
   q.opts.forEach(e=>{const pos=q.picked.indexOf(e);mark(e,sorted[pos].y===e.y)});
   record(q,ok,q.opts.map(e=>[e,sorted[q.picked.indexOf(e)].y===e.y]));
@@ -5022,13 +5042,16 @@ function checkOrder(){
   const st=$("stamp");st.textContent=ok?"정답":"다시 보기";st.className="stamp "+(ok?"ok":"bad");
   $("verdict").textContent=ok?"순서를 정확히 맞혔어요.":(q.mode==="pCareer"?`${q.ans}의 활동 순서는 이렇습니다.`:"올바른 순서는 이렇습니다.");
   const who=e=>q.mode==="pCareer"?"":(e.p.length?` — ${esc(e.p.join(", "))}`:"");
-  $("detail").innerHTML=`<ul class="orderlist">${sorted.map(e=>`<li><b>${e.y}</b><span>${esc(e.t)}${who(e)}</span></li>`).join("")}</ul>`;
+  $("detail").innerHTML=`<ul class="orderlist">${sorted.map(e=>`<li><b>${e.y}</b><span>${e.m?`<i class="meta" style="font-style:normal">${e.dl?esc(e.dl):e.m+"월"}</i> `:""}${esc(e.t)}${who(e)}</span></li>`).join("")}</ul>`;
   $("reveal").classList.add("show");$("nextBtn").focus({preventScroll:true});
   $("reveal").scrollIntoView({behavior:"smooth",block:"nearest"});
 }
 // ---- after answering: tap any option to see what it is ----
-function evLine(e){return `<li><b>${e.y}</b><span>${e.m?`<i class="meta" style="font-style:normal">${e.m}월${e.d?" "+e.d+"일":""}</i> `:""}${esc(e.t)}${e.p.length?` — ${esc(e.p.join(", "))}`:""}</span></li>`}
-function srcLine(s){return `<li><b>${s.y||"?"}</b><span>[사료] ${esc(s.t)} — ${esc(s.by)}</span></li>`}
+function evLine(e){return `<li><b>${e.y}</b><span>${e.m?`<i class="meta" style="font-style:normal">${e.dl?esc(e.dl):e.m+"월"+(e.d?" "+e.d+"일":"")}</i> `:""}${esc(e.t)}${e.p.length?` — ${esc(e.p.join(", "))}`:""}</span></li>`}
+// 사료의 교과서 표기 날짜 (본문·자료 출처에 나온 월·일)
+const SRC_D={"태평양 방면 미 육군 총사령관 포고 제1호":"1945. 9. 9.","모스크바 3국 외상 회의 결정문":"1945. 12. 27.","좌우 합작 7원칙":"『동아일보』 1946. 10. 8.","삼천만 동포에게 읍고함":"『서울신문』 1948. 2. 11.","제헌 헌법":"1948. 7. 17. 공포 (『대한민국 관보』 제1호 1948. 9. 1.)","반민족 행위 처벌법":"1948. 9. 제정 (『대한민국 관보』 1948. 9. 22.)","일제 강점하 반민족 행위 진상 규명에 관한 특별법":"『대한민국 관보』 2004. 3. 22.","정전 협정":"1953. 7. 27.","4·19 혁명 직후 개정 헌법의 지방 자치 조항":"1960. 6. 15. 시행","4·19 혁명에 나서며 어머니께 남긴 편지":"1960. 4. 19.","한일 청구권 협정":"『대한민국 관보』 1965. 12. 18.","신민당사 농성 호소문":"1979. 8. 10.","민주 투쟁 선언문":"1979. 10. 15.","광주 시민군 궐기문":"1980. 5. 25.","가족에게 쓴 편지":"1986. 5. 28.","판문점 선언":"2018. 4. 27.","대통령 탄핵 심판 결정문":"2017. 3. 10.","참여 연대 창립 선언문":"1994. 9. 10."};
+function SDL(s){if(!s)return "";if(SRC_D[s.t])return SRC_D[s.t];const e=EV.find(e=>e.y===s.y&&e.m&&e.t.includes(s.t));return e?`${e.y}. ${e.m}.${e.d?` ${e.d}.`:""}`:""}
+function srcLine(s){const dl=SDL(s);return `<li><b>${s.y||"?"}</b><span>${dl?`<i class="meta" style="font-style:normal">${esc(dl)}</i> `:""}[사료] ${esc(s.t)} — ${esc(s.by)}</span></li>`}
 function infoFor(q,o){
   if(q.mode==="kw"||q.mode==="fact"){
     const x=q.mode==="kw"?KWS.find(k=>k.n===o):KWS.find(k=>k.f.includes(o));
@@ -5042,7 +5065,7 @@ function infoFor(q,o){
     if(e&&(q.sk==="between"||q.sk==="wrongYear"||q.sk==="wrongPerson"))return head+infoFor({mode:"event",target:e},e);
     // 선지마다 연도를 보여 준다 (정부 재임 기간 · 주제의 연도 범위 · <보기>·순서 선지의 각 연도)
     let yl="";const T=q.target;
-    if(q.sk==="rule"){const gy=GOV_YEARS[q.labels[o]];yl=(gy?`<p class="meta">${esc(q.labels[o])}: ${gy}</p>`:"")+`<p class="meta">문제의 사건: ${T.y}년 ${esc(T.t)}</p>`}
+    if(q.sk==="rule"){const gy=GOV_YEARS[q.labels[o]];yl=(gy?`<p class="meta">${esc(q.labels[o])}: ${gy}</p>`:"")+`<p class="meta">문제의 사건: ${YK(T)} ${esc(T.t)}</p>`}
     else if(q.sk==="topic"){const t=+((q.labels[o].match(/주제 (\d+)/)||[])[1]);const ys=EV.filter(x=>x.topic===t).map(x=>x.y);yl=(ys.length?`<p class="meta">주제 ${t}의 사건 연도: ${Math.min(...ys)}~${Math.max(...ys)}년</p>`:"")+`<p class="meta">문제의 사건: ${T.y}년</p>`}
     else if(q.sk==="bogi"){const ls=q.labels[o].split(", ");yl=`<ul class="orderlist">${q.ex.split(" / ").filter(x=>ls.includes(x[0])).map(x=>`<li><span>${esc(x)}</span></li>`).join("")}</ul>`}
     else if(q.sk==="order5"){const m={};q.ex.split(" → ").forEach(x=>{const r=x.match(/\((.)\) (\d+)/);if(r)m[r[1]]=r[2]});yl=`<p class="meta">${esc(q.labels[o].replace(/\((.)\)/g,(z,c)=>`(${c}) ${m[c]||"?"}년`))}</p>`}
@@ -5086,7 +5109,7 @@ function infoFor(q,o){
   }
   if(q.mode==="source"&&q.sk==="title"){
     const s=SRC.find(x=>x.t===o);
-    return `<h3>${esc(s.t)}</h3><p class="meta">작성·발표: ${esc(s.by)} · ${s.y?s.y+"년":"교과서에 연도 표기 없음"} · 주제 ${s.topic}</p><p class="quote small">${esc(s.ex)}</p>`;
+    return `<h3>${esc(s.t)}</h3><p class="meta">작성·발표: ${esc(s.by)} · ${SDL(s)?esc(SDL(s)):s.y?s.y+"년":"교과서에 연도 표기 없음"} · 주제 ${s.topic}</p><p class="quote small">${esc(s.ex)}</p>`;
   }
   // event objects: event, pWhat, order, pCareer
   const e=o;
@@ -5167,7 +5190,7 @@ function reveal(ok,T,q){
   if(q.mode==="source"){
     const st=$("stamp");st.textContent=T.y||"사료";st.className="stamp "+(ok?"ok":"bad");
     $("verdict").textContent=ok?"정답이에요.":"틀렸어요. 이렇게 기억해 두세요.";
-    $("detail").innerHTML=`<p class="detail"><b>${esc(T.t)}</b><span class="meta">작성·발표: ${esc(T.by)} · ${T.y?T.y+"년":"교과서에 연도 표기 없음"}</span><span class="meta">주제 ${T.topic}. ${TOPICS[T.topic]}</span></p>`;
+    $("detail").innerHTML=`<p class="detail"><b>${esc(T.t)}</b><span class="meta">작성·발표: ${esc(T.by)} · ${SDL(T)?esc(SDL(T)):T.y?T.y+"년":"교과서에 연도 표기 없음"}</span><span class="meta">주제 ${T.topic}. ${TOPICS[T.topic]}</span></p>`;
     $("reveal").classList.add("show");$("nextBtn").focus({preventScroll:true});
     $("reveal").scrollIntoView({behavior:"smooth",block:"nearest"});return;
   }
@@ -5178,7 +5201,7 @@ function reveal(ok,T,q){
   let more="";
   if(personQ){
     const others=eventsOf(q.ans,EV).filter(e=>e.id!==T.id).sort((a,b)=>a.y-b.y);
-    if(others.length)more=`<span class="meta">${esc(q.ans)}의 다른 활동: ${others.map(e=>`${e.y} ${esc(e.t)}`).join(" / ")}</span>`;
+    if(others.length)more=`<span class="meta">${esc(q.ans)}의 다른 활동: ${others.map(e=>`${YL(e)} ${esc(e.t)}`).join(" / ")}</span>`;
   }
   $("detail").innerHTML=`<p class="detail"><b>${T.y}</b> ${esc(T.t)}${T.p.length?`<span class="meta">관련 인물: ${esc(T.p.join(", "))}</span>`:""}${more}<span class="meta">주제 ${T.topic}. ${TOPICS[T.topic]}</span></p>`;
   $("reveal").classList.add("show");$("nextBtn").focus({preventScroll:true});
@@ -5243,7 +5266,26 @@ $("qPrev").onclick=()=>{if(qPv<0)qPv=qPast.length-1;else if(qPv>0)qPv--;else ret
 const curQ=()=>qPv>=0&&qPast[qPv]?qPast[qPv].q:session&&session.q;
 function starSync(){const q=curQ(),on=!!(q&&q.target&&star[q.target.id]);$("qStar").textContent=on?"★":"☆";$("qStar").setAttribute("aria-pressed",String(on))}
 function navSync(){$("qNextQ").disabled=!(qPv>=0||$("reveal").classList.contains("show"))}
-$("qStar").onclick=()=>{const q=curQ();if(!q||!q.target||!q.target.id)return;const id=q.target.id;if(star[id])delete star[id];else star[id]=Date.now();saveStar();starSync()};
+function openStarSheet(){const q=curQ();if(!q||!q.target||!q.target.id)return;const T=q.target,id=T.id,src=$("qStar"),r=src.getBoundingClientRect(),on=!!star[id];
+  const MS=matchMedia("(prefers-reduced-motion: reduce)").matches?0:460,EZ="cubic-bezier(.32,.72,0,1)";
+  const back=document.createElement("div");back.className="st-back";document.body.appendChild(back);
+  const card=document.createElement("div");card.className="st-card";card.setAttribute("role","dialog");card.setAttribute("aria-modal","true");card.setAttribute("aria-label","별표와 메모");
+  card.innerHTML=`<div class="st-in"><div class="st-head"><div><b>★ 별표 · 메모</b><span>${esc(T.t||T.q||"")}</span></div><button type="button" class="st-x" aria-label="닫기">×</button></div><textarea placeholder="헷갈린 점이나 외울 포인트를 적어 두세요. 오답 노트에 함께 모여요.">${esc(memo[id]||"")}</textarea><div class="st-row">${on?`<button type="button" class="btn ghost" data-k="off">별표 해제</button>`:""}<button type="button" class="btn" data-k="save">${on?"메모 저장":"별표하고 저장"}</button></div></div>`;
+  Object.assign(card.style,{left:r.left+"px",top:r.top+"px",width:r.width+"px",height:r.height+"px"});document.body.appendChild(card);
+  const W=Math.min(400,innerWidth-24);card.style.width=W+"px";card.style.height="auto";const H=Math.min(card.scrollHeight,innerHeight-32);
+  Object.assign(card.style,{width:r.width+"px",height:r.height+"px"});card.getBoundingClientRect();
+  card.style.transition=["left","top","width","height","border-radius","box-shadow","background"].map(p=>`${p} ${MS}ms ${EZ}`).join(",");
+  requestAnimationFrame(()=>{back.classList.add("on");card.classList.add("open");Object.assign(card.style,{left:Math.round((innerWidth-W)/2)+"px",top:Math.max(16,Math.round((innerHeight-H)/2))+"px",width:W+"px",height:H+"px",borderRadius:"18px"})});
+  const t0=setTimeout(()=>{card.style.height="auto";card.style.maxHeight=(innerHeight-32)+"px";card.style.overflow="auto";if(matchMedia("(pointer:fine)").matches)card.querySelector("textarea").focus()},MS+20);
+  const esck=e=>{if(e.key==="Escape")close()};
+  const close=()=>{clearTimeout(t0);document.removeEventListener("keydown",esck);const r2=src.getBoundingClientRect();card.style.overflow="hidden";card.style.height=card.offsetHeight+"px";card.getBoundingClientRect();
+    card.classList.remove("open");back.classList.remove("on");Object.assign(card.style,{left:r2.left+"px",top:r2.top+"px",width:r2.width+"px",height:r2.height+"px",borderRadius:"50%"});setTimeout(()=>{card.remove();back.remove()},MS)};
+  document.addEventListener("keydown",esck);back.onclick=close;card.querySelector(".st-x").onclick=close;
+  card.querySelectorAll("[data-k]").forEach(b=>b.onclick=()=>{const t=card.querySelector("textarea").value.trim();
+    if(b.dataset.k==="off")delete star[id];else star[id]=star[id]||Date.now();
+    if(t)memo[id]=t;else delete memo[id];saveStar();saveMemo();starSync();close()});
+}
+$("qStar").onclick=openStarSheet;
 $("qNextQ").onclick=()=>{if(qPv>=0){qPv=qPv<qPast.length-1?qPv+1:-1;qPastView();window.scrollTo(0,0)}else if($("reveal").classList.contains("show"))$("nextBtn").click()};
 new MutationObserver(navSync).observe($("reveal"),{attributes:true,attributeFilter:["class"]});
 $("starPick").onclick=()=>{const rv=settings.rv||{w:true,s:false};rv.s=!rv.s;settings.rv=rv;saveSet();renderHome()};
