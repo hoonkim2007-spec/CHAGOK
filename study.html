@@ -480,6 +480,44 @@ h1{letter-spacing:0}
 .homebar{position:sticky;top:0;z-index:60;background:var(--bg);box-shadow:0 0 0 100vmax var(--bg);clip-path:inset(0 -100vmax -1px);border-bottom:1px solid var(--line);margin:0 0 10px}
 .homebar .homelink{min-height:44px}
 body.splashing .homebar,#gate:not(.hidden)~.homebar{display:none}
+
+/* 설명 카드 */
+.exguide{font-size:.9rem;color:var(--muted);margin:4px 0 14px;line-height:1.6}
+.exnote{font-size:.85rem;color:var(--muted);margin:0 0 10px}
+.excard{border:1px solid var(--line);border-radius:16px;background:var(--surface);padding:18px 18px 16px;margin:0 0 14px}
+.exhd{display:flex;justify-content:space-between;gap:10px;font-size:.8rem;color:var(--muted);margin:0 0 6px}
+.exhd span:last-child{color:var(--accent);letter-spacing:.08em}
+.exkw{font-family:var(--serif);font-weight:800;font-size:1.45rem;line-height:1.35;margin:0 0 12px}
+.excard.duo .exkw{font-size:1.75rem}
+.exhint{font-size:.88rem;padding:0;margin:0 0 8px}
+.exlabels{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 10px}
+.exlabels span{font-size:.85rem;border:1px solid var(--line);border-radius:999px;padding:4px 10px}
+.exlabels span.miss{border-color:var(--bad);color:var(--bad);background:var(--bad-bg)}
+.extype{font:inherit;width:100%;border:1px solid var(--line);border-radius:10px;padding:10px 12px;font-size:.95rem;resize:vertical;background:var(--bg);color:var(--ink)}
+.exmine{font-size:.9rem;background:var(--accent-bg);border-radius:10px;padding:10px 12px;margin:0 0 12px;line-height:1.6}
+.exmine span{display:block;font-size:.75rem;font-weight:700;color:var(--accent);margin-bottom:2px}
+.expts{list-style:none;margin:0;padding:0}
+.expts li{border-top:1px solid var(--line-soft);padding:10px 0}
+.expts li:first-child{border-top:0;padding-top:2px}
+.expts p{margin:0;line-height:1.7;font-size:.97rem}
+.expts em{font-style:normal;font-weight:700;font-size:.78rem;color:var(--accent);display:inline-block;border:1px solid var(--accent);border-radius:6px;padding:0 6px;margin-right:7px;line-height:1.6;vertical-align:1px}
+.xk{font-weight:700}
+.xb{font:inherit;font-weight:700;border:0;border-bottom:2px solid var(--accent);background:var(--accent-bg);color:var(--accent);padding:0 3px;margin:0 1px;border-radius:4px 4px 0 0;cursor:pointer;letter-spacing:-.1em;line-height:1.5}
+.xb.on{letter-spacing:0;color:var(--ink);background:var(--ok-bg);border-color:var(--ok)}
+.xr{font:inherit;font-size:.85rem;border:1px dashed var(--line);background:none;color:var(--muted);border-radius:8px;padding:4px 10px;cursor:pointer}
+.exlv{margin:0 0 6px}.exlv .chip{font-size:.82rem;padding:6px 10px}
+.exg{display:flex;gap:6px;margin-top:8px}
+.exg button{font:inherit;flex:1;font-size:.85rem;border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:9px;padding:8px 4px;cursor:pointer}
+.exg button[data-g=o][aria-pressed=true]{background:var(--ok-bg);border-color:var(--ok);color:var(--ok);font-weight:700}
+.exg button[data-g=h][aria-pressed=true]{background:#FFF6DA;border-color:#B98900;color:#8A6600;font-weight:700}
+.exg button[data-g=x][aria-pressed=true]{background:var(--bad-bg);border-color:var(--bad);color:var(--bad);font-weight:700}
+.btn[disabled]{opacity:.45;cursor:default}
+.duopt{font:inherit;display:flex;gap:10px;width:100%;text-align:left;border:0;background:none;color:var(--ink);padding:0;cursor:pointer;line-height:1.7;font-size:.97rem}
+.duopt i{flex:0 0 26px;height:26px;border:1.5px solid var(--line);border-radius:7px;font-style:normal;display:flex;align-items:center;justify-content:center;font-weight:800;margin-top:2px}
+.duopt.s1 i{background:var(--ok-bg);border-color:var(--ok);color:var(--ok)}
+.duopt.s2 i{background:#FFF6DA;border-color:#B98900;color:#8A6600}
+.duopt.s1 span{color:var(--muted)}
+.exmiss{margin:0 0 16px;padding-left:18px;font-size:.92rem;line-height:1.7}
 </style>
 </head>
 <body>
@@ -517,7 +555,7 @@ body.splashing .homebar,#gate:not(.hidden)~.homebar{display:none}
   <p class="sub" id="introSub">한국사2 · 기말 범위 주제 12~27 (24 제외) · 어디서부터 시작할까요?</p>
   <button type="button" class="pick" data-v="light"><b>LIGHT</b><small>아직 암기를 시작하지 않았다면?</small></button>
   <button type="button" class="pick" data-v="deep"><b>DEEP</b><small>나의 상황을 파악하고 싶다면?</small></button>
-  <p class="foot">LIGHT는 연표 카드와 플래시카드, DEEP은 유형별 퀴즈와 오답 노트예요. 화면 위쪽에서 언제든 바꿀 수 있어요.</p>
+  <p class="foot">LIGHT는 연표 카드·플래시카드·설명 카드, DEEP은 유형별 퀴즈와 오답 노트예요. 화면 위쪽에서 언제든 바꿀 수 있어요.</p>
 </section>
 
 <!-- LIGHT: timeline cards + flashcards -->
@@ -538,7 +576,7 @@ body.splashing .homebar,#gate:not(.hidden)~.homebar{display:none}
   <div class="subjbar hidden" id="subjBar"></div>
   <div class="hidden" id="subjSoon">
     <h1 id="soonTitle"></h1>
-    <div class="soon"><b>준비 중이에요</b><p>기말고사 범위와 학습지가 나오면 주제 12부터의 문제가 이 칸에 열려요.</p><p>주제 1~11과 같은 형식(연도·사건·인물·순서·사료·변형·지엽·모의고사, 오답 노트, 학습 분석)으로 만들어져요.</p><p>그동안은 위에서 주제 1~11을 골라 복습할 수 있어요.</p></div>
+    <div class="soon"><b>준비 중이에요</b><p>기말고사 범위와 학습지가 나오면 주제 12부터의 문제가 이 칸에 열려요.</p><p>주제 1~11과 같은 형식(연도·사건·인물·순서·사료·지엽·모의고사, 오답 노트, 학습 분석)으로 만들어져요.</p><p>그동안은 위에서 주제 1~11을 골라 복습할 수 있어요.</p></div>
   </div>
   <div id="subjBody">
   <h1>더욱더 깊고 완벽하게</h1>
@@ -1723,7 +1761,7 @@ if(!ADATA)EV.forEach(e=>{const x=NEW_D[e.t];if(x){e.m=x[0];e.d=x[1]||0;e.dl=x[2]
 const ALLPEOPLE=[...new Set(EV.flatMap(e=>e.p))];
 const YMIN=MID?1906:Math.min(...EV.map(e=>e.y)),YMAX=MID?1945:Math.max(...EV.map(e=>e.y));
 const PERIODS=MO10?[{k:"all",l:"전체"},{k:"an",l:"선사~남북국",f:e=>e.y<918},{k:"gr",l:"고려",f:e=>e.y>=918&&e.y<1392},{k:"js",l:"조선",f:e=>e.y>=1392&&e.y<1863},{k:"gh",l:"개항기~대한 제국",f:e=>e.y>=1863&&e.y<1910},{k:"il",l:"일제 강점기",f:e=>e.y>=1910}]:!MID?[{k:"all",l:"전체"},{k:"40",l:"1945~50년대",f:e=>e.y<1960},{k:"60",l:"1960~70년대",f:e=>e.y>=1960&&e.y<1980},{k:"80a",l:"1980~1987",f:e=>e.y>=1980&&e.y<1988},{k:"88",l:"1988~현재",f:e=>e.y>=1988}]:[{k:"all",l:"전체"},{k:"10",l:"1910년대",f:e=>e.y<1920},{k:"20",l:"1920년대",f:e=>e.y>=1920&&e.y<1930},{k:"30",l:"1930~1945",f:e=>e.y>=1930}];
-const MODES=[{k:"mix",l:"섞어서"},{k:"event",l:"사건 고르기"},{k:"order",l:"순서 배열"},{k:"period",l:"시기 맞추기"},{k:"year",l:"연도 맞히기"},{k:"person",l:"인물 퀴즈"},{k:"source",l:"사료 퀴즈"},{k:"judge",l:"변형 문제"},{k:"jiyeop",l:"지엽"},{k:"photo",l:"교과서 사진"},{k:"exam",l:"라이트모의고사"}].filter(m=>m.k==="photo"?(!MID&&!!JY2):MID||(m.k!=="exam"&&(m.k!=="jiyeop"||JY2)));
+const MODES=[{k:"mix",l:"섞어서"},{k:"event",l:"사건 고르기"},{k:"order",l:"순서 배열"},{k:"period",l:"시기 맞추기"},{k:"year",l:"연도 맞히기"},{k:"person",l:"인물 퀴즈"},{k:"source",l:"사료 퀴즈"},{k:"jiyeop",l:"지엽"},{k:"photo",l:"교과서 사진"},{k:"exam",l:"라이트모의고사"}].filter(m=>m.k==="photo"?(!MID&&!!JY2):MID||(m.k!=="exam"&&(m.k!=="jiyeop"||JY2)));
 if(MO10)MODES.splice(0,MODES.length,{k:"mix",l:"섞어서"},{k:"kw",l:"키워드로 찾기"},{k:"fact",l:"대표 사실 고르기"},{k:"person",l:"인물 퀴즈"},{k:"order",l:"순서 배열"},{k:"source",l:"사료 퀴즈"});
 // people with 3+ events in different years → "activity order" questions
 const eventsOf=(name,ev)=>ev.filter(e=>e.p.includes(name));
@@ -4598,7 +4636,7 @@ function buildQuestion(ev,used,modeOverride){
     if(mode==="source"&&src.length){const q=buildSource(src,used);if(q.opts.length>=3)return q;mode="kw"}
     if(mode==="kw"||mode==="fact"){const q=buildKw(mode,used)||buildKw(mode==="kw"?"fact":"kw",used);if(q)return q;if(!ev.length&&src.length)return buildSource(src,used);mode="order"}
   }
-  if(mode==="mix")mode=shuffle(["year","year","event","pWho","pWhat","pCareer","order","period","source","source","judge","judge","judge","write"])[0];
+  if(mode==="mix")mode=shuffle(["year","year","event","pWho","pWhat","pCareer","order","period","source","source","write"])[0];
   if(mode==="write"){const w=buildWrite(false,used);if(w)return w;mode="year"}
   if(mode==="period"){const g=buildGen(ev.length?ev:pool(),used,false,["between"]);if(g){g.statKey="period";g.period=true;return g}mode="year"}
   if(mode==="judge"){const g=buildGen(ev.length?ev:pool(),used,false);if(g)return g;mode="year"}
@@ -4873,7 +4911,7 @@ function renderLight(){
    all.forEach(t=>mk(t,light.topics.includes(t),()=>{const i=light.topics.indexOf(t);if(i>=0)light.topics.splice(i,1);else light.topics.push(t);if(light.topics.length===all.length)light.topics=[]}));}
   {const ts=light.topics.slice().sort((a,b)=>a-b);
    $("lTopicName").textContent=!ts.length?("주제 번호를 여러 개 눌러 골라 볼 수 있어요."+(MO10?" 1~11은 한국사1, 12~22는 한국사2 주제 1~11(일제 강점기)이에요.":"")):ts.length===1?`주제 ${ts[0]}. ${TOPICS[ts[0]]}`:`주제 ${ts.join(", ")} 선택 · DEEP으로 넘어가면 같은 범위로 맞춰져요.`;}
-  chipRow($("lTabs"),MO10?[{k:"kc",l:"핵심 카드"},{k:"tl",l:"연표 카드"},{k:"fc",l:"플래시카드"}]:[{k:"tl",l:"연표 카드"},{k:"fc",l:"플래시카드"}],light.tab,k=>{light.tab=k;saveLight();renderLight()});
+  chipRow($("lTabs"),MO10?[{k:"kc",l:"핵심 카드"},{k:"tl",l:"연표 카드"},{k:"fc",l:"플래시카드"}]:[{k:"tl",l:"연표 카드"},{k:"fc",l:"플래시카드"}].concat(EXL.length?[{k:"ex",l:"설명 카드"}]:[]),light.tab,k=>{light.tab=k;saveLight();renderLight()});
   const body=$("lBody");
   if(light.tab==="kc"&&MO10){
     const ks=KWS.filter(inLT),ts=[...new Set(ks.map(x=>x.topic))].sort((a,b)=>a-b);
@@ -4883,6 +4921,7 @@ function renderLight(){
     return;
   }
   if(light.tab==="kc")light.tab="tl";
+  if(light.tab==="ex"){if(EXL.length){renderEx(body);return}light.tab="tl"}
   if(light.tab==="tl"){
     const ev=lightEv(),srcT=SRC.filter(x=>x.y&&inLT(x)),saT=SA.filter(x=>x.y&&inLT(x)),ys=[...new Set(ev.map(e=>e.y).concat(srcT.map(x=>x.y),saT.map(x=>x.y)))].sort((a,b)=>a-b);
     body.innerHTML=`<p class="fcmeta"><span>사건 ${ev.length} · 사료 ${srcT.length} · 단체 ${saT.length}${SA.filter(inLT).length>saT.length?` · 용어 ${SA.filter(inLT).length-saT.length}(플래시카드)`:""}</span><span>✓ 플래시카드에서 알았던 것</span></p>`+ys.map(y=>`<div class="tl-y"><b>${y}</b><ul>`+
@@ -4916,6 +4955,450 @@ function renderLight(){
   on("fcAgain",()=>{fcStart(false);renderLight()});
   on("fcAgainU",()=>{fcStart(true);renderLight()});
   on("fcDeep",()=>setView("deep"));
+}
+// ---- 설명 카드 [주제, 키워드, 시기, [[포인트 이름, 내용 — [[ ]]는 빈칸이 될 핵심어]]] · 교과서 본문 기준
+const EXC=[
+[12,"조선 건국 준비 위원회(건준)","1945. 8.",[
+ ["결성","일본 패망 직전 조선 총독부 정무 총감이 일본인의 안전을 요구하자 [[여운형]]이 정치범 석방·식량 확보·치안 유지·정치 활동의 자유를 약속받고 수락"],
+ ["조직","여운형·[[안재홍]] 등이 [[조선 건국 동맹]]을 기반으로 조직 → 전국 시·군과 직장에 지부, 치안 유지와 실질적인 행정권 행사"],
+ ["전개","미군 진주가 결정되자 정부로 인정받기 위해 [[조선 인민 공화국]] 수립 선포, 지부를 [[지방 인민 위원회]]로 개편"],
+ ["결과","미군정은 조선 인민 공화국을 인정하지 않고 인민 위원회를 군대·경찰로 해산"]]],
+[12,"미군정의 통치","1945. 9.~",[
+ ["시작","1945년 9월 9일 서울 진주, [[조선 총독부]] 접수, 맥아더 포고 제1호(38도선 이남 행정권은 본관의 권한 아래)"],
+ ["정책","총독부의 한국인 관료와 경찰을 [[그대로 근무]]하게 함(친일 세력 처벌을 바란 한국인의 뜻과 다름), 조선 인민 공화국·[[대한민국 임시 정부]] 불인정, '미군정만이 유일한 정부'"],
+ ["경제","노동자의 자율적 공장 경영 불인정, 재정 적자로 [[화폐 과도 발행]] → 물가 상승, 식량 수집·배급 통제"],
+ ["저항","1946년 9월 [[철도 노동자 총파업]], 10월 [[대구]]에서 식량 부족·경찰 반감으로 항쟁"]]],
+[12,"광복 직후의 정치 세력","1945",[
+ ["우파","송진우·[[김성수]] 등 [[한국 민주당]] 결성, 미군정과 긴밀(친일파 처벌에 미온적) / [[이승만]] 귀국(반공, 친일파 처벌에 미온적)"],
+ ["좌파","[[박헌영]]이 [[조선 공산당]] 재건해 좌파 결집(사회주의 국가 건설·친일파 처벌 주장)"],
+ ["중도파","[[여운형]]·안재홍·[[김규식]] — 자주적 국가 건설, 필요하면 미군정과 협력, 미소 대결이 격화되자 설 자리를 잃음"],
+ ["임시 정부","[[김구]] 등 임시 정부 요인 귀국 — 통일된 자주적 민주 국가 건설, 친일파 처벌 주장"],
+ ["북한","소련군이 좌파 권력 장악을 배후 지원, [[김일성]] 후원 → [[조만식]] 등 민족주의 세력 약화"]]],
+[12,"모스크바 3국 외상 회의","1945. 12.",[
+ ["결정","미·영·소 외무 장관 → 한국에 [[민주주의 임시 정부]] 수립, 이를 위해 [[미소 공동 위원회]] 설치, 최고 [[5년]]의 신탁 통치"],
+ ["국내 반응","전체 내용이 아니라 [[신탁 통치]]라는 이름만 부각 → 김구 등 임시 정부 세력 즉각 반탁 운동, 이승만·우파 가담"],
+ ["좌파 입장","처음엔 반탁 → 임시 정부 수립이 불가피하다고 보고 [[결정 지지]]로 전환('삼상 결정 절대 지지')"],
+ ["결과","[[좌우 대립]] 격화 / 친일파는 반탁 운동에 참여해 반민족 행위를 세탁하려 함"]]],
+[13,"제1차 미소 공동 위원회와 정읍 발언","1946",[
+ ["회의","1946년 3월 서울 덕수궁 석조전, 임시 정부 수립 협의에 참여할 [[단체]]를 두고 대립(미국: 모든 단체 / 소련: 결정 지지 세력만) → [[결렬]]"],
+ ["정읍 발언","결렬 후 [[이승만]]이 정읍에서 [[남한만이라도]] 정부를 수립하자고 공개 주장"]]],
+[13,"좌우 합작 운동","1946~1947",[
+ ["결성","단독 정부 논의가 분단으로 이어질까 우려 → 중도파 [[여운형]]·[[김규식]]이 좌우 합작 위원회 결성, [[미군정]]이 지원"],
+ ["7원칙","미소 공동 위원회 재개, 남북 통합 임시 정부 수립, [[토지 개혁]], [[친일파 청산]]"],
+ ["갈등","토지 개혁(유상 몰수·체감 매상 → 좌파 반대, 무상 분여 → 우파 반대)과 친일파 청산에서 좌우 충돌"],
+ ["결과","여운형 [[암살]], [[제2차 미소 공동 위원회]] 결렬 → 사실상 중단"]]],
+[13,"유엔 총선거 결정과 남북 협상","1947~1948",[
+ ["유엔 상정","미국이 한국 문제를 [[유엔]]에 상정 → 유엔 총회가 남북한 [[인구 비례]] 총선거 결정"],
+ ["소총회","유엔 한국 임시 위원단이 [[소련]]의 반대로 북한에 못 들어감 → 유엔 소총회 '[[감시가 가능한 지역]]' 선거 결의"],
+ ["남북 협상","1948년 4월 [[김구]]·김규식이 평양에서 김일성·김두봉과 회담 → [[외국 군대 철수]], 내전 반대, 통일 정부 수립 결의('삼천만 동포에게 읍고함')"],
+ ["결과","남한은 이미 선거 준비에 들어가 성과 없음"]]],
+[13,"5·10 총선거와 대한민국 정부 수립","1948",[
+ ["총선거","한반도 최초의 [[보통 선거]] / 김구·김규식 등은 [[남한 단독 선거]]에 반대해 불참"],
+ ["제헌 국회","국호 '[[대한민국]]', 헌법 공포([[7월 17일]]) — 3·1 운동으로 건립된 대한민국 계승, 민주 공화국, 경제적 균등 지향"],
+ ["정부 수립","국회가 대통령 [[이승만]]·부통령 [[이시영]] 선출 → 1948년 8월 15일 정부 수립"],
+ ["국제 승인","유엔 총회가 '유엔 감시 아래 선거가 실시된 지역에서 [[유일한 합법 정부]]'로 승인"]]],
+[13,"제헌 헌법의 내용","1948. 7.",[
+ ["정통성","전문에 [[3·1 운동]]으로 건립된 대한민국의 독립 정신 계승(임시 정부 법통)"],
+ ["정치","제1조 대한민국은 [[민주 공화국]] / 대통령·부통령은 [[국회]]에서 선거, 임기 [[4년]], 1차 중임 가능"],
+ ["경제·교육","초등 교육 [[의무·무상]], 농지는 [[농민에게 분배]], 중요 산업은 [[국영 또는 공영]]"],
+ ["친일 청산","제101조 — 8·15 이전 악질적 [[반민족 행위]]를 처벌하는 특별법 제정 가능"]]],
+[13,"제주 4·3 사건","1948. 4. 3.",[
+ ["발단","1947년 3·1 운동 기념 대회에서 [[경찰 발포]]로 6명 사망 → 총파업 → 미군정이 경찰·[[서북 청년단]]으로 탄압"],
+ ["봉기","1948년 4월 3일 [[남로당 제주 지부]] 중심으로 [[단독 정부 수립 반대]] 무장봉기, 미군정에 대한 분노가 겹쳐 대규모 항쟁"],
+ ["피해","정부 수립 후인 [[1954년]]까지 중산간 마을 주민 등 학살, 희생자 약 [[3만 명]]"],
+ ["이후","2000년 진상 규명·명예 회복 [[특별법]] 제정"]]],
+[13,"여수·순천 10·19 사건","1948. 10.",[
+ ["발단","이승만 정부가 여수 주둔 군대에 [[제주 출동]] 명령 → 일부 군인이 거부하고 무장봉기"],
+ ["진압","정부가 [[계엄령]] 선포, 진압 과정에서 수많은 민간인 희생"],
+ ["이후","[[국가 보안법]] 제정, 반공주의로 진상 규명을 막음 → 2021년 특별법 제정"]]],
+[13,"북한 정권 수립","1946~1948",[
+ ["임시 기구","1946년 2월 김일성 위원장의 [[북조선 임시 인민 위원회]] → [[토지 개혁]], 남녀평등권 법령, 주요 산업 국유화, 노동 법령"],
+ ["정권 수립","대한민국 정부 수립 후 선거로 [[최고 인민 회의]] 구성 → 헌법 제정, 김일성 [[수상]] 선출 → [[1948년 9월 9일]] 조선 민주주의 인민 공화국"]]],
+[14,"반민족 행위 처벌법과 반민 특위","1948~1949",[
+ ["설치","제헌 헌법의 친일 청산 규정 → 1948년 9월 [[반민법]] 제정, 10월 위원장 [[김상덕]]의 반민 특위 구성"],
+ ["활동","국민의 지지 속에 반민족 행위자 조사, 침략 전쟁에 협력한 기업가·사회 지도층 기소"],
+ ["방해","이승만이 [[반공]]을 내세워 비판 담화 / 고문 경찰 [[노덕술]] 체포 후 방해 본격화, 경찰이 [[반민 특위 사무실]] 습격"],
+ ["해체","[[국회 프락치 사건]]으로 의원 체포 → 반민법 [[시효 단축]], 반민 특위 해체 → 친일파 청산 실패"]]],
+[14,"농지 개혁","1949~1950",[
+ ["배경","농민의 식민지 지주제 청산 요구, 1946년 북한 토지 개혁 / 미군정은 지주 반대로 [[신한 공사]] 농지만 유상 매각"],
+ ["시행","제헌 헌법에 따라 1949년 [[농지 개혁법]] 제정, 다음 해부터 시행 — [[유상 매수, 유상 분배]]"],
+ ["방식","농민은 수확량의 [[150%]]를 [[5년]]에 나눠 상환 / 지주에게 [[지가 증권]] 발행 → 산업 자본가 전환 시도, 6·25 전쟁으로 실패"],
+ ["결과","미리 땅을 판 지주, 대금을 못 내 다시 판 농민도 있었지만 대다수 농민이 [[자작농]]이 되어 지주 소작제 갈등 사라짐, 생산량 증가"]]],
+[14,"귀속 재산 처리","1948~",[
+ ["관리","미군정이 일본인이 남긴 산업 시설·재산을 [[귀속 재산]]으로 관리(한국인은 '적산'이라 부름) → 정부 수립 후 이관(국가 총자산의 80%)"],
+ ["처리","제헌 헌법은 주요 산업 국영·공영이었지만 이승만 정부가 [[귀속 재산 처리법]]으로 [[민간에 매각]]"],
+ ["결과","귀속 사업체를 사들인 기업가가 [[재벌]]로 성장, 자본주의 경제 체제가 자리 잡음"]]],
+[15,"6·25 전쟁의 배경과 발발","1950. 6. 25.",[
+ ["북한","미·소군 철수 후 김일성이 [[소련과 중국]]을 방문해 무기 지원·파병 약속을 얻음, 국공 내전에 참여한 [[조선 의용군]] 귀국으로 군사력 강화"],
+ ["정세","38도선 부근 군사 충돌, 1950년 1월 [[애치슨 라인]] 발표 — 한국과 타이완 제외"],
+ ["발발","1950년 6월 25일 북한군 기습 남침 → 유엔 안보리 규탄, 미군 주축 [[16개국]] 유엔군 파병"]]],
+[15,"6·25 전쟁의 전개","1950~1953",[
+ ["남침","북한군 [[3일]] 만에 서울 점령, [[낙동강]] 전선까지 밀림"],
+ ["반격","[[인천 상륙 작전]](9. 15.) → 서울 수복(9. 28.) → 38도선 넘어 압록강으로"],
+ ["중국군 개입","[[중국군]] 참전(10월) → 국제전, [[1·4 후퇴]]로 서울 다시 빼앗김 → 재수복 후 지금의 군사 분계선 일대에서 대치"],
+ ["교착","1·4 후퇴 이후 전선 교착 → [[소련]]의 제안으로 정전 협상"]]],
+[15,"정전 협정","1953. 7. 27.",[
+ ["쟁점","[[군사 분계선]] 설정과 [[포로 교환]] — 공산군 '무조건 본국 송환' vs 유엔군 '[[자유의사]] 존중'"],
+ ["협상 중","2년간 고지전 계속(협정 순간 대치선이 군사 분계선) / 이승만의 [[반공 포로 석방]], 정전 반대 시위"],
+ ["체결","자유의사에 따른 교환 합의 → 1953년 7월 27일 유엔군과 공산군 측이 체결, 남북 2km [[비무장 지대]]"],
+ ["이후","[[한미 상호 방위 조약]]으로 미군 주둔, [[제네바 회담]](1954) 성과 없음 → 전쟁을 끝내지 못하고 중단된 상태"]]],
+[15,"전쟁 중 민간인 학살","1950~1951",[
+ ["북한군","지주·자본가·군인·경찰과 그 가족 학살, 퇴각하며 지식인·정치인 [[납북]]"],
+ ["국군·경찰","좌파 수감자와 [[국민 보도 연맹]] 가입자 학살 / 1951년 [[거창 사건]](국군이 주민 719명 학살)"],
+ ["미군","충북 영동 [[노근리]]에서 피란민 학살"],
+ ["회복","4·19 후 유족회 → 5·16 후 탄압 → 민주화 이후 진상 규명·명예 회복(거창 사건 특별법 1996)"]]],
+[15,"6·25 전쟁의 영향","1953~",[
+ ["군사","군비 경쟁 — 국군 10만 → [[63만]], 북한 100만 이상 / 군사적 긴장 지속"],
+ ["정치","민주주의·다원주의 축소 — 이승만은 반대파를 [[공산주의자]]로 몰아 제거, 김일성은 [[남로당]] 출신 숙청 → 분단 고착"],
+ ["국제","[[중국]]의 위상·북한 영향력 확대 / [[일본]]은 전쟁 특수로 경제 회복, 아시아 반공 거점"],
+ ["사회","전쟁고아·[[이산가족]] 발생, 산업 시설·농지 파괴"]]],
+[16,"원조 경제와 삼백 산업","1950년대",[
+ ["원조","미국이 자본주의 번영을 보여 주려 지원 — 생필품과 면직물·설탕·밀가루 같은 [[소비재 원료]]"],
+ ["산업","원조 물자를 가공하는 [[삼백 산업]](면방직·제당·제분) 중심 소비재 산업 발달, 배분 과정의 [[정경 유착]] → 재벌 성장"],
+ ["문제","값싼 미국 [[농산물]]로 농산물 가격 하락·농가 부채 / 판매 대금 상당 부분이 [[국방비]]로 → 산업 투자 부족"],
+ ["변화","1950년대 말 [[무상 원조]] 축소 → 기업 파산·실업 → 정부가 경제 개발 계획 수립"]]],
+[16,"북한의 전후 복구","1954~",[
+ ["복구","사회주의 국가 원조, 1954년 [[3개년 계획]]으로 전쟁 전 수준 회복"],
+ ["체제","[[농업 협동화]] → 모든 토지가 협동조합 소유, 개인 상공업 불인정 → 사회주의 경제 체제"],
+ ["한계","원조 대부분을 [[군수·중화학 공업]]에 투자 → 주민 생활 수준 그대로, 농업 현물세로 농민 불만"]]],
+[16,"전후 사회 변화","1950년대",[
+ ["도시","[[귀환 동포]]·[[월남민]]·이농민이 도시로 → 판잣집, 날품팔이, 도시 팽창"],
+ ["가족","[[소가족]] 중심으로 변화, 남편을 잃은 여성(약 30만)의 사회·경제 활동 → [[가부장제]] 변화, 고아의 국외 입양"],
+ ["교육","6-3-3 [[학제]], 사범 학교, 야간 중학교·[[공민학교]] / 취학률 상승 → '[[한글세대]]', 입시 경쟁 과열"]]],
+[17,"발췌 개헌","1952",[
+ ["배경","1950년 총선에서 이승만 비판 세력 다수 당선 + [[국민 방위군 사건]]·거창 사건 폭로 → 국회 간선으로는 재선 불투명"],
+ ["내용","[[직선제]]와 [[내각 책임제]]를 절충한 개헌안"],
+ ["과정","[[계엄령]] 선포, 야당 의원을 공산주의자로 몰아 연행, 헌병·폭력배가 국회를 둘러싼 가운데 통과"],
+ ["결과","전쟁 중 직선제 선거로 이승만 당선(제2대)"]]],
+[17,"사사오입 개헌","1954",[
+ ["내용","헌법 공포 당시 대통령은 [[중임 제한]]을 적용하지 않는다(부칙)"],
+ ["표결","재적 203명의 3분의 2인 [[136]]명이 필요했는데 찬성 [[135]]표 → 부결"],
+ ["번복","이틀 뒤 자유당이 [[사사오입(반올림)]] 억지 논리로 통과 선포"],
+ ["결과","장기 집권 가시화 → 거대 야당 [[민주당]] 결성, 제외된 혁신 세력은 진보당 추진 위원회"]]],
+[17,"1956년 대통령 선거","1956",[
+ ["선거전","민주당 '[[못 살겠다 갈아보자]]', 후보 [[신익희]]가 지지를 얻었으나 급사 → 이승만 당선"],
+ ["결과","무소속 [[조봉암]]이 유효 투표 30% 득표, 부통령은 민주당 [[장면]] 당선 → 야당 지지 확인(무효표 다수는 신익희 추모표)"]]],
+[17,"진보당 사건과 이승만 독재","1958",[
+ ["진보당","조봉암과 혁신 세력이 결성(1956) — [[평화 통일]], 공산 독재와 부패한 자본주의 독재를 모두 배격하는 '[[제3의 길]]'"],
+ ["탄압","평화 통일론이 북한을 이롭게 한다며 [[간첩]] 혐의 → 진보당 해산, 조봉암 [[사형]]"],
+ ["독재","[[국가 보안법]] 개정, 『[[경향신문]]』 폐간 / 동상·생일 행사 등 우상화, 학생은 [[학도 호국단]]"]]],
+[17,"북한의 독재 체제 강화","1950년대",[
+ ["숙청 1","전쟁 중 옌안파 김무정·소련파 허가이 숙청, 패전 책임으로 [[박헌영]]과 남로당 제거"],
+ ["숙청 2","김일성 [[중공업]] 우선 vs 옌안파 경공업 우선·권력 독점 비판 → [[8월 종파 사건]](1956)으로 대숙청"],
+ ["체제","반미 애국주의, [[천리마 운동]] / 중소 대립 속 독자 노선 → [[주체사상]]"]]],
+[18,"3·15 부정 선거","1960. 3. 15.",[
+ ["배경","야당 대통령 후보 [[조병옥]] 사망 → 이승만 당선 확실, 고령 이승만 유고 시 부통령이 승계 → 자유당 [[이기붕]]을 부통령에 당선시키려 부정 선거 준비"],
+ ["2·28","대구 고등학생들이 장면 유세에 못 가게 한 [[일요일 등교]]에 항의해 시위(2·28 민주 운동)"],
+ ["부정","강제 입당·금품 살포, [[조 편성 투표]] 등 부정 선거 자행 / 민주당이 계획 폭로"]]],
+[18,"4·19 혁명","1960. 4.",[
+ ["확산","마산 시위에 [[경찰 발포]](3·15 의거) → 4월 11일 [[김주열]] 시신 발견 → 시위 격화"],
+ ["4월 19일","4월 18일 [[고려대]] 학생 정치 깡패 습격 → 19일 수십만이 [[경무대]]로, 경찰 발포·비상계엄"],
+ ["하야","4월 25일 [[대학교수 시국 선언]], 계엄군 중립, 미국도 사퇴 촉구 → 4월 26일 이승만 하야, [[하와이]] 망명"],
+ ["의의","학생과 시민이 독재 정권을 무너뜨린 [[민주 혁명]], 이후 민주화 운동의 밑거름"]]],
+[18,"장면 내각","1960~1961",[
+ ["헌법","[[내각 책임제]]와 [[양원제]](참의원·민의원) 개헌 → 총선 민주당 승리, 국무총리 장면"],
+ ["민주화","언론·출판·집회 법률 개정, [[지방 자치 단체장 직선제]] 부활 / 학생회·[[교원 노동조합]]·노조 결성, 학살 유족 진상 요구"],
+ ["경제","[[경제 제일주의]] — 경제 개발 계획, 국토 건설 사업"],
+ ["통일 운동","대학생 [[남북 학생 회담]] 제안, 중립화론 / 장면 내각은 [[유엔 감시 자유 총선거]] 고수하며 반대 → 5·16으로 중단"]]],
+[19,"5·16 군사 정변","1961. 5. 16.",[
+ ["정변","박정희 등 군인이 비상계엄, 장면 내각·의회 해산"],
+ ["군사 정부","[[국가 재건 최고 회의]]가 입법·행정·사법 장악(의장 박정희), [[중앙정보부]]로 비판 세력 감시"],
+ ["민정 이양","[[대통령 중심제]]·단원제 개헌, 이양 약속 어기고 [[민주 공화당]] 비밀 창당 → 1963년 대통령 당선"]]],
+[19,"한일 협정과 6·3 시위","1964~1965",[
+ ["배경","[[경제 개발 자금]] 마련 + 한·미·일 집단 안보를 원한 미국 입장"],
+ ["메모","1962년 [[김종필·오히라]] 회담 — 금액과 방식만 적고 자금의 [[명목]]은 없음"],
+ ["6·3 시위","사과·배상 없는 국교 정상화에 '[[굴욕 외교]]' 반대 시위 → 휴교령·계엄령, 제1차 [[인혁당 사건]] 조작"],
+ ["체결","1965년 [[한일 기본 조약]]·청구권 협정, 여당 단독 비준 → [[사과와 배상]] 미명시, 일본은 지금도 징용 등 배상 거부"]]],
+[19,"베트남 파병","1964~1973",[
+ ["대가","미국 요청 → [[군사 원조·차관]], 국군 현대화, 한국 기업 건설 참여 보장"],
+ ["규모","1964년 비전투 요원 → 이듬해 전투병, 8년 6개월간 [[32만]]여 명"],
+ ["성과","군인 송금·군수 물자 수출·건설 참여로 [[외화]] 획득"],
+ ["문제","사상자, [[고엽제]] 피해, 베트남 민간인 피해, [[라이따이한]]"]]],
+[19,"제1·2차 경제 개발 5개년 계획","1962~1971",[
+ ["육성","섬유·봉제·신발 [[경공업]], 화학 비료·시멘트·정유 [[기간 산업]]"],
+ ["지원","기업 세금 감면, [[경부 고속 도로]] 등 사회 간접 자본, 저임금 기반 [[노동 집약적]] 수출 산업"],
+ ["성과","연평균 7.9%·9.6% 성장, 1964년 수출 1억 달러 → '[[수출의 날]]'"],
+ ["한계","원자재 수입 가공으로 [[무역 수지 악화]], [[차관]]이 외채로 → 대외 의존 심화"]]],
+[19,"3선 개헌","1969",[
+ ["배경","1967년 박정희 재선 / 1968년 북한 [[청와대 습격]]·[[푸에블로호]] 나포 → [[향토 예비군]], 교련"],
+ ["반대","대통령 [[3회 연임]] 허용 개헌에 야당·재야가 범국민 투쟁 위원회, 학생 시위"],
+ ["통과","여당 의원만 따로 모여 [[편법]]으로 통과"]]],
+[19,"전태일 분신","1970",[
+ ["실태","평화 시장 어린 여공 — 평균 18세, 하루 15시간 노동, 시다공은 평균 15세"],
+ ["노력","노동 환경 실태 조사를 [[노동청]]에 제출, 대통령에게 탄원서 → 성과 없음"],
+ ["분신","1970년 '[[근로 기준법을 준수하라]]', '우리는 기계가 아니다' 외치며 분신"]]],
+[20,"닉슨 독트린과 7·4 남북 공동 성명","1969~1972",[
+ ["정세","1969년 [[닉슨 독트린]](아시아 분쟁에 군사 개입 안 함) → 냉전 완화, 미국이 남북 대화 요구·[[주한 미군 일부 철수]]"],
+ ["대화","1971년 이산가족 위한 [[남북 적십자 회담]]"],
+ ["성명","1972년 서울·평양 동시 발표, [[자주·평화·민족 대단결]] 통일 3대 원칙 → 최초의 평화 통일 합의"],
+ ["악용","북한 [[사회주의 헌법]](주체사상, 김일성 주석) / 남한 [[유신 체제]] — 독재 강화에 이용"]]],
+[20,"유신 헌법 제정","1972",[
+ ["배경","1971년 대선에서 [[김대중]]에게 [[근소한 표 차이]]로 승리, 총선에서 야당 약진 → 여당이 [[개헌 정족수]] 확보 실패 → 국가 비상사태 선포"],
+ ["과정","7·4 공동 성명 3개월 뒤 '[[10월 유신]]' 선언 → 국회 해산·정당 활동 중지·비상계엄 → [[비상 국무 회의]]가 헌법안 → [[국민 투표]]로 확정"],
+ ["선출","대통령은 [[통일 주체 국민 회의]]에서 토론 없이 무기명 투표, 임기 [[6년]], 연임 제한 없음 → 영구 집권 가능(12월 박정희 단독 출마 당선)"],
+ ["권한","국회 의원 [[3분의 1]] 추천, [[국회 해산권]], [[긴급 조치권]] → 삼권 분립 무력화"],
+ ["비교","3선 개헌 헌법(직선·4년·3기까지) → 유신 헌법([[간선]]·6년·제한 없음), 주권 행사도 '대표자나 국민 투표'로 제한"]]],
+[20,"긴급 조치","1974~1979",[
+ ["성격","유신 헌법에 규정된 헌법적 효력의 특별 조치 — 국민 [[기본권 제한]], 법률 효력 중지"],
+ ["1·2호","1호(1974): 유신 헌법 반대·비판 시 [[영장 없이]] 구속 / 2호: [[비상 군법 회의]] 설치"],
+ ["9호","1975년 — 연대 책임, 보도 금지, 휴교·폐간 → 1979년 12월까지 [[4년 이상]] 지속"],
+ ["평가","2022년 대법원 '9호는 [[위헌]]', 국가 배상 책임 인정"]]],
+[20,"중화학 공업화","1970년대",[
+ ["위기","세계 경제 침체로 경공업 수출 부진, 차관 기업 도산 위기 → [[8·3 조치]](1972) 사채 신고·이자 경감"],
+ ["추진","제3·4차 계획 [[수출 주도형 중화학 공업화]], 포항·울산·창원·여수 공업 단지, [[포항 제철]]"],
+ ["극복","1973년 [[제1차 석유 파동]] → [[중동 건설]] 외화로 극복, 1977년 [[100억 달러]] 수출 조기 달성"],
+ ["한계","대기업 집중 투자 → [[재벌]] 중심 경제 구조"]]],
+[20,"새마을 운동과 도시 문제","1970년대",[
+ ["도시","급격한 도시화로 주택·교통·환경 문제, 빈민촌 철거·이주 → [[광주 대단지 사건]](1971, 지금의 성남)"],
+ ["농촌","공업화와 저임금·[[저곡가]] 정책으로 어려움"],
+ ["새마을 운동","1970년 시작 — 농어촌 근대화·생활 환경 개선·소득 증대, 시멘트·철근 지원으로 마을 길·[[초가지붕]] 개량 / [[유신 체제 정당화]] 비판"],
+ ["교육","1969년 중학교 [[무시험 추첨제]], 1973년 [[고교 평준화]]"]]],
+[21,"유신 반대 운동","1973~1976",[
+ ["서명 운동","대학생이 먼저 → [[장준하]] 등 재야의 [[개헌 청원 100만인 서명 운동]](열흘 만에 30만) → 긴급 조치로 체포"],
+ ["민청학련","1974년 전국 대학 동시 시위 계획 → 정부 전복 혐의로 실형 / [[인혁당 재건위 사건]] 조작 — 8명 사형, [[18시간]] 만에 집행(2007 재심 무죄)"],
+ ["종교·언론","천주교 [[정의 구현 전국 사제단]] / 기자들의 [[자유 언론 실천 선언]], 동아일보 [[백지 광고]] 사태에 시민 격려 광고"],
+ ["1976","명동 성당 [[3·1 민주 구국 선언]] — 긴급 조치 철폐, 박정희 퇴진 요구"]]],
+[21,"1970년대 노동·농민 운동","1970년대",[
+ ["노동","섬유 산업 [[여성 노동자]] 중심으로 [[어용 노조]] 반대 노조 민주화 운동(동일 방직 사건, 블랙리스트)"],
+ ["정부","저임금 유지 위해 단체 교섭권·행동권 제한 특별법 / 노동자는 8시간 노동·임금 인상·생리 휴가 요구"],
+ ["농민","저곡가·도농 격차 → [[함평 고구마 피해 보상 투쟁]](1976~, 3년 만에 보상)"]]],
+[21,"YH 무역 사건","1979",[
+ ["배경","1978년 총선 [[신민당]] 득표율이 공화당 앞섬 / [[제2차 석유 파동]]으로 중화학 공업 침체·무역 적자"],
+ ["농성","가발 수출 업체 YH 무역 여성 노동자들이 부당 폐업에 항의해 [[신민당사]]에서 농성 → 강제 진압, 노동자 사망"],
+ ["제명","신민당 총재 [[김영삼]]이 정부 비판 → 여당이 국회에서 [[제명]]"]]],
+[21,"부마 민주 항쟁과 10·26 사태","1979. 10.",[
+ ["시작","10월 16일 [[부산대]] 학생 — '유신 헌법 철폐, 야당 탄압 금지, 반윤리적 기업주 엄단, [[부가 가치세 폐지]]'"],
+ ["확대","부산·[[마산]]·창원 대학생·시민 참여(물가 폭등·빈부 격차 불만) → 정부 [[공수 부대]] 투입"],
+ ["붕괴","대책을 둘러싼 정권 내부 갈등 → 중앙정보부장 [[김재규]]가 박정희 피살(10·26) → 유신 독재 종말"]]],
+[21,"1970년대 청년 문화와 검열","1970년대",[
+ ["청년 문화","[[통기타·청바지]], 장발·미니스커트로 체제 규범에서 벗어나려 함"],
+ ["검열","1975년 '[[공연 예술 정화 방침]]' — 히트곡들을 저속·퇴폐 이유로 금지"],
+ ["상징","김민기의 「[[아침 이슬]]」 금지곡 지정 → 시위·노동 현장에서 널리 불림"]]],
+[22,"12·12 사태와 서울의 봄","1979~1980",[
+ ["10·26 이후","제주 제외 전국 비상계엄, 유신 헌법 그대로 → [[최규하]] 대통령 선출"],
+ ["12·12","[[전두환]] 중심 [[신군부]]의 군사 반란 → 군권 장악"],
+ ["서울의 봄","1980년 봄 유신 헌법 폐지·신군부 퇴진·계엄 해제 요구, 5월 15일 [[서울역]] 집회 → 자진 해산 / 4월 [[사북 항쟁]]"],
+ ["5·17","[[비상계엄 전국 확대]], 국회 기능 정지, 김대중 등 체포, 휴교령"]]],
+[22,"5·18 민주화 운동","1980. 5.",[
+ ["발단","5월 18일 [[전남대]] 정문에서 계엄군이 학생 폭행·연행 → 시민 합류"],
+ ["무장","도청 앞 집회에 계엄군 [[발포]] → [[시민군]] 조직"],
+ ["자치","계엄군 외곽 철수·[[언론 통제]]·교통 통신 차단 / [[시민 수습 대책 위원회]], 주먹밥·헌혈의 시민 자치 공동체, 『투사 회보』"],
+ ["진압","5월 27일 탱크·헬기 동원해 [[전남도청]] 장악"],
+ ["의의","한국 민주화 운동의 토대, 2011년 [[유네스코 세계 기록 유산]] / 미국 책임을 묻는 반미 운동으로 이어짐"]]],
+[22,"전두환 정부","1980~1988",[
+ ["장악","[[국가 보위 비상 대책 위원회]]로 정권 장악 — 정치인 통제, [[언론 통폐합]], [[삼청 교육대]]"],
+ ["집권","1980년 8월 통일 주체 국민 회의에서 대통령 → [[간접 선거]]·[[7년 단임]] 개헌 후 다시 취임"],
+ ["유화책","두발·교복 자율화, [[야간 통행금지 해제]]"],
+ ["탄압","언론사에 [[보도 지침]], 노동·학생 운동을 간첩 활동으로 조작"]]],
+[22,"6월 민주 항쟁","1987. 6.",[
+ ["배경","1985년 총선 [[신한 민주당]] 제1 야당 → [[직선제 개헌]] 1천만인 서명 운동 / 부천 경찰서 성고문, 1987년 1월 [[박종철 고문치사]]"],
+ ["불씨","[[4·13 호헌 조치]](직선제 거부) + 박종철 사건 은폐·조작 폭로 → [[민주 헌법 쟁취 국민운동 본부]] 결성"],
+ ["전개","6월 9일 [[이한열]] 최루탄 피격 → 6월 10일 국민 대회('[[호헌 철폐, 독재 타도]]') → 6월 26일 국민 평화 대행진 100만"],
+ ["결과","6월 29일 [[노태우]]의 6·29 선언 → [[5년 단임 대통령 직선제]] 개헌, 기본권 강화"],
+ ["이후","노동 운동 활성화, 시민 단체 결성, 민간 통일 운동"]]],
+[23,"3저 호황과 1980년대 경제","1980년대",[
+ ["조정","1980년대 초 인플레이션·수출 경쟁력 하락 → 중화학 중복 투자·부실기업 정리, 대기업은 [[반도체·자동차]] 등 첨단 산업으로"],
+ ["호황","중반 [[저금리·저유가·저달러]] → 물가 안정, 수출 증가, 연평균 10%대 성장"],
+ ["사회","생산직·사무직 증가, 1인당 소득 증가 → [[중산층]] 성장"],
+ ["문제","대기업의 부동산 투기·계열사 확장, 외채 증가, [[정경 유착]]"]]],
+[23,"노동자 대투쟁과 노동 운동","1985~1995",[
+ ["준비","1985년 [[구로]] 지역 노동자 연대 파업 → 연대와 정치 투쟁 모색"],
+ ["대투쟁","6월 민주 항쟁 이후 [[울산]] 중화학 공업 지구에서 시작 — 임금 인상·노동 조건 개선, [[민주 노조]] 결성"],
+ ["성과","노조 결성·쟁의 규제 완화 법 개정, [[전국 교직원 노동조합]], 1995년 [[민주 노총]]"],
+ ["산업 재해","1988년 [[문송면]] 수은 중독 사망, [[원진 레이온]] 이황화탄소 중독 → 1990년 산재 법 개정"]]],
+[23,"1980년대 사회·문화 변화","1980년대",[
+ ["소비","1980년 12월 [[컬러 방송]] 시작 → 광고 성장, 대중 소비 시대"],
+ ["주택","대도시 주택난 → 대규모 아파트 단지, 부동산 투기 / '[[주택 200만 호]]' → 분당·일산 [[제1기 신도시]]"],
+ ["문화","대학 가요제, 팬덤 / 탈춤·사물놀이 [[민중 문화 운동]] / 1982년 [[프로 야구]] 출범"],
+ ["국제·이산","1986 아시안 게임, 1988 [[서울 올림픽]] / 1983 KBS 이산가족 찾기 → 1985년 [[남북 이산가족 상봉]]"],
+ ["환경","한국 공해 문제 연구소, 1991년 [[낙동강 페놀 유출]] 사건"]]],
+[25,"노태우 정부","1988~1993",[
+ ["출범","직선제 대선에서 [[야당 분열]]로 노태우 당선"],
+ ["여소 야대","1988년 총선 야당 의석이 더 많음 → 5·18·전두환 비리 [[국회 청문회]] 생중계"],
+ ["3당 합당","1990년 김영삼·김종필과 [[민주 자유당]] 창당 → 여소 야대 역전, 개혁 중단"],
+ ["지방 자치","[[지방 의회]] 구성으로 부분 부활, 교육 자치(민선 교육감)"]]],
+[25,"김영삼 정부(문민정부)","1993~1998",[
+ ["출범","1992년 대선 여당 김영삼 → 군인 출신 대통령 시대 끝, '[[문민정부]]'"],
+ ["개혁","[[하나회]] 해체, 고위 공직자 재산 공개, [[금융 실명제]](1993)"],
+ ["역사 바로 세우기","1995년 [[조선 총독부 건물]] 철거 / 노태우 비자금 폭로 → [[5·18 특별법]] → 전두환·노태우 [[반란·내란]]죄 처벌('성공한 쿠데타'도 처벌)"],
+ ["지방 자치","1995년 [[지방 자치제 전면]] 실시(단체장 직선)"],
+ ["위기","1997년 말 [[외환 위기]]로 IMF 지원"]]],
+[25,"김대중 정부(국민의 정부)","1998~2003",[
+ ["출범","1997년 야당 김대중 당선 → 정부 수립 후 최초 [[평화적 정권 교체]]"],
+ ["복지","[[국민 기초 생활 보장법]](1999) — 저소득층 최소 생활 보장"],
+ ["인권","[[여성부]] 신설, [[국가 인권 위원회]]·의문사 진상 규명 위원회 설치"],
+ ["경제","민주주의와 시장 경제 병행, 2001년 [[외환 위기 극복]] 선언"]]],
+[25,"남북 기본 합의서","1991",[
+ ["배경","노태우 정부의 공산권 수교, 북한의 외교 고립 타개 → 1990년부터 [[남북 고위급 회담]]"],
+ ["합의","1991년 [[유엔 동시 가입]], 남북 기본 합의서 — 서로의 [[체제 인정]], [[상호 불가침]], 교류·협력 구체화"],
+ ["7·4와 차이","7·4는 통일 3대 원칙, 기본 합의서는 체제 인정·불가침·교류 협력을 [[구체화]]"],
+ ["경색","[[한반도 비핵화 공동 선언]]으로 이어졌으나 북한 핵 개발·[[NPT 탈퇴]]로 경색"]]],
+[25,"햇볕 정책과 6·15 남북 공동 선언","1998~2000",[
+ ["교류","김대중의 [[대북 화해 협력 정책]] — [[정주영 소 떼 방북]], [[금강산 관광]]"],
+ ["정상 회담","2000년 평양에서 [[김정일]] 국방 위원장과 분단 후 최초 남북 정상 회담"],
+ ["선언","남측 [[연합제]]안과 북측 [[낮은 단계의 연방제]]안의 공통성 인정, 이산가족 방문, 경제 협력"],
+ ["결과","이산가족 상호 방문, 교역 확대, 김대중 [[노벨 평화상]]"]]],
+[26,"외환 위기의 배경","1990년대",[
+ ["압력","선진국의 [[세계화·신자유주의]] 시장 개방 요구 → 김영삼 정부의 개방화 정책"],
+ ["개방","공기업 민영화, 금융 규제 완화, [[우루과이 라운드]](농산물 개방), 외환 거래 자유화, 1996년 [[OECD]] 가입"],
+ ["부실","기업의 무분별한 확장(문어발), 금융사의 [[단기 외채]], [[관치 금융]]·정경 유착 → 금융 기관 부실"]]],
+[26,"외환 위기와 극복","1997~2001",[
+ ["발생","기업 파산 → 금융 기관 손실, [[동남아시아 금융 위기]]로 외국 자본 회수, 환율 급등·외환 보유고 바닥 → 1997년 11월 [[IMF 구제 금융]]"],
+ ["IMF 요구","금융 시장 개방, 재벌 개혁, 긴축 재정, 금융 건전성 강화, [[정리 해고]] 등 노동 시장 유연화"],
+ ["극복","김대중 정부 [[구조 조정]], [[노사정 위원회]], 시민의 [[금 모으기 운동]] → 2001년 [[조기 상환]]"],
+ ["이후","중국과 경제 협력 강화, 2004년 [[칠레]]와 첫 FTA, 2010년 세계 10대 무역국"]]],
+[26,"외환 위기 이후 사회 양극화","1998~",[
+ ["기업","일부 재벌 거대화, 대기업·중소기업 격차 확대"],
+ ["노동","[[정리 해고제]]·[[파견 근로제]] → 실직, [[비정규직]] 일반화, 청년 실업('88만 원 세대'), 플랫폼 노동자"],
+ ["격차","소득·자산 격차 → 교육 기회 격차 → [[계층 대물림]] / [[수도권과 지방]] 격차"],
+ ["대응","농축산물 개방·대기업 골목 진출 → [[경제 민주화]] 요구 / 위험의 외주화 → [[중대 재해 처벌법]]"]]],
+[27,"시민의 정치 참여 확대","2000년대~",[
+ ["경선","[[국민 경선 제도]](2002 대선부터) — 일반 시민도 후보 선출에 참여"],
+ ["촛불 집회","2002년 [[효순·미선 사건]] → 노무현 탄핵 반대, 미국산 소고기 수입 반대, 세월호 추모, 2016년 국정 농단 규탄"],
+ ["2016","누적 1,500만 명의 평화로운 축제형 집회 → 박근혜 [[파면]] / '태극기 집회'도 열림"]]],
+[27,"노무현·이명박 정부","2003~2013",[
+ ["노무현","정경 유착 단절·권위주의 청산, 역사상 첫 [[탄핵 소추]] → 헌재 기각으로 복귀, 공공기관 지방 이전([[국가 균형 발전]]), [[국민 참여 재판]]"],
+ ["이명박","야당 당선으로 여야 정권 교체, 실용주의·기업 친화 정책, [[4대강 사업]], 2010년 [[G20 서울 정상 회의]]"],
+ ["갈등","소통 없는 [[미국산 소고기 수입]] 협상 → 촛불 반대"]]],
+[27,"박근혜·문재인 정부","2013~2022",[
+ ["박근혜","창조 경제·문화 융성 / [[세월호]] 무능 대처, [[역사 교과서 국정화]], 한일 '위안부' 합의로 반발"],
+ ["탄핵","2016년 [[국정 농단]]으로 탄핵 소추 → 2017년 헌재 인용, [[파면]]"],
+ ["문재인","야당 당선, 한반도 평화 체제, [[소득 주도 성장]], 코로나19 방역 / 2022년 [[윤석열]] 당선으로 다시 교체"]]],
+[27,"2000년대 이후 남북 관계","2003~",[
+ ["노무현","햇볕 정책 계승, [[경의선·동해선]] 연결, [[개성 공단]] / 2006 핵 실험 / 2007 제2차 정상 회담 [[10·4 남북 공동 선언]]"],
+ ["이명박","햇볕 정책 부인, '[[비핵 개방 3000]]' / 2010년 [[천안함]] 피격·[[연평도]] 포격"],
+ ["박근혜","대북 강경, 김정은의 핵·미사일 → 2016년 [[개성 공단 폐쇄]]"],
+ ["문재인","[[평창 동계 올림픽]] 계기 → [[판문점 선언]], 북미 정상 회담 → 2019년 결렬로 정체"]]],
+[27,"북한의 변화","1994~",[
+ ["김정일","김일성 사망 후 3년 유훈 통치 → 국방 위원장, [[선군 정치]], 핵·미사일 개발"],
+ ["경제","1990년대 '[[고난의 행군]]' → 2000년대 기업 자율성 확대, 시장 일부 허용 / 핵 실험으로 국제 제재"],
+ ["김정은","3대 [[세습]], 국무 위원장, [[핵·경제 병진]] 노선"]]]
+];
+// ---- LIGHT 설명 카드: 술술 설명(인출+자가 채점, 간격 반복) · 빈칸 단계 · 친구 문답 ----
+let exSt={};try{exSt=JSON.parse(localStorage.getItem(KEY+"-ex")||"{}")||{}}catch(e){exSt={}}
+const saveEx=()=>{try{localStorage.setItem(KEY+"-ex",JSON.stringify(exSt))}catch(e){}};
+const EX_INT=[0,1,2,4,7];  // 상자별 다음 복습까지 날짜
+const EXL=typeof EXC==="undefined"||ADATA?[]:EXC.map(([t,k,w,p])=>({id:"ex|"+t+"|"+k,topic:t,k,w,p:p.map(([l,x])=>({l,x}))}));
+const exRec=c=>exSt[c.id]||{};
+const exDue=c=>{const r=exRec(c);return !r.s||(r.due||0)<=Date.now()};
+const exDone=c=>(exRec(c).b||0)>=1;
+let exs=null,exDuo=null;
+// [[핵심어]] → 굵게 / 빈칸
+function exText(x,mode,cardIdx){
+  let n=0;
+  return esc(x).replace(/\[\[(.+?)\]\]/g,(m,w)=>{
+    const i=cardIdx.n++;
+    const blank=mode==="all"||(mode==="some"&&i%2===1);
+    if(!blank)return `<b class="xk">${w}</b>`;
+    return `<button type="button" class="xb" data-w="${w}">${"＿".repeat(Math.min(Math.max(2,[...w.replace(/&[a-z]+;/g,"_")].length),9))}</button>`;
+  });
+}
+function exQueue(cards,onlyDue){
+  const due=shuffle(cards.filter(exDue)),rest=shuffle(cards.filter(c=>!exDue(c)));
+  return onlyDue?due:due.concat(rest);
+}
+function exStart(mode,cards,all){
+  const q=all?shuffle(cards.slice()):exQueue(cards,true);
+  exs={mode,key:ltKey(),queue:q.length?q:shuffle(cards.slice()),fresh:!q.length,shown:false,typed:"",g:[],hint:false,done:0,full:0,lv:null};
+}
+function exGrade(c,allRight){
+  const r=Object.assign({},exRec(c));r.s=(r.s||0)+1;
+  if(allRight){r.b=Math.min((r.b||0)+1,4);r.due=Date.now()+EX_INT[r.b]*864e5;r.miss=[]}
+  else{r.b=0;r.due=Date.now()}
+  exSt[c.id]=r;saveEx();
+}
+function renderEx(body){
+  const cards=EXL.filter(inLT);
+  if(!light.exMode)light.exMode="say";
+  let h=`<div class="chips" id="exModes"></div>`;
+  if(!cards.length){body.innerHTML=h+`<div class="soon"><b>이 주제에는 설명 카드가 없어요</b><p>설명 카드는 기말 범위(주제 12~27, 24 제외)에 있어요.</p></div>`;exModeChips();return}
+  const done=cards.filter(exDone).length,due=cards.filter(exDue).length;
+  if(light.exMode==="duo")return renderDuo(body,cards,h);
+  if(!exs||exs.mode!==light.exMode||exs.key!==ltKey())exStart(light.exMode,cards,false);
+  h+=`<p class="fcmeta"><span>카드 ${cards.length}장 · 술술 말한 카드 ${done}장</span><span>오늘 할 카드 ${due}장</span></p>`;
+  if(light.exMode==="say")h+=`<p class="exguide">키워드만 보고 <b>배경 → 과정 → 내용 → 결과</b> 순서로 소리 내어 설명해 보세요. 확인한 뒤 포인트마다 스스로 채점하면, 빠뜨린 카드는 금방 다시 나와요.</p>`;
+  else h+=`<p class="exguide">빈칸을 떠올린 뒤 눌러서 확인하세요. 다 맞히면 다음에는 빈칸이 늘어나고, 3단계에서는 키워드만 보고 말해요.</p>`;
+  if(!exs.queue.length){
+    h+=`<div class="soon"><b>한 바퀴 끝!</b><p>${exs.done}장 중 ${exs.full}장을 빠짐없이 말했어요.${due?` 아직 다시 볼 카드가 ${due}장 있어요.`:" 오늘 할 카드는 다 했어요."}</p></div>`+
+      (due?`<button class="btn" id="exAgainDue">다시 볼 카드만</button><div class="row"><button class="btn ghost" id="exAgainAll">전체 다시</button></div>`:`<button class="btn" id="exAgainAll">전체 다시 돌리기</button>`);
+    body.innerHTML=h;exModeChips();
+    const on=(id,fn)=>{const el=$(id);if(el)el.onclick=fn};
+    on("exAgainDue",()=>{exStart(light.exMode,cards,false);renderLight()});
+    on("exAgainAll",()=>{exStart(light.exMode,cards,true);renderLight()});
+    return;
+  }
+  const c=exs.queue[0],r=exRec(c),ix={n:0};
+  if(exs.fresh&&exs.done===0)h+=`<p class="exnote">오늘 복습할 카드는 다 했어요. 전체에서 다시 섞었어요.</p>`;
+  h+=`<div class="excard"><p class="exhd"><span>주제 ${c.topic} · ${esc(c.w)}</span><span>${r.s?`${"●".repeat(r.b||0)}${"○".repeat(4-(r.b||0))}`:"새 카드"}</span></p><p class="exkw">${esc(c.k)}</p>`;
+  if(light.exMode==="say"){
+    const miss=r.miss||[];
+    if(!exs.shown){
+      h+=`<button type="button" class="linkish exhint" id="exHint">${exs.hint?"말할 순서 숨기기":"힌트: 말할 순서 보기"}</button>`+
+        (exs.hint?`<div class="exlabels">${c.p.map((p,i)=>`<span class="${miss.includes(i)?"miss":""}">${esc(p.l)}${miss.includes(i)?" · 지난번 빠뜨림":""}</span>`).join("")}</div>`:"")+
+        `<textarea id="exType" class="extype" rows="4" placeholder="적어 보고 싶으면 여기에 (선택)">${esc(exs.typed)}</textarea></div>`+
+        `<button class="btn" id="exShow">설명 확인하기</button>`;
+    }else{
+      h+=(exs.typed.trim()?`<div class="exmine"><span>내가 적은 설명</span>${esc(exs.typed).replace(/\n/g,"<br>")}</div>`:"")+
+        `<ol class="expts">${c.p.map((p,i)=>`<li><p><em>${esc(p.l)}</em>${exText(p.x,"none",ix)}</p><div class="exg" data-i="${i}">${[["o","○ 말함"],["h","△ 반쯤"],["x","× 빠뜨림"]].map(([k,l])=>`<button type="button" data-g="${k}" aria-pressed="${exs.g[i]===k}">${l}</button>`).join("")}</div></li>`).join("")}</ol></div>`+
+        `<button class="btn" id="exNext"${c.p.every((_,i)=>exs.g[i])?"":" disabled"}>${c.p.every((_,i)=>exs.g[i])?"다음 카드":"포인트마다 채점해 주세요"}</button>`;
+    }
+  }else{
+    const lv=exs.lv||r.lv||1;exs.lv=lv;
+    h+=`<div class="chips exlv" id="exLv"></div>`;
+    if(lv<3)h+=`<ol class="expts">${c.p.map(p=>`<li><p><em>${esc(p.l)}</em>${exText(p.x,lv===1?"some":"all",ix)}</p></li>`).join("")}</ol>`;
+    else h+=`<ol class="expts">${c.p.map((p,i)=>`<li><p><em>${esc(p.l)}</em><button type="button" class="xr" data-i="${i}">떠올린 뒤 눌러서 확인</button><span class="xfull hidden" id="xf${i}">${exText(p.x,"none",ix)}</span></p></li>`).join("")}</ol>`;
+    h+=`<p class="exnote" style="margin:4px 0 0">${lv===3?"키워드만 보고 포인트별로 말한 뒤 확인하세요.":"빈칸을 눌러 확인해요."}</p></div>`+
+      `<div class="fcrow"><button class="btn no" id="exWrong">헷갈렸어요</button><button class="btn yes" id="exRight">${lv<3?"다 맞혔어요 → 다음 단계":"다 말했어요"}</button></div>`;
+  }
+  body.innerHTML=h;exModeChips();
+  const on=(id,fn)=>{const el=$(id);if(el)el.onclick=fn};
+  const ta=$("exType");if(ta)ta.oninput=()=>{exs.typed=ta.value};
+  on("exHint",()=>{exs.hint=!exs.hint;renderLight()});
+  on("exShow",()=>{exs.shown=true;exs.g=[];renderLight()});
+  body.querySelectorAll(".exg button").forEach(b=>b.onclick=()=>{exs.g[+b.parentNode.dataset.i]=b.dataset.g;renderLight()});
+  on("exNext",()=>{
+    if(!c.p.every((_,i)=>exs.g[i]))return;
+    const all=exs.g.every(g=>g==="o");
+    exGrade(c,all);if(!all){exSt[c.id].miss=exs.g.map((g,i)=>g==="o"?-1:i).filter(i=>i>=0);saveEx()}
+    exs.queue.shift();exs.done++;if(all)exs.full++;else exs.queue.splice(Math.min(3,exs.queue.length),0,c);
+    exs.shown=false;exs.typed="";exs.g=[];exs.hint=false;renderLight();window.scrollTo(0,0);
+  });
+  body.querySelectorAll(".xb").forEach(b=>b.onclick=()=>{b.innerHTML=b.dataset.w;b.classList.add("on")});
+  body.querySelectorAll(".xr").forEach(b=>b.onclick=()=>{b.classList.add("hidden");$("xf"+b.dataset.i).classList.remove("hidden")});
+  if($("exLv"))chipRow($("exLv"),[{k:1,l:"1단계 빈칸 조금"},{k:2,l:"2단계 빈칸 전부"},{k:3,l:"3단계 키워드만"}],exs.lv,k=>{exs.lv=k;renderLight()});
+  const fin=right=>{
+    const rr=Object.assign({},exRec(c)),lv=exs.lv;
+    if(right){if(lv<3)rr.lv=lv+1;exSt[c.id]=rr;saveEx();if(lv===3)exGrade(c,true)}
+    else{rr.lv=lv;exSt[c.id]=rr;saveEx();if(lv===3)exGrade(c,false)}
+    exs.queue.shift();exs.done++;if(right)exs.full++;else exs.queue.splice(Math.min(3,exs.queue.length),0,c);
+    exs.lv=null;renderLight();window.scrollTo(0,0);
+  };
+  on("exRight",()=>fin(true));on("exWrong",()=>fin(false));
+}
+function exModeChips(){chipRow($("exModes"),[{k:"say",l:"술술 설명"},{k:"fill",l:"빈칸 단계"},{k:"duo",l:"친구 문답"}],light.exMode,k=>{light.exMode=k;exs=null;saveLight();renderLight()})}
+// 친구 문답: 묻는 사람이 화면을 들고 체크 (내 카드 기록은 바꾸지 않음)
+function renderDuo(body,cards,h){
+  if(!exDuo||exDuo.key!==ltKey())exDuo={key:ltKey(),queue:shuffle(cards.slice()),cur:[],n:0,got:0,half:0,tot:0,miss:[],end:false};
+  const d=exDuo;
+  h+=`<p class="exguide">한 명이 화면을 들고 <b>키워드를 읽어 주면</b>, 다른 한 명이 설명해요. 묻는 사람은 말한 포인트를 눌러 체크하세요(한 번 ✓, 두 번 △). 이 기록은 내 카드 진도에는 남지 않아요.</p>`;
+  if(d.end||!d.queue.length){
+    const pct=d.tot?Math.round((d.got+d.half/2)/d.tot*100):0;
+    h+=`<div class="soon"><b>${d.n}문제 · 포인트 ${pct}% 말함</b><p>✓ ${d.got} · △ ${d.half} · 빠뜨림 ${d.tot-d.got-d.half}</p></div>`+
+      (d.miss.length?`<p class="exnote">빠뜨린 포인트</p><ul class="exmiss">${d.miss.map(m=>`<li><b>${esc(m.k)}</b> — ${m.l.map(esc).join(", ")}</li>`).join("")}</ul>`:"")+
+      `<button class="btn" id="duoAgain">역할 바꿔서 다시</button>`;
+    body.innerHTML=h;exModeChips();$("duoAgain").onclick=()=>{exDuo=null;renderLight()};return;
+  }
+  const c=d.queue[0],ix={n:0};
+  h+=`<p class="fcmeta"><span>${d.n+1}번째 문제</span><span>남은 카드 ${d.queue.length}장</span></p>`+
+    `<div class="excard duo"><p class="exhd"><span>주제 ${c.topic} · ${esc(c.w)}</span><span>친구에게 읽어 주세요</span></p><p class="exkw">${esc(c.k)}</p>`+
+    `<ol class="expts">${c.p.map((p,i)=>`<li><button type="button" class="duopt s${d.cur[i]||0}" data-i="${i}"><i>${["","✓","△"][d.cur[i]||0]}</i><span><em>${esc(p.l)}</em>${exText(p.x,"none",ix)}</span></button></li>`).join("")}</ol></div>`+
+    `<button class="btn" id="duoNext">다음 문제</button><div class="row"><button class="btn ghost" id="duoEnd">끝내고 결과 보기</button></div>`;
+  body.innerHTML=h;exModeChips();
+  body.querySelectorAll(".duopt").forEach(b=>b.onclick=()=>{const i=+b.dataset.i;d.cur[i]=((d.cur[i]||0)+1)%3;renderLight()});
+  const take=()=>{d.n++;d.tot+=c.p.length;c.p.forEach((p,i)=>{if(d.cur[i]===1)d.got++;else if(d.cur[i]===2)d.half++});
+    const ms=c.p.filter((p,i)=>d.cur[i]!==1).map(p=>p.l);if(ms.length)d.miss.push({k:c.k,l:ms});d.queue.shift();d.cur=[]};
+  $("duoNext").onclick=()=>{take();renderLight();window.scrollTo(0,0)};
+  $("duoEnd").onclick=()=>{take();d.end=true;renderLight();window.scrollTo(0,0)};
 }
 // ---- LIGHT / DEEP switch + first-visit intro
 let view=null;try{view=localStorage.getItem(KEY+"-view")}catch(e){}
@@ -4956,7 +5439,7 @@ function record(q,ok,perItem){
   if(perItem)perItem.forEach(([e,r])=>bump(stats.topic,e.topic,r));else bump(stats.topic,q.target.topic,ok);
   saveStats();
 }
-const TYPE_LABEL=[["kw","키워드로 찾기"],["fact","대표 사실 고르기"],["year","연도 맞히기"],["event","사건 고르기"],["pWho","인물: 누구일까?"],["pWhat","인물: 무엇을 했을까?"],["pCareer","인물: 활동 순서"],["order","순서 배열"],["period","시기 맞추기"],["source:yb","사료: 언제, 누가?"],["source:by","사료: 작성자"],["source:title","사료: 이름"],["jiyeop","지엽"],["gen","변형 문제"],["write","서술형"],["exam","라이트모의고사"],["final","파이널 모의고사"],["real","실전 모의고사"]];
+const TYPE_LABEL=[["kw","키워드로 찾기"],["fact","대표 사실 고르기"],["year","연도 맞히기"],["event","사건 고르기"],["pWho","인물: 누구일까?"],["pWhat","인물: 무엇을 했을까?"],["pCareer","인물: 활동 순서"],["order","순서 배열"],["period","시기 맞추기"],["source:yb","사료: 언제, 누가?"],["source:by","사료: 작성자"],["source:title","사료: 이름"],["jiyeop","지엽"],["write","서술형"],["exam","라이트모의고사"],["final","파이널 모의고사"],["real","실전 모의고사"]];
 const MIN=3; // attempts needed before a rate is judged
 const pct=r=>r&&r.a?Math.round(r.c/r.a*100):null;
 function rateCell(r){
