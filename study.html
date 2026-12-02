@@ -504,7 +504,7 @@ body.splashing .homebar,#gate:not(.hidden)~.homebar{display:none}
 .xk{font-weight:700}
 .xb{font:inherit;font-weight:700;border:0;border-bottom:2px solid var(--accent);background:var(--accent-bg);color:var(--accent);padding:0 3px;margin:0 1px;border-radius:4px 4px 0 0;cursor:pointer;letter-spacing:-.1em;line-height:1.5}
 .xb.on{letter-spacing:0;color:var(--ink);background:var(--ok-bg);border-color:var(--ok)}
-.xfull{cursor:pointer}#exHide{font-size:.85rem;padding:0;margin-left:6px}
+.xfull{cursor:pointer}.exnav{margin:0 0 8px}.exnavn{text-align:center;font-size:.85rem;color:var(--muted)}#exHide{font-size:.85rem;padding:0;margin-left:6px}
 .xr{font:inherit;font-size:.85rem;border:1px dashed var(--line);background:none;color:var(--muted);border-radius:8px;padding:4px 10px;cursor:pointer}
 .exlv{margin:0 0 6px}.exlv .chip{font-size:.82rem;padding:6px 10px}
 .exg{display:flex;gap:6px;margin-top:8px}
@@ -5301,7 +5301,7 @@ function exQueue(cards,onlyDue){
 }
 function exStart(mode,cards,all){
   const q=all?shuffle(cards.slice()):exQueue(cards,true);
-  exs={mode,key:ltKey(),queue:q.length?q:shuffle(cards.slice()),fresh:!q.length,shown:false,typed:"",g:[],hint:false,done:0,full:0,lv:null};
+  exs={mode,key:ltKey(),queue:q.length?q:shuffle(cards.slice()),fresh:!q.length,shown:false,typed:"",g:[],hint:false,done:0,full:0,lv:null,past:[]};
 }
 function exGrade(c,allRight){
   const r=Object.assign({},exRec(c));r.s=(r.s||0)+1;
@@ -5331,6 +5331,8 @@ function renderEx(body){
   }
   const c=exs.queue[0],r=exRec(c),ix={n:0};
   if(exs.fresh&&exs.done===0)h+=`<p class="exnote">오늘 복습할 카드는 다 했어요. 전체에서 다시 섞었어요.</p>`;
+  if(!exs.past)exs.past=[];
+  h+=`<div class="qback exnav"><button type="button" class="prevq" id="exPrev" aria-label="이전 카드"${exs.past.length?"":" disabled"}>‹</button><span class="sp exnavn">${exs.past.length+1} / ${exs.past.length+exs.queue.length}</span><button type="button" class="prevq" id="exFwd" aria-label="다음 카드(채점 없이 넘기기)"${exs.queue.length>1?"":" disabled"}>›</button></div>`;
   h+=`<div class="excard"><p class="exhd"><span>주제 ${c.topic} · ${esc(c.w)}</span><span>${r.s?`${"●".repeat(r.b||0)}${"○".repeat(4-(r.b||0))}`:"새 카드"}</span></p><p class="exkw">${esc(c.k)}</p>`;
   if(light.exMode==="say"){
     const miss=r.miss||[];
@@ -5362,7 +5364,7 @@ function renderEx(body){
     if(!c.p.every((_,i)=>exs.g[i]))return;
     const all=exs.g.every(g=>g==="o");
     exGrade(c,all);if(!all){exSt[c.id].miss=exs.g.map((g,i)=>g==="o"?-1:i).filter(i=>i>=0);saveEx()}
-    exs.queue.shift();exs.done++;if(all)exs.full++;else exs.queue.splice(Math.min(3,exs.queue.length),0,c);
+    exs.past.push(c);exs.queue.shift();exs.done++;if(all)exs.full++;else exs.queue.splice(Math.min(3,exs.queue.length),0,c);
     exs.shown=false;exs.typed="";exs.g=[];exs.hint=false;exs.open={};renderLight();exKeep();
   });
   // 연 빈칸은 카드·단계별로 기억 → 단계를 오가도 그대로, 다음 카드로 넘어가면 다시 가려짐
@@ -5377,11 +5379,15 @@ function renderEx(body){
     const rr=Object.assign({},exRec(c)),lv=exs.lv;
     if(right){if(lv<3)rr.lv=lv+1;exSt[c.id]=rr;saveEx();if(lv===3)exGrade(c,true)}
     else{rr.lv=lv;exSt[c.id]=rr;saveEx();if(lv===3)exGrade(c,false)}
-    exs.queue.shift();exs.done++;if(right)exs.full++;else exs.queue.splice(Math.min(3,exs.queue.length),0,c);
+    exs.past.push(c);exs.queue.shift();exs.done++;if(right)exs.full++;else exs.queue.splice(Math.min(3,exs.queue.length),0,c);
     exs.lv=null;exs.open={};renderLight();exKeep();
   };
   on("exRight",()=>fin(true));on("exWrong",()=>fin(false));
+  const go=()=>{exs.shown=false;exs.typed="";exs.g=[];exs.hint=false;exs.lv=null;renderLight();exKeep()};
+  on("exPrev",()=>{if(!exs.past.length)return;const p=exs.past.pop();exs.queue=[p].concat(exs.queue.filter(x=>x!==p));go()});
+  on("exFwd",()=>{if(exs.queue.length<2)return;exs.past.push(exs.queue.shift());go()});
 }
+document.addEventListener("keydown",e=>{if(e.altKey||e.ctrlKey||e.metaKey)return;const t=e.target;if(t&&(t.tagName==="TEXTAREA"||t.tagName==="INPUT"||t.isContentEditable))return;const id=e.key==="ArrowLeft"?"exPrev":e.key==="ArrowRight"?"exFwd":null;if(!id)return;const b=document.getElementById(id);if(b&&b.offsetParent&&!b.disabled){e.preventDefault();b.click()}});
 function exModeChips(){chipRow($("exModes"),[{k:"say",l:"술술 설명"},{k:"fill",l:"빈칸 단계"},{k:"duo",l:"친구 문답"}],light.exMode,k=>{light.exMode=k;exs=null;saveLight();renderLight()})}
 // 친구 문답: 묻는 사람이 화면을 들고 체크 (내 카드 기록은 바꾸지 않음)
 function renderDuo(body,cards,h){
