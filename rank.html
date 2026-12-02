@@ -1,0 +1,723 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>CHAGOK · 지리</title>
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#C8102E">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="apple-touch-icon" href="./apple-touch-icon.png">
+<link rel="icon" href="./icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="CHAGOK">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="stylesheet" href="./fonts.css">
+<script data-goatcounter="https://kjwdimomgo.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+<style id="early-bg">html,body{background:#FFFFFF}
+@media (prefers-color-scheme:dark){html:not([data-theme="light"]),html:not([data-theme="light"]) body{background:#121212}}
+html[data-theme="dark"],html[data-theme="dark"] body{background:#121212}</style>
+<style>
+:root{
+--bg:#FFFFFF;--surface:#FFFFFF;--ink:#1A1A1A;--muted:#5C5C5C;--line:#E2E2E2;--line-soft:#EDEDED;--accent:#C8102E;--accent-ink:#FFFFFF;--accent-bg:#FBEAEC;--ok:#2E7D68;--ok-bg:#E3F1EC;--bad:#B45309;--bad-bg:#FDF0E1;--etc:#D9D9D9;
+--sans:"Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--bg:#121212;--surface:#1E1E1E;--ink:#EDEDED;--muted:#A6A6A6;--line:#333333;--line-soft:#2A2A2A;--accent:#FF6B7A;--accent-ink:#1A0A0C;--accent-bg:#3A1A1F;--ok:#5DBFA2;--ok-bg:#16302A;--bad:#E8A35A;--bad-bg:#3A2A16;--etc:#3A3A3A;}}
+:root[data-theme="dark"]{--bg:#121212;--surface:#1E1E1E;--ink:#EDEDED;--muted:#A6A6A6;--line:#333333;--line-soft:#2A2A2A;--accent:#FF6B7A;--accent-ink:#1A0A0C;--accent-bg:#3A1A1F;--ok:#5DBFA2;--ok-bg:#16302A;--bad:#E8A35A;--bad-bg:#3A2A16;--etc:#3A3A3A;}
+*,*::before,*::after{box-sizing:inherit}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:16px;line-height:1.55;-webkit-text-size-adjust:100%}
+.wrap{max-width:620px;margin:0 auto;padding:0 18px 48px}
+.homebar{position:sticky;top:env(safe-area-inset-top,0px);z-index:60;background:var(--bg);border-bottom:1px solid var(--line);margin:0 0 14px;display:flex;align-items:center;gap:8px}
+.homelink{display:inline-flex;align-items:center;min-height:44px;color:var(--muted);font-size:.9rem;text-decoration:none;background:none;border:0;font-family:inherit;cursor:pointer;padding:0}
+.homebar .sp{flex:1}
+.homebar .cnt{font-size:.85rem;color:var(--muted)}
+h1{font-weight:800;font-size:1.7rem;line-height:1.2;margin:10px 0 4px;letter-spacing:-.01em}
+h2{font-size:1.15rem;margin:0 0 4px;font-weight:700}
+.sub{color:var(--muted);margin:0 0 20px;font-size:.92rem}
+.sec{font-size:.8rem;font-weight:700;color:var(--muted);letter-spacing:.06em;margin:22px 0 8px}
+.menu{display:grid;gap:10px}
+.pick{display:block;text-align:left;width:100%;font:inherit;color:inherit;background:var(--surface);border:1px solid var(--line);border-top:3px solid var(--accent);border-radius:12px;padding:14px 16px;cursor:pointer}
+.pick b{display:block;font-size:1.02rem}
+.pick small{display:block;color:var(--muted);font-size:.85rem;margin-top:2px}
+.pick:active{transform:scale(.99)}
+.pick:disabled{opacity:.45;cursor:default}
+.grid9{display:grid;grid-template-columns:auto repeat(3,1fr);gap:6px;align-items:stretch}
+.grid9 .hd{font-size:.8rem;color:var(--muted);text-align:center;align-self:end;font-weight:600}
+.grid9 .rh{font-size:.85rem;font-weight:700;display:flex;align-items:center;padding-right:4px}
+.cell{font:inherit;color:inherit;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:8px 4px;text-align:center;cursor:pointer;min-height:54px}
+.cell .st{display:block;font-size:.75rem;color:var(--muted);margin-top:2px}
+.cell.good{border-color:var(--ok);background:var(--ok-bg)}
+.cell.weak{border-color:var(--bad);background:var(--bad-bg)}
+.cell b{font-size:.95rem}
+.legend{font-size:.78rem;color:var(--muted);margin:8px 0 0}
+.progress{height:4px;background:var(--line);border-radius:2px;margin:0 0 16px;overflow:hidden}
+.progress i{display:block;height:100%;background:var(--accent);width:0;transition:width .25s}
+.qk{font-size:.82rem;color:var(--accent);font-weight:700;margin:0 0 2px}
+.qt{font-size:1.2rem;font-weight:700;margin:0 0 12px;line-height:1.4}
+.donutbox{display:flex;justify-content:center;margin:4px 0 12px}
+.donutbox svg{width:min(260px,72vw);height:auto}
+.slots{display:grid;gap:6px;margin:0 0 12px}
+.slot{display:flex;align-items:center;gap:10px;min-height:46px;padding:6px 12px;border:1px dashed var(--line);border-radius:10px;background:var(--surface);font:inherit;color:inherit;text-align:left;cursor:pointer;width:100%}
+.slot .rk{font-weight:800;width:34px;flex:none;color:var(--accent)}
+.slot .nm{flex:1;font-weight:600}
+.slot .nm.empty{color:var(--muted);font-weight:400}
+.slot .pc{font-size:.85rem;color:var(--muted)}
+.slot.filled{border-style:solid}
+.slot.right{border:1px solid var(--ok);background:var(--ok-bg)}
+.slot.wrong{border:1px solid var(--bad);background:var(--bad-bg)}
+.slot .fix{font-size:.82rem;color:var(--bad);font-weight:700}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px}
+.chip{font:inherit;font-weight:600;padding:9px 14px;border-radius:20px;border:1px solid var(--line);background:var(--surface);color:var(--ink);cursor:pointer}
+.chip:disabled{opacity:.25;cursor:default}
+.btn{font:inherit;font-weight:700;width:100%;padding:14px;border-radius:12px;border:0;background:var(--accent);color:var(--accent-ink);font-size:1rem;cursor:pointer}
+.btn:disabled{opacity:.4;cursor:default}
+.btn.ghost{background:var(--surface);color:var(--ink);border:1px solid var(--line)}
+.row{display:flex;gap:8px}
+.row>*{flex:1}
+.fb{border-radius:12px;padding:12px 14px;margin:0 0 12px;font-size:.92rem;line-height:1.6}
+.fb.ok{background:var(--ok-bg);border:1px solid var(--ok)}
+.fb.ng{background:var(--bad-bg);border:1px solid var(--bad)}
+.fb b{font-weight:700}
+.mn{display:inline-block;font-weight:800;letter-spacing:.12em;color:var(--accent)}
+.opts{display:grid;gap:8px;margin:0 0 12px}
+.opts.g3{grid-template-columns:repeat(3,1fr)}
+.opts.g4{grid-template-columns:repeat(4,1fr)}
+.opt{font:inherit;padding:12px 8px;border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:12px;cursor:pointer;font-weight:600;line-height:1.3}
+.opt.right{border-color:var(--ok);background:var(--ok-bg)}
+.opt.wrong{border-color:var(--bad);background:var(--bad-bg)}
+.opt:disabled{cursor:default}
+.opt small{display:block;font-weight:400;color:var(--muted);font-size:.78rem}
+.duel{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:0 0 12px}
+.duel .opt{min-height:90px;font-size:1.15rem}
+.timer{font-size:2rem;font-weight:800;text-align:center;margin:0 0 4px}
+.card{border:1px solid var(--line);border-radius:14px;padding:14px;margin:0 0 12px;background:var(--surface)}
+.card ol{margin:0;padding-left:22px;font-size:.9rem;line-height:1.55}
+.card ol li span{color:var(--muted);font-size:.82rem}
+.card .hint{font-size:.85rem;color:var(--muted);margin:10px 0 0;line-height:1.55}
+.ctab{width:100%;border-collapse:collapse;font-size:.85rem}
+.ctab th,.ctab td{border-bottom:1px solid var(--line-soft);padding:7px 4px;text-align:left;vertical-align:top}
+.ctab th{white-space:nowrap}
+.tag{display:inline-block;font-size:.76rem;padding:1px 7px;border-radius:9px;background:var(--accent-bg);color:var(--accent);margin:1px 2px 1px 0;white-space:nowrap}
+.seg{display:flex;gap:6px;margin:0 0 14px}
+.seg button{flex:1;font:inherit;font-size:.9rem;padding:9px;border-radius:10px;border:1px solid var(--line);background:var(--surface);color:var(--ink);cursor:pointer}
+.seg button[aria-pressed="true"]{border-color:var(--accent);background:var(--accent-bg);color:var(--accent);font-weight:700}
+.note{font-size:.8rem;color:var(--muted);margin:14px 0 0}
+.top{display:flex;justify-content:space-between;align-items:center;font-size:.88rem;color:var(--muted);margin-bottom:10px}
+.quitx{display:inline-flex;align-items:center;gap:6px;color:var(--ink);font:inherit;font-weight:500;background:none;border:0;cursor:pointer;padding:6px 0;min-height:40px}
+.quitx::before{content:"";flex:none;width:18px;height:18px;border-radius:50%;background:#C8372D url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 18'%3E%3Cpath d='M5.6 5.6l6.8 6.8M12.4 5.6l-6.8 6.8' stroke='%23fff' stroke-width='1.8' stroke-linecap='round'/%3E%3C/svg%3E") center/18px no-repeat}
+.askbg{position:fixed;inset:0;background:rgba(0,0,0,.45);display:flex;align-items:center;justify-content:center;padding:20px;z-index:80}
+.askbox{background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:14px;padding:18px;max-width:360px;width:100%}
+.askbox p{margin:0 0 14px;line-height:1.6}
+.cgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:6px}
+.em{color:var(--accent)}
+.cl{font-size:.78rem;font-weight:700;color:var(--muted);margin:8px 0 2px}
+.cu{margin:0;padding-left:20px;font-size:.9rem;line-height:1.55}
+.cu li.hi{color:var(--accent);font-weight:700}
+.tag.hi{background:var(--accent);color:var(--accent-ink)}
+.opts.g2{grid-template-columns:repeat(2,1fr)}
+.opts.g5{grid-template-columns:repeat(5,1fr)}
+.mopt{display:flex;align-items:center;gap:10px;text-align:left}
+.mopt .ck{flex:none;width:20px;height:20px;border-radius:5px;border:1.5px solid var(--line)}
+.mopt.on{border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent)}
+.mopt.on .ck{background:var(--accent);border-color:var(--accent)}
+.opt.missed{border-style:dashed}
+.lvl{display:grid;grid-template-columns:1fr 1fr;border:1px solid var(--line);border-radius:12px;overflow:hidden;margin:6px 0 18px}
+.lvl button{font:inherit;font-weight:700;letter-spacing:.08em;padding:12px;border:0;background:var(--surface);color:var(--muted);cursor:pointer}
+.lvl button[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink)}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.stats div{text-align:center;padding:12px 4px;border-left:1px solid var(--line)}
+.stats div:first-child{border-left:0}
+.stats b{display:block;font-size:1.5rem;font-weight:800;line-height:1.2}
+.stats span{font-size:.8rem;color:var(--muted)}
+.glabel{font-weight:700;margin:16px 0 8px;font-size:.98rem}
+.glabel small{font-weight:400;color:var(--muted);font-size:.8rem;margin-left:4px}
+.pills{display:flex;flex-wrap:wrap;gap:8px}
+.pills button{font:inherit;font-size:.92rem;padding:8px 14px;min-height:40px;border-radius:20px;border:1px solid var(--line);background:var(--surface);color:var(--ink);cursor:pointer}
+.pills button[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--accent-ink);font-weight:700}
+.fold{border:1px solid var(--line);border-radius:12px;padding:0 14px;margin:14px 0 0;background:var(--surface)}
+.fold summary{cursor:pointer;font-weight:700;padding:14px 0;list-style:none;display:flex;justify-content:space-between}
+.fold summary::after{content:"펼치기";font-weight:400;font-size:.85rem;color:var(--muted)}
+.fold[open] summary::after{content:"접기"}
+.fold[open]{padding-bottom:14px}
+.top2{display:flex;gap:12px;align-items:center}
+.card .top2 svg{width:120px;height:120px;flex:none}
+.tdesc{margin:10px 0 0;padding:10px 12px;border-radius:10px;background:var(--accent-bg);font-size:.86rem;line-height:1.55}
+.tdesc p{margin:0 0 4px}.tdesc p:last-child{margin:0}
+.tdesc b{color:var(--accent)}
+.tdesc .tall{color:var(--muted)}
+.hidden{display:none!important}
+.big{font-size:2.4rem;font-weight:800;text-align:center;margin:8px 0}
+</style>
+</head>
+<body>
+<div class="wrap">
+<nav class="homebar"><a class="homelink" id="navBack" href="./index.html">‹ CHAGOK 처음으로</a><span class="sp"></span><span class="cnt" id="navCnt"></span></nav>
+<main id="app"></main>
+<div class="askbg hidden" id="askBg"><div class="askbox" role="dialog" aria-modal="true"><p id="askMsg"></p><div class="row"><button class="btn ghost" id="askNo" type="button">취소</button><button class="btn" id="askYes" type="button">그만두기</button></div></div></div>
+</div>
+<script>
+"use strict";
+// ===== 데이터: 학습지 <그래프 참고> 2023년, 출처 EI (단위 %) =====
+const RES=[{k:"coal",n:"석탄"},{k:"oil",n:"석유"},{k:"gas",n:"천연가스"}];
+const KIND=[{k:"p",n:"생산량"},{k:"x",n:"수출량"},{k:"m",n:"수입량"}];
+const DATA={
+ coal_p:[["중국",51.9],["인도",9.3],["인도네시아",8.8],["미국",6.6],["오스트레일리아",6.5],["러시아",5.1]],
+ coal_x:[["인도네시아",28.2],["오스트레일리아",25.4],["러시아",15.2],["미국",7.0],["몽골",5.5],["남아프리카 공화국",4.9]],
+ coal_m:[["중국",28.7],["인도",15.1],["일본",12.4],["대한민국",9.0]],
+ oil_p:[["미국",18.3],["러시아",12.0],["사우디아라비아",11.8],["캐나다",6.2],["이란",4.7],["이라크",4.7],["중국",4.6]],
+ oil_x:[["미국",13.4],["사우디아라비아",12.2],["러시아",9.9],["캐나다",7.1]],
+ oil_m:[["중국",20.1],["미국",12.5],["인도",8.5],["일본",4.9]],
+ gas_p:[["미국",25.5],["러시아",14.4],["이란",6.2],["중국",5.8],["캐나다",4.7],["카타르",4.5]],
+ gas_x:[["미국",15.9],["카타르",11.9],["러시아",10.1],["노르웨이",8.5],["오스트레일리아",7.8],["캐나다",6.1]],
+ gas_m:[["중국",12.6],["독일",7.1],["일본",6.8],["미국",6.4],["멕시코",5.0],["이탈리아",4.8]]
+};
+const HINT={
+ coal_p:"중국 혼자 절반이 넘어요(51.9%). 2·3위 인도·인도네시아는 '인인'으로 묶어서.",
+ coal_x:"인도네시아·오스트레일리아 두 나라가 절반 이상. 러시아는 석탄·석유·가스 수출에서 모두 3위예요.",
+ coal_m:"생산 1·2위 중국·인도가 수입도 1·2위. 대한민국이 4위로 나와요.",
+ oil_p:"미국·러시아·사우디 3강 → 캐나다. 이란·이라크는 4.7%로 같아서 공동 5위.",
+ oil_x:"생산 순서(미·러·사·캐)에서 러시아와 사우디만 자리를 바꾸면 수출(미·사·러·캐).",
+ oil_m:"중국이 수입 1위. 미국은 생산·수출 1위인데 수입도 2위예요.",
+ gas_p:"미국·러시아가 1·2위. 이란은 석유(5위)보다 가스 순위(3위)가 높아요.",
+ gas_x:"카타르는 생산 6위인데 수출 2위. 노르웨이는 이 그래프에만 나와요.",
+ gas_m:"동아시아(중국·일본) + 유럽(독일·이탈리아) + 미국·멕시코."
+};
+const COUNTRY_NOTE={
+ "미국":"석탄 수입만 빼고 8개 그래프에 모두 나와요. 석유·가스는 생산·수출 1위.",
+ "중국":"수출 그래프엔 한 번도 없고, 석탄·석유·가스 수입은 모두 1위.",
+ "러시아":"수입 그래프엔 없어요. 석탄·석유·가스 수출은 전부 3위.",
+ "일본":"수입 그래프에만 나와요(석탄 3위·석유 4위·가스 3위).",
+ "인도":"석탄 생산·수입 둘 다 2위, 석유 수입 3위.",
+ "오스트레일리아":"석탄 수출 2위, 가스 수출 5위, 석탄 생산 5위.",
+ "카타르":"가스 생산 6위인데 수출은 2위.",
+ "사우디아라비아":"석유만 나와요: 생산 3위, 수출 2위.",
+ "캐나다":"석유 생산·수출 4위, 가스 생산 5위·수출 6위.",
+ "이란":"석유 생산 공동 5위, 가스 생산 3위."
+};
+const IDS=[];RES.forEach(r=>KIND.forEach(t=>IDS.push(r.k+"_"+t.k)));
+const title=id=>{const [r,t]=id.split("_");return RES.find(x=>x.k===r).n+" "+KIND.find(x=>x.k===t).n};
+const etcOf=id=>Math.round((100-DATA[id].reduce((s,x)=>s+x[1],0))*10)/10;
+const rankOf=(id,i)=>{const v=DATA[id][i][1];return DATA[id].filter(x=>x[1]>v).length+1};
+const tied=(id,i)=>DATA[id].filter(x=>x[1]===DATA[id][i][1]).length>1;
+const initials=id=>DATA[id].map(x=>x[0][0]).join("");
+const ALLC=[...new Set(IDS.flatMap(id=>DATA[id].map(x=>x[0])))];
+function appearances(c){const a=[];IDS.forEach(id=>DATA[id].forEach((x,i)=>{if(x[0]===c)a.push({id,rk:rankOf(id,i),tie:tied(id,i),v:x[1]})}));return a}
+
+// ===== 기록 =====
+const KEY="rk-stats-v1";
+let ST;try{ST=JSON.parse(localStorage.getItem(KEY)||"null")}catch(e){}
+if(!ST||typeof ST!=="object")ST={};
+ST.c=ST.c||{};ST.i=ST.i||{};ST.p=ST.p||{};ST.best=ST.best||0;
+function save(){try{localStorage.setItem(KEY,JSON.stringify(ST))}catch(e){}}
+function cs(id){return ST.c[id]||(ST.c[id]={ok:0,ng:0,sk:0})}
+function ps(k){return ST.p[k]||(ST.p[k]={ok:0,ng:0,sk:0})}
+function mark(o,good){if(good){o.ok++;o.sk++}else{o.ng++;o.sk=0}}
+const isWeak=o=>o&&o.ng>0&&o.sk<2;
+const isGood=o=>o&&o.sk>=2;
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+// 약한 것부터: 연속 정답 적은 것 → 틀린 횟수 많은 것 → 무작위
+function byWeak(list,get){return shuffle(list).sort((a,b)=>{const A=get(a),B=get(b);return (A.sk>=2)-(B.sk>=2)||B.ng-A.ng||A.sk-B.sk})}
+
+// ===== 도넛 =====
+const NS="http://www.w3.org/2000/svg";
+function donut(id,{labels="rank",reveal=null,size=240}={}){
+  const d=DATA[id],etc=etcOf(id),R=100,r=56,cx=120,cy=120;
+  const segs=d.map((x,i)=>({v:x[1],i})).concat([{v:etc,i:-1}]);
+  let a0=-Math.PI/2,out=`<svg viewBox="0 0 240 240" role="img" aria-label="도넛 그래프">`;
+  const n=d.length;
+  segs.forEach(s=>{
+    const a1=a0+s.v/100*Math.PI*2,large=(a1-a0)>Math.PI?1:0;
+    const p=(rad,ang)=>[cx+rad*Math.cos(ang),cy+rad*Math.sin(ang)];
+    const [x0,y0]=p(R,a0),[x1,y1]=p(R,a1),[x2,y2]=p(r,a1),[x3,y3]=p(r,a0);
+    let fill;
+    if(s.i<0)fill="var(--etc)";
+    else{const op=(1-s.i/(n+0.5)*0.8).toFixed(2);fill=`color-mix(in srgb, var(--accent) ${Math.round(op*100)}%, var(--surface))`}
+    out+=`<path d="M${x0},${y0}A${R},${R} 0 ${large} 1 ${x1},${y1}L${x2},${y2}A${r},${r} 0 ${large} 0 ${x3},${y3}Z" fill="${fill}" stroke="var(--bg)" stroke-width="1.5"/>`;
+    const mid=(a0+a1)/2,[lx,ly]=p((R+r)/2,mid);
+    if(s.v>=4){
+      let t="";
+      if(s.i<0)t="기타";
+      else if(labels==="rank")t=rankOf(id,s.i);
+      else if(labels==="value")t=s.v;
+      else if(labels==="reveal")t=(reveal&&reveal.includes(s.i))?"":"?";
+      const dark=s.i>=0&&s.i<Math.ceil(n/2);
+      if(t!=="")out+=`<text x="${lx}" y="${ly}" text-anchor="middle" dominant-baseline="central" font-size="${labels==="value"?13:15}" font-weight="700" fill="${dark?"#fff":"var(--ink)"}">${t}</text>`;
+    }
+    a0=a1;
+  });
+  out+=`<text x="${cx}" y="${cy}" text-anchor="middle" dominant-baseline="central" font-size="14" font-weight="700" fill="var(--muted)">${labels==="reveal"?"?":KIND.find(t=>t.k===id.split("_")[1]).n}</text></svg>`;
+  return out;
+}
+
+// ===== 화면 =====
+const app=document.getElementById("app"),navBack=document.getElementById("navBack"),navCnt=document.getElementById("navCnt");
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+let timerId=null;
+function stopTimer(){if(timerId){clearInterval(timerId);timerId=null}}
+let SEC={name:"자원",home:null};
+function setNav(level){
+  navCnt.textContent="";
+  if(level==="in"){navBack.textContent="‹ "+SEC.name;navBack.href="#";navBack.onclick=e=>{e.preventDefault();SEC.home()}}
+  else if(level==="sec"){navBack.textContent="‹ 지리";navBack.href="#";navBack.onclick=e=>{e.preventDefault();hub()}}
+  else{navBack.textContent="‹ CHAGOK 처음으로";navBack.href="./index.html";navBack.onclick=null}
+}
+function ask(msg){return new Promise(res=>{const bg=document.getElementById("askBg"),y=document.getElementById("askYes"),n=document.getElementById("askNo");
+  document.getElementById("askMsg").textContent=msg;bg.classList.remove("hidden");
+  const done=v=>{bg.classList.add("hidden");y.onclick=n.onclick=null;res(v)};y.onclick=()=>done(true);n.onclick=()=>done(false);y.focus()})}
+const QUIT_MSG="정말 그만두실 건가요? 지금 풀던 문제는 이어서 풀 수 없어요. (지금까지 맞히고 틀린 기록은 남아요.)";
+const topRow=cnt=>`<div class="top"><span>${cnt}</span><button type="button" class="quitx" id="quitBtn">그만하기</button></div>`;
+function bindQuit(msg,before){const b=document.getElementById("quitBtn");if(b)b.onclick=async()=>{if(before)before(true);if(await ask(msg||QUIT_MSG))SEC.home();else if(before)before(false)}}
+function toTop(){window.scrollTo(0,0)}
+
+// ===== 설정 (LIGHT/DEEP · 범위 · 유형 · 문제 수) =====
+const SKEY="rk-set-v1";
+let SET;try{SET=JSON.parse(localStorage.getItem(SKEY)||"null")}catch(e){}
+if(!SET||typeof SET!=="object")SET={};
+SET=Object.assign({rv:"deep",cv:"deep",rRes:[],rKind:[],rTypes:[],rN:10,cCity:[],cTypes:[],cN:10},SET);
+function ssave(){try{localStorage.setItem(SKEY,JSON.stringify(SET))}catch(e){}}
+
+// 공통 화면 조각
+function lvlBar(cur,on){return `<div class="lvl">${["light","deep"].map(k=>`<button type="button" data-lv="${k}" aria-pressed="${cur===k}">${k.toUpperCase()}</button>`).join("")}</div>`}
+function bindLvl(fn){app.querySelectorAll(".lvl button").forEach(b=>b.onclick=()=>fn(b.dataset.lv))}
+// 여러 개 고를 수 있는 칩 줄: sel이 빈 배열이면 '전체'
+function chipGroup(key,label,items,sel,note){
+  return `<p class="glabel">${label}${note?` <small>${note}</small>`:""}</p><div class="pills" data-g="${key}">
+  <button type="button" data-v="" aria-pressed="${!sel.length}">전체</button>${items.map(i=>`<button type="button" data-v="${i.k}" aria-pressed="${sel.includes(i.k)}">${esc(i.n)}</button>`).join("")}</div>`+(items[0]&&items[0].d?`<div class="tdesc">${(sel.length?items.filter(i=>sel.includes(i.k)):items).map(i=>`<p><b>${esc(i.n)}</b> ${esc(i.d)}</p>`).join("")}${sel.length?"":`<p class="tall">전체를 고르면 위 유형이 모두 섞여서 나와요.</p>`}</div>`:"");
+}
+function bindChips(store,redraw){
+  app.querySelectorAll(".pills[data-g]").forEach(g=>g.querySelectorAll("button").forEach(b=>b.onclick=()=>{
+    const k=g.dataset.g,v=b.dataset.v;let a=SET[k];
+    if(!v)a=[];else a=a.includes(v)?a.filter(x=>x!==v):a.concat([v]);
+    SET[k]=a;ssave();redraw()}));
+}
+function nGroup(key){return `<p class="glabel">문제 수</p><div class="pills" data-n="${key}">${[10,20,30].map(n=>`<button type="button" data-v="${n}" aria-pressed="${SET[key]===n}">${n}문제</button>`).join("")}</div>`}
+function bindN(redraw){app.querySelectorAll(".pills[data-n]").forEach(g=>g.querySelectorAll("button").forEach(b=>b.onclick=()=>{SET[g.dataset.n]=+b.dataset.v;ssave();redraw()}))}
+function statRow(pool,get){
+  let d=0,r=0;pool.forEach(k=>{const o=get(k);if(o.sk>=2)d++;else if(isWeak(o))r++});
+  const t=pool.length-d-r;
+  return `<div class="stats"><div><b>${d}</b><span>외운 것</span></div><div><b>${t}</b><span>외울 것</span></div><div><b>${r}</b><span>복습할 것</span></div></div>
+  <div class="progress" style="margin:8px 0 4px"><i style="width:${pool.length?d/pool.length*100:0}%"></i></div>
+  <p class="legend" style="margin:0 0 18px">${pool.length}개 중 ${d}개 외움 · 2번 연속 맞히면 '외운 것'이 돼요</p>`;
+}
+// 고른 범위에서 약한 것부터 n개 (모자라면 한 바퀴 더 돌려 채움)
+function pickN(pool,get,n){
+  if(!pool.length)return [];
+  let out=byWeak(pool,get).slice(0,n);
+  while(out.length<n&&pool.length>1)out=out.concat(shuffle(pool).slice(0,n-out.length));
+  return out;
+}
+
+// ===== 자원 =====
+const RTYPES=[{k:"o",n:"순서 맞추기",d:"빈칸 도넛 그래프를 보고 나라를 1위부터 순서대로 채워요. 함정 나라 2개가 섞여 있어요."},{k:"i",n:"정체 맞히기",d:"나라 두 개와 비율만 보고 석탄·석유·천연가스의 생산·수출·수입 중 어떤 그래프인지 골라요."},{k:"n",n:"나라별 순위",d:"\"러시아의 석유 수출량 순위는?\"처럼 한 나라의 순위를 골라요. 그래프에 없는 나라도 나와요."}];
+const FAMOUS=["미국","중국","러시아","일본","인도","오스트레일리아","캐나다","사우디아라비아","카타르","대한민국","이란","인도네시아"];
+function rget(k){const p=k.split("|");return (p[0]==="o"?ST.c[p[1]]:p[0]==="i"?ST.i[p[1]]:ST.p[p[1]+"|"+p[2]])||{ok:0,ng:0,sk:0}}
+function rmark(k,ok){const p=k.split("|");const box=p[0]==="o"?ST.c:p[0]==="i"?ST.i:ST.p,id=p[0]==="n"?p[1]+"|"+p[2]:p[1];mark(box[id]||(box[id]={ok:0,ng:0,sk:0}),ok);save()}
+function resIds(){return IDS.filter(id=>{const [r,t]=id.split("_");return (!SET.rRes.length||SET.rRes.includes(r))&&(!SET.rKind.length||SET.rKind.includes(t))})}
+function resPool(types,ids){
+  const out=[];ids.forEach(id=>{
+    if(types.includes("o"))out.push("o|"+id);
+    if(types.includes("i"))out.push("i|"+id);
+    if(types.includes("n")){DATA[id].forEach(x=>out.push("n|"+id+"|"+x[0]));
+      FAMOUS.forEach(c=>{if(!DATA[id].some(x=>x[0]===c))out.push("n|"+id+"|"+c)})}
+  });return out;
+}
+const resTypes=()=>SET.rTypes.length?SET.rTypes:RTYPES.map(t=>t.k);
+
+function home(){
+  stopTimer();SEC={name:"자원",home};setNav("sec");toTop();
+  const go=v=>{SET.rv=v;ssave();home()};
+  if(SET.rv==="light"){
+    app.innerHTML=lvlBar("light")+`<h1>가볍게 천천히</h1><p class="sub">석탄·석유·천연가스 그래프 9개 (2023년, EI) · 빨간 글자가 1위부터의 앞글자예요</p><div id="lb"></div>
+    <button class="btn" id="toDeep" style="margin-top:8px">DEEP으로 가서 확인하기</button>`;
+    bindLvl(go);document.getElementById("toDeep").onclick=()=>go("deep");
+    studyBody(document.getElementById("lb"));return;
+  }
+  const all=resPool(RTYPES.map(t=>t.k),IDS),weak=all.filter(k=>isWeak(rget(k)));
+  let g=`<div class="grid9"><span></span>${KIND.map(t=>`<span class="hd">${t.n}</span>`).join("")}`;
+  RES.forEach(r=>{g+=`<span class="rh">${r.n}</span>`;KIND.forEach(t=>{const id=r.k+"_"+t.k,ks=resPool(RTYPES.map(x=>x.k),[id]).map(rget);
+    const cl=ks.some(isWeak)?"weak":ks.filter(o=>o.sk>=2).length>=ks.length/2?"good":"";
+    g+=`<div class="cell ${cl}"><b>${initials(id)}</b><span class="st">${ks.filter(o=>o.sk>=2).length}/${ks.length}</span></div>`})});
+  g+="</div>";
+  const draw=()=>{
+    const ids=resIds(),pool=resPool(resTypes(),ids);
+    app.innerHTML=lvlBar("deep")+`<h1>더욱더 깊고 완벽하게</h1><p class="sub">자원 그래프 9개 · 순위 암기</p>
+    ${statRow(all,rget)}
+    ${chipGroup("rRes","자원",RES,SET.rRes,"여러 개 선택 가능")}
+    ${chipGroup("rKind","항목",KIND,SET.rKind)}
+    ${chipGroup("rTypes","문제 유형",RTYPES,SET.rTypes,"전체 = 섞어서")}
+    ${nGroup("rN")}
+    <button class="btn" id="start" ${pool.length?"":"disabled"} style="margin-top:18px">퀴즈 시작</button>
+    <button class="btn ghost" id="wrongOnly" ${weak.length?"":"disabled"} style="margin-top:8px">틀린 문제만 풀기 (${weak.length})</button>
+    <button class="btn ghost" id="duel" style="margin-top:8px">⚡ 둘 중 누가 위? 60초 도전 · 최고 ${ST.best}개</button>
+    <details class="fold"><summary>그래프별 상태</summary>${g}<p class="legend">칸의 글자는 1위부터 나라 앞글자, 숫자는 외운 문제 수예요.</p></details>
+    <p class="note">기록은 이 기기에 저장돼요. 학습지 &lt;그래프 참고&gt; 기준이에요.</p>`;
+    bindLvl(go);bindChips(SET,draw);bindN(draw);
+    document.getElementById("start").onclick=()=>resRun(pickN(pool,rget,SET.rN),"자원 퀴즈");
+    document.getElementById("wrongOnly").onclick=()=>resRun(byWeak(weak,rget).slice(0,30),"틀린 문제");
+    document.getElementById("duel").onclick=duelRun;
+  };
+  draw();
+}
+
+function studyBody(box){
+  let view="chart";
+  const draw=()=>{
+    let h=`<div class="seg"><button data-v="chart" aria-pressed="${view==="chart"}">그래프별</button><button data-v="country" aria-pressed="${view==="country"}">나라별</button></div>`;
+    if(view==="chart"){
+      RES.forEach(r=>{h+=`<p class="sec">${r.n}</p>`;KIND.forEach(t=>{const id=r.k+"_"+t.k;
+        h+=`<div class="card"><h2>${title(id)}</h2><div class="top2">${donut(id,{labels:"rank"})}<ol>${DATA[id].map((x,i)=>`<li${tied(id,i)?' value="'+rankOf(id,i)+'"':""}>${esc(x[0])} <span>${x[1].toFixed(1)}%${tied(id,i)?" · 공동":""}</span></li>`).join("")}<li style="list-style:none;margin-left:-22px;color:var(--muted)">기타 ${etcOf(id)}%</li></ol></div>
+        <p class="hint"><span class="mn">${initials(id)}</span><br>${esc(HINT[id])}</p></div>`})});
+    }else{
+      const list=ALLC.map(c=>({c,a:appearances(c)})).sort((a,b)=>b.a.length-a.a.length||a.c.localeCompare(b.c,"ko"));
+      h+=`<table class="ctab"><tbody>${list.map(o=>`<tr><th>${esc(o.c)}</th><td>${o.a.map(x=>`<span class="tag">${title(x.id)} ${x.rk}위${x.tie?"(공동)":""}</span>`).join("")}${COUNTRY_NOTE[o.c]?`<div style="color:var(--muted);font-size:.8rem;margin-top:3px">${esc(COUNTRY_NOTE[o.c])}</div>`:""}</td></tr>`).join("")}</tbody></table>`;
+    }
+    box.innerHTML=h;
+    box.querySelectorAll(".seg button").forEach(b=>b.onclick=()=>{view=b.dataset.v;draw()});
+  };
+  draw();
+}
+
+// ---- 자원 퀴즈: 세 유형을 한 흐름으로
+function resRun(keys,label){
+  setNav("in");if(!keys.length){home();return}
+  let qi=0,right=0;
+  const one=()=>{
+    toTop();
+    const k=keys[qi],p=k.split("|"),head=`${topRow(`${qi+1} / ${keys.length}`)}<div class="progress"><i style="width:${qi/keys.length*100}%"></i></div>`;
+    const fin=ok=>{
+      rmark(k,ok);if(ok)right++;
+      const box=document.getElementById("nxbox");
+      box.innerHTML=`<button class="btn" id="nx">${qi+1<keys.length?"다음":"결과 보기"}</button>`;
+      document.getElementById("nx").onclick=()=>{qi++;qi<keys.length?one():result(label,right,keys.length,()=>resRun(byWeak(keys,rget),label))};
+    };
+    ({o:qOrder,i:qIdent,n:qCountry})[p[0]](p,head,fin);
+    bindQuit();
+  };
+  one();
+}
+
+function qOrder(p,head,fin){
+  const id=p[1],d=DATA[id];
+  const pool=new Set(d.map(x=>x[0]));
+  const chips=shuffle([...pool,...shuffle(ALLC.filter(c=>!pool.has(c))).slice(0,2)]);
+  const fill=new Array(d.length).fill(null);let done=false;
+  const okAt=i=>fill[i]&&d.some(y=>y[0]===fill[i]&&y[1]===d[i][1]);
+  const draw=()=>{
+    let h=head+`<p class="qk">순서 맞추기</p><p class="qt">${title(id)} — 1위부터 채우세요</p>
+    <div class="donutbox">${donut(id,{labels:"rank"})}</div><div class="slots">`;
+    d.forEach((x,i)=>{
+      let cl="slot"+(fill[i]?" filled":""),ex="";
+      if(done){cl+=okAt(i)?" right":" wrong";if(!okAt(i))ex=`<span class="fix">→ ${esc(x[0])}</span>`}
+      h+=`<button class="${cl}" data-i="${i}" ${done?"disabled":""}><span class="rk">${rankOf(id,i)}위</span><span class="nm ${fill[i]?"":"empty"}">${fill[i]?esc(fill[i]):"눌러서 채우기"}</span>${ex}<span class="pc">${x[1].toFixed(1)}%</span></button>`});
+    h+=`</div>`;
+    if(!done){
+      h+=`<div class="chips">${chips.map(c=>`<button class="chip" data-c="${esc(c)}" ${fill.includes(c)?"disabled":""}>${esc(c)}</button>`).join("")}</div>
+      <p class="legend" style="margin:-6px 0 12px">함정 나라 2개가 섞여 있어요. 채운 칸을 누르면 빠져요.</p>
+      <button class="btn" id="chk" ${fill.every(x=>x)?"":"disabled"}>확인</button>`;
+    }else{
+      const all=d.every((x,i)=>okAt(i));
+      h+=`<div class="fb ${all?"ok":"ng"}"><b>${all?"완벽해요!":"아쉬워요. 틀린 칸을 확인하세요."}</b><br>앞글자 <span class="mn">${initials(id)}</span><br>${esc(HINT[id])}</div>`;
+    }
+    h+=`<div id="nxbox"></div>`;
+    app.innerHTML=h;bindQuit();
+    app.querySelectorAll(".chip").forEach(b=>b.onclick=()=>{const k=fill.indexOf(null);if(k>=0){fill[k]=b.dataset.c;draw()}});
+    app.querySelectorAll(".slot").forEach(b=>b.onclick=()=>{if(!done){fill[+b.dataset.i]=null;draw()}});
+    const chk=document.getElementById("chk");
+    if(chk)chk.onclick=()=>{done=true;const all=d.every((x,i)=>okAt(i));
+      d.forEach((x,i)=>mark(ps(id+"|"+x[0]),okAt(i)));draw();fin(all)};
+  };
+  draw();
+}
+
+function qIdent(p,head,fin){
+  const id=p[1],d=DATA[id];
+  let cand=d.map((x,i)=>i);if(Math.random()<.5&&d.length>3)cand=cand.slice(1);
+  const rev=shuffle(cand).slice(0,2).sort((a,b)=>a-b);
+  app.innerHTML=head+`<p class="qk">그래프 정체 맞히기</p><p class="qt">어떤 자원의 무엇일까요?</p>
+  <div class="donutbox">${donut(id,{labels:"reveal",reveal:rev})}</div>
+  <div class="slots">${d.map((x,i)=>`<div class="slot filled" style="cursor:default"><span class="rk">${rankOf(id,i)}위</span><span class="nm ${rev.includes(i)?"":"empty"}">${rev.includes(i)?esc(x[0]):"?"}</span><span class="pc">${x[1].toFixed(1)}%</span></div>`).join("")}</div>
+  <div class="opts g3">${IDS.map(o=>`<button class="opt" data-o="${o}">${title(o).replace(" ","<br>")}</button>`).join("")}</div><div id="fbx"></div><div id="nxbox"></div>`;
+  app.querySelectorAll(".opt").forEach(b=>b.onclick=()=>{
+    const ok=b.dataset.o===id;
+    app.querySelectorAll(".opt").forEach(x=>{x.disabled=true;if(x.dataset.o===id)x.classList.add("right")});
+    if(!ok)b.classList.add("wrong");
+    app.querySelectorAll(".slot .nm").forEach((el,i)=>{el.textContent=d[i][0];el.classList.remove("empty")});
+    document.getElementById("fbx").innerHTML=`<div class="fb ${ok?"ok":"ng"}"><b>${ok?"정답!":"정답은 "+title(id)}</b><br>앞글자 <span class="mn">${initials(id)}</span><br>${esc(HINT[id])}</div>`;
+    fin(ok);
+  });
+}
+
+function qCountry(p,head,fin){
+  const id=p[1],c=p[2],d=DATA[id];
+  const idx=d.findIndex(x=>x[0]===c),ans=idx<0?"none":String(rankOf(id,idx));
+  const opts=d.map((x,i)=>String(i+1)).concat(["none"]);
+  app.innerHTML=head+`<p class="qk">나라별 순위</p><p class="qt">${esc(c)}의 <span class="em">${title(id)}</span> 순위는?</p>
+  <div class="opts g4">${opts.map(o=>`<button class="opt" data-o="${o}">${o==="none"?"그래프에<br>없음":o+"위"}</button>`).join("")}</div><div id="fbx"></div><div id="nxbox"></div>`;
+  app.querySelectorAll(".opt").forEach(b=>b.onclick=()=>{
+    const ok=b.dataset.o===ans;
+    app.querySelectorAll(".opt").forEach(x=>{x.disabled=true;if(x.dataset.o===ans)x.classList.add("right")});
+    if(!ok)b.classList.add("wrong");
+    const ap=appearances(c);
+    document.getElementById("fbx").innerHTML=`<div class="fb ${ok?"ok":"ng"}"><b>${ok?"정답!":"정답: "+(ans==="none"?"그래프에 없음":ans+"위"+(idx>=0&&tied(id,idx)?"(공동)":""))}</b>
+      <br>${title(id)}: <span class="mn">${initials(id)}</span> — ${d.map(x=>x[0]===c?`<b>${esc(x[0])}</b>`:esc(x[0])).join(" · ")}
+      <div style="margin-top:8px"><b>${esc(c)}</b> 등장 그래프: ${ap.length?ap.map(x=>`<span class="tag">${title(x.id)} ${x.rk}위</span>`).join(""):"없음"}</div>
+      ${COUNTRY_NOTE[c]?`<div style="margin-top:4px">${esc(COUNTRY_NOTE[c])}</div>`:""}</div>`;
+    fin(ok);
+  });
+}
+
+// ---- 둘 중 누가 위? (60초)
+function duelRun(){
+  setNav("in");toTop();
+  let left=60,score=0,miss=0,lock=false,last=null;
+  const wrongs=[];
+  let paused=false;
+  app.innerHTML=`${topRow("60초 도전")}<p class="qk">둘 중 누가 위?</p><div class="timer" id="tm">60</div><p class="sub" style="text-align:center;margin:0 0 12px">점수 <b id="sc">0</b> · 틀림 <span id="ms">0</span></p>
+  <p class="qt" id="q" style="text-align:center"></p><div class="duel" id="du"></div><div id="dfb" style="min-height:48px;text-align:center;font-size:.92rem"></div>`;
+  bindQuit("정말 그만두실 건가요? 이번 판 점수는 기록되지 않아요.",p=>{paused=p});
+  const q=document.getElementById("q"),du=document.getElementById("du"),dfb=document.getElementById("dfb");
+  const next=()=>{
+    let id,a,b,guard=0;
+    do{id=IDS[Math.floor(Math.random()*9)];const d=DATA[id];const s=shuffle(d.map((x,i)=>i)).slice(0,2);a=s[0];b=s[1];guard++}
+    while((DATA[id][a][1]===DATA[id][b][1]||id+a+b===last)&&guard<50);
+    last=id+a+b;
+    const d=DATA[id];
+    q.innerHTML=`<span style="color:var(--accent)">${title(id)}</span><br>비율이 더 높은 나라는?`;
+    du.innerHTML=[a,b].map(i=>`<button class="opt" data-i="${i}">${esc(d[i][0])}</button>`).join("");
+    du.querySelectorAll(".opt").forEach(btn=>btn.onclick=()=>{
+      if(lock||paused||left<=0)return;
+      const i=+btn.dataset.i,o=i===a?b:a,ok=d[i][1]>d[o][1];
+      if(ok){score++;btn.classList.add("right");dfb.textContent=""}
+      else{miss++;btn.classList.add("wrong");du.querySelector(`[data-i="${o}"]`).classList.add("right");
+        dfb.innerHTML=`${esc(d[o][0])} ${rankOf(id,o)}위 > ${esc(d[i][0])} ${rankOf(id,i)}위 · <span class="mn">${initials(id)}</span>`;
+        wrongs.push(id)}
+      document.getElementById("sc").textContent=score;document.getElementById("ms").textContent=miss;
+      lock=true;setTimeout(()=>{lock=false;if(left>0)next()},ok?250:1100);
+    });
+  };
+  next();
+  timerId=setInterval(()=>{if(paused)return;left--;const t=document.getElementById("tm");if(t)t.textContent=left;
+    if(left<=0){stopTimer();
+      wrongs.forEach(id=>{const o=cs(id);o.ng++;o.sk=0});
+      const nb=score>ST.best;if(nb)ST.best=score;save();
+      toTop();
+      app.innerHTML=`<p class="qk">둘 중 누가 위?</p><div class="big">${score}개</div><p class="sub" style="text-align:center">${nb?"🎉 최고 기록!":"최고 기록 "+ST.best+"개"} · 틀림 ${miss}개</p>
+      ${wrongs.length?`<div class="fb ng"><b>헷갈린 그래프</b><br>${[...new Set(wrongs)].map(id=>`${title(id)} <span class="mn">${initials(id)}</span>`).join("<br>")}</div>`:""}
+      <div class="row"><button class="btn ghost" id="hm">처음으로</button><button class="btn" id="ag">다시 하기</button></div>`;
+      document.getElementById("hm").onclick=home;document.getElementById("ag").onclick=duelRun;}
+  },1000);
+}
+
+function result(name,right,total,again){
+  stopTimer();toTop();navCnt.textContent="";
+  const weak=IDS.filter(id=>resPool(RTYPES.map(t=>t.k),[id]).some(k=>isWeak(rget(k))));
+  app.innerHTML=`<p class="qk">${esc(name)}</p><div class="big">${right} / ${total}</div>
+  <p class="sub" style="text-align:center">${right===total?"전부 맞혔어요!":"틀린 건 다음에 먼저 나와요."}</p>
+  ${weak.length?`<div class="fb ng"><b>다시 볼 그래프</b><br>${weak.map(id=>`${title(id)} <span class="mn">${initials(id)}</span>`).join("<br>")}</div>`:""}
+  <div class="row"><button class="btn ghost" id="hm">처음으로</button><button class="btn" id="ag">한 번 더</button></div>`;
+  document.getElementById("hm").onclick=home;document.getElementById("ag").onclick=again;
+}
+
+// ===== 지리 첫 화면 =====
+function hub(){
+  stopTimer();setNav("hub");toTop();
+  app.innerHTML=`<h1>지리</h1><p class="sub">공부할 부분을 고르세요</p>
+  <div class="menu">
+    <button class="pick" id="goRes"><b>⛽ 자원</b><small>석탄·석유·천연가스 생산·수출·수입 그래프 9개 순위</small></button>
+    <button class="pick" id="goCity"><b>🏙️ 도시</b><small>혁신도시 10개 지역(12개 도시) · 특화 산업과 이전 기관</small></button>
+  </div>`;
+  document.getElementById("goRes").onclick=home;
+  document.getElementById("goCity").onclick=cityHome;
+}
+
+// ===== 도시: 혁신도시 (학습지 '남한 행정구역 통합사회 B') =====
+const CITY=[
+ {id:"wonju",n:"원주시",reg:"강원",sp:["건강·생명·관광·지식 기반 서비스업 특화","디지털 헬스케어 산업 육성"],ag:["국민건강보험공단","건강보험심사평가원","한국관광공사"],hook:"'건강' 도시 → 건강보험 기관 둘 + 관광공사"},
+ {id:"jincheon",n:"진천군·음성군",reg:"충북",sp:["태양광·신재생 에너지 산업 육성","교육, 정보 통신(ICT) 특화"],ag:["한국교육개발원","한국교육과정평가원","정보통신산업진흥원"],hook:"'교육·ICT' → 교육 기관 둘 + 정보통신산업진흥원"},
+ {id:"gimcheon",n:"김천시",reg:"경북",sp:["첨단 교통(자율 자동차)","농생명·바이오, 신재생 에너지 산업 육성"],ag:["한국도로공사","한국교통안전공단","농림축산검역본부","한국전력기술"],hook:"'교통' → 도로공사·교통안전공단 / 농생명 → 농림축산검역본부 / 에너지 → 한국전력기술"},
+ {id:"daegu",n:"대구광역시",reg:"대구",sp:["디지털 산업 특화","비즈니스(기업) 활동 지원"],ag:["한국지능정보사회진흥원","한국산업단지공단","한국산업기술기획평가원","신용보증기금"],hook:"'디지털' → 지능정보사회진흥원 / '기업 지원' → 산업단지공단·산업기술기획평가원·신용보증기금"},
+ {id:"ulsan",n:"울산광역시",reg:"울산",sp:["에너지, 노동 복지, 재난 안전 관련 신산업 육성"],ag:["한국석유공사","한국에너지공단","근로복지공단","한국산업안전보건공단"],hook:"에너지 → 석유공사·에너지공단 / 노동 복지 → 근로복지공단 / 안전 → 산업안전보건공단"},
+ {id:"jeonju",n:"전주시·완주군",reg:"전북",sp:["농생명 산업 특화","금융 산업 육성"],ag:["농촌진흥청","국립농업과학원","국립식량과학원","국민연금공단"],hook:"농생명 → 농촌진흥청·농업과학원·식량과학원 / 금융 → 국민연금공단"},
+ {id:"naju",n:"나주시",reg:"전남",sp:["에너지 신산업 특화","에너지 밸리 조성 및 관련 기업 유치"],ag:["한국전력공사","한국전력거래소","한전 KDN","한전 KPS"],hook:"'에너지 밸리' → 한전 가족이 다 모였어요"},
+ {id:"jinju",n:"진주시",reg:"경남",sp:["항공 우주 산업 중심의 산업 육성과 첨단 산업 단지 조성"],ag:["한국산업기술시험원","국방기술품질원","중소벤처기업진흥공단"],hook:"'항공 우주·첨단 산업' → 국방기술품질원·산업기술시험원·중소벤처기업진흥공단"},
+ {id:"busan",n:"부산광역시",reg:"부산",sp:["해양·금융·영화 및 영상 산업과 정보 통신 기술(ICT)의 융복합 추진"],ag:["한국해양과학기술원","한국해양수산개발원","한국자산관리공사","영화진흥위원회"],hook:"해양 → 해양 기관 둘 / 금융 → 자산관리공사 / 영화 → 영화진흥위원회"},
+ {id:"seogwipo",n:"서귀포시",reg:"제주",sp:["국제 교류·교육 연수 특화","MICE 산업 육성을 통한 글로벌 연수 타운 조성"],ag:["국토교통인재개발원","국세공무원교육원","한국국제교류재단"],hook:"'연수' → 인재개발원·교육원 / '국제 교류' → 한국국제교류재단"}
+];
+const CONFUSE=[
+ ["에너지","진천군·음성군(태양광·신재생), 김천시(신재생), 울산광역시(에너지·노동 복지·재난 안전), 나주시(에너지 신산업·에너지 밸리)"],
+ ["농생명","김천시(농생명·바이오), 전주시·완주군(농생명 산업 특화)"],
+ ["금융","전주시·완주군(금융 산업), 부산광역시(해양·금융·영화)"],
+ ["ICT·정보 통신","진천군·음성군(교육·ICT), 부산광역시(ICT 융복합)"],
+ ["디지털","원주시(디지털 헬스케어), 대구광역시(디지털 산업)"],
+ ["교육·연수","진천군·음성군(교육), 서귀포시(국제 교류·교육 연수)"]
+];
+const CBY=Object.fromEntries(CITY.map(c=>[c.id,c]));
+const CKEY="rk-city-v1";
+let CS;try{CS=JSON.parse(localStorage.getItem(CKEY)||"null")}catch(e){}
+if(!CS||typeof CS!=="object")CS={};CS.p=CS.p||{};
+function csave(){try{localStorage.setItem(CKEY,JSON.stringify(CS))}catch(e){}}
+const cp=k=>CS.p[k]||(CS.p[k]={ok:0,ng:0,sk:0});
+const cget=k=>CS.p[k]||{ok:0,ng:0,sk:0};
+// 문제 키: a|기관, s|도시|번호, c|도시(기관 모두 고르기), l|도시(위치)
+function cityKeys(types,only){
+  const out=[];const list=only==null?null:[].concat(only);
+  CITY.forEach(c=>{if(list&&list.length&&!list.includes(c.id))return;
+    if(types.includes("a"))c.ag.forEach(a=>out.push("a|"+a));
+    if(types.includes("s"))c.sp.forEach((s,i)=>out.push("s|"+c.id+"|"+i));
+    if(types.includes("c"))out.push("c|"+c.id);
+    if(types.includes("l"))out.push("l|"+c.id)});
+  return out;
+}
+const cityOfKey=k=>{const [t,x]=k.split("|");return t==="a"?CITY.find(c=>c.ag.includes(x)):CBY[x]};
+function cityState(c){
+  const ks=cityKeys(["a","s","c","l"],c.id),st=ks.map(cget);
+  if(st.some(isWeak))return "weak";
+  if(st.every(o=>o.sk>=1)&&st.some(o=>o.sk>=2))return "good";
+  if(st.some(o=>o.ok+o.ng>0))return "doing";
+  return "new";
+}
+
+const CTYPES=[{k:"a",n:"기관 → 도시",d:"이전 기관 이름을 보고 그 기관이 옮겨 간 혁신도시를 골라요."},{k:"s",n:"특화 산업 → 도시",d:"특화 산업 설명을 보고 어느 혁신도시인지 골라요."},{k:"c",n:"이전 기관 모두 고르기",d:"도시를 보고 옮겨 온 기관을 전부 체크해요. 다른 도시 기관이 함정으로 섞여 있어요."},{k:"l",n:"어느 지역?",d:"혁신도시가 있는 도·광역시를 골라요."}];
+function cityHome(){
+  stopTimer();SEC={name:"혁신도시",home:cityHome};setNav("sec");toTop();
+  const go=v=>{SET.cv=v;ssave();cityHome()};
+  if(SET.cv==="light"){
+    app.innerHTML=lvlBar("light")+`<h1>가볍게 천천히</h1><p class="sub">혁신도시 10개 지역(12개 도시) · 🔗 줄이 특화 산업과 이전 기관을 잇는 연결고리예요</p><div id="lb"></div>
+    <button class="btn" id="toDeep" style="margin-top:8px">DEEP으로 가서 확인하기</button>`;
+    bindLvl(go);document.getElementById("toDeep").onclick=()=>go("deep");
+    cityStudy(document.getElementById("lb"));return;
+  }
+  const all=cityKeys(CTYPES.map(t=>t.k)),weak=all.filter(k=>isWeak(cget(k)));
+  const g=`<div class="cgrid">${CITY.map(c=>{const s=cityState(c);return `<div class="cell ${s==="good"?"good":s==="weak"?"weak":""}"><b>${esc(c.n)}</b><span class="st">${c.reg} · ${{good:"✓ 외움",weak:"다시",doing:"연습 중",new:"아직"}[s]}</span></div>`}).join("")}</div>`;
+  const draw=()=>{
+    const types=SET.cTypes.length?SET.cTypes:CTYPES.map(t=>t.k),pool=cityKeys(types,SET.cCity);
+    app.innerHTML=lvlBar("deep")+`<h1>더욱더 깊고 완벽하게</h1><p class="sub">혁신도시 10개 지역 · 특화 산업과 이전 기관</p>
+    ${statRow(all,cget)}
+    ${chipGroup("cCity","도시",CITY.map(c=>({k:c.id,n:c.n})),SET.cCity,"여러 개 선택 가능")}
+    ${chipGroup("cTypes","문제 유형",CTYPES,SET.cTypes,"전체 = 섞어서")}
+    ${nGroup("cN")}
+    <button class="btn" id="start" ${pool.length?"":"disabled"} style="margin-top:18px">퀴즈 시작</button>
+    <button class="btn ghost" id="wrongOnly" ${weak.length?"":"disabled"} style="margin-top:8px">틀린 문제만 풀기 (${weak.length})</button>
+    <details class="fold"><summary>도시별 상태</summary>${g}</details>
+    <p class="note">학습지 '남한 행정구역 통합사회 B'의 혁신도시 정리 기준이에요.</p>`;
+    bindLvl(go);bindChips(SET,draw);bindN(draw);
+    document.getElementById("start").onclick=()=>cityRun(pickN(pool,cget,SET.cN),"혁신도시 퀴즈");
+    document.getElementById("wrongOnly").onclick=()=>cityRun(byWeak(weak,cget).slice(0,30),"틀린 문제");
+  };
+  draw();
+}
+
+function cityCard(c,hiAg,hiSp){
+  return `<div class="card"><h2>${esc(c.n)} <span style="font-size:.85rem;color:var(--muted);font-weight:500">${c.reg}</span></h2>
+  <p class="cl">특화 산업</p><ul class="cu">${c.sp.map((s,i)=>`<li${i===hiSp?' class="hi"':""}>${esc(s)}</li>`).join("")}</ul>
+  <p class="cl">이전 기관</p><div>${c.ag.map(a=>`<span class="tag${a===hiAg?" hi":""}">${esc(a)}</span>`).join("")}</div>
+  <p class="hint">🔗 ${esc(c.hook)}</p></div>`;
+}
+function cityStudy(box){
+  box.innerHTML=`  <div class="card"><h2>10개 지역 한 줄로</h2><p style="margin:0;font-size:.92rem;line-height:1.8">${CITY.map(c=>`${esc(c.n)}<span style="color:var(--muted);font-size:.8rem">(${c.reg})</span>`).join(" · ")}</p></div>
+  ${CITY.map(c=>cityCard(c)).join("")}
+  <p class="sec">헷갈리는 키워드</p>
+  <div class="card"><table class="ctab"><tbody>${CONFUSE.map(x=>`<tr><th>${esc(x[0])}</th><td>${esc(x[1])}</td></tr>`).join("")}</tbody></table></div>`;
+}
+
+function cityRun(keys,label){
+  setNav("in");if(!keys.length){cityHome();return}
+  let qi=0,right=0;
+  const one=()=>{
+    toTop();
+    const k=keys[qi],[t,x,y]=k.split("|"),c=cityOfKey(k);
+    let q="",kind="",opts=[],multi=false,correct;
+    const others=CITY.filter(o=>o!==c);
+    if(t==="a"){kind="기관 → 도시";q=`<span class="em">${esc(x)}</span>이(가) 옮겨 간 혁신도시는?`;
+      opts=shuffle([c,...shuffle(others).slice(0,3)]).map(o=>({v:o.id,t:o.n}));correct=[c.id]}
+    else if(t==="s"){kind="특화 산업 → 도시";q=`'<span class="em">${esc(c.sp[+y])}</span>'에 해당하는 혁신도시는?`;
+      opts=shuffle([c,...shuffle(others).slice(0,3)]).map(o=>({v:o.id,t:o.n}));correct=[c.id]}
+    else if(t==="l"){kind="어느 지역?";q=`<span class="em">${esc(c.n)}</span> 혁신도시가 있는 곳은?`;
+      opts=CITY.map(o=>({v:o.reg,t:o.reg}));correct=[c.reg]}
+    else{kind="이전 기관 모두 고르기";multi=true;q=`<span class="em">${esc(c.n)}</span>(으)로 옮겨 온 기관을 <u>모두</u> 고르세요`;
+      const wrong=shuffle(others.flatMap(o=>o.ag)).slice(0,7-c.ag.length);
+      opts=shuffle([...c.ag,...wrong]).map(a=>({v:a,t:a}));correct=c.ag.slice()}
+    const picked=new Set();
+    app.innerHTML=`${topRow(`${qi+1} / ${keys.length}`)}<div class="progress"><i style="width:${qi/keys.length*100}%"></i></div>
+    <p class="qk">${label===kind?kind:esc(label)+" · "+kind}</p><p class="qt">${q}</p>
+    <div class="opts ${t==="l"?"g5":multi?"":"g2"}">${opts.map(o=>`<button class="opt${multi?" mopt":""}" data-v="${esc(o.v)}">${multi?'<span class="ck"></span>':""}${esc(o.t)}</button>`).join("")}</div>
+    ${multi?`<button class="btn" id="mchk" disabled>확인</button>`:""}<div id="fbx"></div>`;
+    bindQuit();
+    const finish=ok=>{
+      mark(cp(k),ok);if(ok)right++;csave();
+      app.querySelectorAll(".opt").forEach(b=>{b.disabled=true;const v=b.dataset.v,isC=correct.includes(v);
+        if(isC)b.classList.add("right");else if(picked.has(v))b.classList.add("wrong");
+        if(multi&&isC&&!picked.has(v))b.classList.add("missed")});
+      const m=document.getElementById("mchk");if(m)m.remove();
+      let msg=ok?"정답!":"정답: "+(multi?c.ag.join(", "):t==="l"?c.reg:c.n);
+      const pickedCity=!multi&&t!=="l"?CBY[[...picked][0]]:null;
+      document.getElementById("fbx").innerHTML=`<div class="fb ${ok?"ok":"ng"}"><b>${esc(msg)}</b>${!ok&&pickedCity?`<br><span style="font-size:.85rem">고른 ${esc(pickedCity.n)}은(는): ${esc(pickedCity.sp.join(" / "))}</span>`:""}</div>
+      ${cityCard(c,t==="a"?x:null,t==="s"?+y:null)}
+      <button class="btn" id="nx">${qi+1<keys.length?"다음":"결과 보기"}</button>`;
+      document.getElementById("nx").onclick=()=>{qi++;qi<keys.length?one():cityResult(label,right,keys.length,()=>cityRun(byWeak(keys,cget),label))};
+    };
+    app.querySelectorAll(".opt").forEach(b=>b.onclick=()=>{
+      const v=b.dataset.v;
+      if(multi){picked.has(v)?picked.delete(v):picked.add(v);b.classList.toggle("on",picked.has(v));document.getElementById("mchk").disabled=!picked.size;return}
+      picked.add(v);finish(correct.includes(v));
+    });
+    const m=document.getElementById("mchk");
+    if(m)m.onclick=()=>finish(picked.size===correct.length&&correct.every(v=>picked.has(v)));
+  };
+  one();
+}
+function cityResult(name,right,total,again){
+  toTop();
+  const weakC=CITY.filter(c=>cityState(c)==="weak");
+  app.innerHTML=`<p class="qk">${esc(name)}</p><div class="big">${right} / ${total}</div>
+  <p class="sub" style="text-align:center">${right===total?"전부 맞혔어요!":"틀린 건 다음에 먼저 나와요."}</p>
+  ${weakC.length?`<div class="fb ng"><b>다시 볼 도시</b><br>${weakC.map(c=>`${esc(c.n)} — ${esc(c.hook)}`).join("<br>")}</div>`:""}
+  <div class="row"><button class="btn ghost" id="hm">처음으로</button><button class="btn" id="ag">한 번 더</button></div>`;
+  document.getElementById("hm").onclick=cityHome;document.getElementById("ag").onclick=again;
+}
+
+hub();
+</script>
+<div id="pwaBar" hidden><span id="pwaMsg"></span><button type="button" id="pwaGo"></button><button type="button" id="pwaX" aria-label="닫기">✕</button></div>
+<style>
+#pwaBar{position:fixed;left:50%;top:12px;transform:translateX(-50%);z-index:90;display:flex;align-items:center;gap:10px;max-width:calc(100vw - 24px);
+ background:#1d1d1f;color:#fff;border-radius:12px;padding:10px 12px 10px 16px;font-size:.88rem;box-shadow:0 6px 20px rgba(0,0,0,.18)}
+#pwaBar[hidden]{display:none}
+#pwaBar button{border:0;border-radius:8px;padding:7px 12px;font:inherit;font-weight:700;cursor:pointer}
+#pwaGo{background:#fff;color:#1d1d1f}
+#pwaX{background:transparent;color:#fff;padding:7px 8px}
+#pwaGo:empty{display:none}
+</style>
+<script>
+(function(){
+  var bar=document.getElementById("pwaBar"), msg=document.getElementById("pwaMsg"), go=document.getElementById("pwaGo");
+  function show(t,b,fn){ msg.textContent=t; go.textContent=b||""; go.onclick=fn||null; bar.hidden=false; }
+  document.getElementById("pwaX").onclick=function(){ bar.hidden=true; if(bar.dataset.k) try{localStorage.setItem(bar.dataset.k,"1")}catch(e){} };
+  var standalone = window.matchMedia("(display-mode: standalone)").matches || navigator.standalone===true;
+  if(navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(function(){});
+  // 아이패드 Safari: 홈 화면에 추가 안내
+  var isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.platform==="MacIntel" && navigator.maxTouchPoints>1);
+  if(isIOS && !standalone){ try{ if(!localStorage.getItem("chagokHintIOS")){ bar.dataset.k="chagokHintIOS";
+    show("공유 버튼(□↑) → ‘홈 화면에 추가’를 누르면 앱처럼 쓸 수 있어요. 기록은 앱 아이콘으로 연 쪽에 저장돼요."); } }catch(e){} }
+  // 갤럭시탭 등: 설치 버튼
+  var deferred=null;
+  window.addEventListener("beforeinstallprompt",function(e){ e.preventDefault(); deferred=e;
+    try{ if(localStorage.getItem("chagokHintInstall")) return; }catch(x){}
+    bar.dataset.k="chagokHintInstall";
+    show("CHAGOK을 앱으로 설치하면 인터넷 없이도 열려요.","설치하기",function(){ bar.hidden=true; deferred.prompt(); deferred=null; }); });
+  if(!("serviceWorker" in navigator)) return;
+  var reloading=false;
+  navigator.serviceWorker.addEventListener("controllerchange",function(){ if(reloading) return; reloading=true; location.reload(); });
+  navigator.serviceWorker.register("./sw.js").then(function(reg){
+    function offer(w){ bar.dataset.k=""; show("새 버전이 있어요. 기록은 그대로 남아요.","지금 바꾸기",function(){ go.disabled=true; w.postMessage("skipWaiting"); }); }
+    if(reg.waiting && navigator.serviceWorker.controller) offer(reg.waiting);
+    reg.addEventListener("updatefound",function(){ var w=reg.installing; if(!w) return;
+      w.addEventListener("statechange",function(){ if(w.state==="installed" && navigator.serviceWorker.controller) offer(w); }); });
+    document.addEventListener("visibilitychange",function(){ if(!document.hidden) reg.update().catch(function(){}); });
+  }).catch(function(){});
+})();
+</script>
+</body>
+</html>
