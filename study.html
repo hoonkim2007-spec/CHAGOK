@@ -5292,7 +5292,7 @@ function exText(x,mode,cardIdx){
     const i=cardIdx.n++;
     const blank=mode==="all"||(mode==="some"&&i%2===1);
     if(!blank)return `<b class="xk">${w}</b>`;
-    return `<button type="button" class="xb" data-w="${w}">${"＿".repeat(Math.min(Math.max(2,[...w.replace(/&[a-z]+;/g,"_")].length),9))}</button>`;
+    return `<button type="button" class="xb" data-n="${i}" data-w="${w}">${"＿".repeat(Math.min(Math.max(2,[...w.replace(/&[a-z]+;/g,"_")].length),9))}</button>`;
   });
 }
 function exQueue(cards,onlyDue){
@@ -5363,10 +5363,14 @@ function renderEx(body){
     const all=exs.g.every(g=>g==="o");
     exGrade(c,all);if(!all){exSt[c.id].miss=exs.g.map((g,i)=>g==="o"?-1:i).filter(i=>i>=0);saveEx()}
     exs.queue.shift();exs.done++;if(all)exs.full++;else exs.queue.splice(Math.min(3,exs.queue.length),0,c);
-    exs.shown=false;exs.typed="";exs.g=[];exs.hint=false;renderLight();exKeep();
+    exs.shown=false;exs.typed="";exs.g=[];exs.hint=false;exs.open={};renderLight();exKeep();
   });
-  body.querySelectorAll(".xb").forEach(b=>{b.dataset.h=b.innerHTML;b.onclick=()=>{const on=b.classList.toggle("on");b.innerHTML=on?b.dataset.w:b.dataset.h;b.setAttribute("aria-label",on?"다시 가리기":"빈칸 보기")}});
-  body.querySelectorAll(".xr").forEach(b=>{const f=$("xf"+b.dataset.i);b.onclick=()=>{b.classList.add("hidden");f.classList.remove("hidden")};f.onclick=()=>{f.classList.add("hidden");b.classList.remove("hidden")}});
+  // 연 빈칸은 카드·단계별로 기억 → 단계를 오가도 그대로, 다음 카드로 넘어가면 다시 가려짐
+  if(!exs.open)exs.open={};const opK=c.id+"|"+exs.lv,op=exs.open[opK]=exs.open[opK]||[];
+  const opSet=(n,on)=>{const k=op.indexOf(n);if(on&&k<0)op.push(n);if(!on&&k>=0)op.splice(k,1)};
+  const setB=(b,on)=>{b.classList.toggle("on",on);b.innerHTML=on?b.dataset.w:b.dataset.h;b.setAttribute("aria-label",on?"다시 가리기":"빈칸 보기")};
+  body.querySelectorAll(".xb").forEach(b=>{b.dataset.h=b.innerHTML;const n=+b.dataset.n;if(op.includes(n))setB(b,true);b.onclick=()=>{const on=!b.classList.contains("on");setB(b,on);opSet(n,on)}});
+  body.querySelectorAll(".xr").forEach(b=>{const i=+b.dataset.i,f=$("xf"+i);const show=on=>{b.classList.toggle("hidden",on);f.classList.toggle("hidden",!on);opSet(i,on)};if(op.includes(i))show(true);b.onclick=()=>show(true);f.onclick=()=>show(false)});
   on("exHide",()=>{body.querySelectorAll(".xb.on").forEach(b=>b.click());body.querySelectorAll(".xfull:not(.hidden)").forEach(f=>f.click())});
   if($("exLv"))chipRow($("exLv"),[{k:1,l:"1단계 빈칸 조금"},{k:2,l:"2단계 빈칸 전부"},{k:3,l:"3단계 키워드만"}],exs.lv,k=>{exs.lv=k;renderLight()});
   const fin=right=>{
@@ -5374,7 +5378,7 @@ function renderEx(body){
     if(right){if(lv<3)rr.lv=lv+1;exSt[c.id]=rr;saveEx();if(lv===3)exGrade(c,true)}
     else{rr.lv=lv;exSt[c.id]=rr;saveEx();if(lv===3)exGrade(c,false)}
     exs.queue.shift();exs.done++;if(right)exs.full++;else exs.queue.splice(Math.min(3,exs.queue.length),0,c);
-    exs.lv=null;renderLight();exKeep();
+    exs.lv=null;exs.open={};renderLight();exKeep();
   };
   on("exRight",()=>fin(true));on("exWrong",()=>fin(false));
 }
