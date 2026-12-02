@@ -504,6 +504,7 @@ body.splashing .homebar,#gate:not(.hidden)~.homebar{display:none}
 .xk{font-weight:700}
 .xb{font:inherit;font-weight:700;border:0;border-bottom:2px solid var(--accent);background:var(--accent-bg);color:var(--accent);padding:0 3px;margin:0 1px;border-radius:4px 4px 0 0;cursor:pointer;letter-spacing:-.1em;line-height:1.5}
 .xb.on{letter-spacing:0;color:var(--ink);background:var(--ok-bg);border-color:var(--ok)}
+.xfull{cursor:pointer}#exHide{font-size:.85rem;padding:0;margin-left:6px}
 .xr{font:inherit;font-size:.85rem;border:1px dashed var(--line);background:none;color:var(--muted);border-radius:8px;padding:4px 10px;cursor:pointer}
 .exlv{margin:0 0 6px}.exlv .chip{font-size:.82rem;padding:6px 10px}
 .exg{display:flex;gap:6px;margin-top:8px}
@@ -5283,6 +5284,7 @@ const exRec=c=>exSt[c.id]||{};
 const exDue=c=>{const r=exRec(c);return !r.s||(r.due||0)<=Date.now()};
 const exDone=c=>(exRec(c).b||0)>=1;
 let exs=null,exDuo=null;
+const exKeep=()=>{const el=document.querySelector("#lBody .excard");if(el&&el.getBoundingClientRect().top<0)el.scrollIntoView({block:"start"})};
 // [[핵심어]] → 굵게 / 빈칸
 function exText(x,mode,cardIdx){
   let n=0;
@@ -5347,7 +5349,7 @@ function renderEx(body){
     h+=`<div class="chips exlv" id="exLv"></div>`;
     if(lv<3)h+=`<ol class="expts">${c.p.map(p=>`<li><p><em>${esc(p.l)}</em>${exText(p.x,lv===1?"some":"all",ix)}</p></li>`).join("")}</ol>`;
     else h+=`<ol class="expts">${c.p.map((p,i)=>`<li><p><em>${esc(p.l)}</em><button type="button" class="xr" data-i="${i}">떠올린 뒤 눌러서 확인</button><span class="xfull hidden" id="xf${i}">${exText(p.x,"none",ix)}</span></p></li>`).join("")}</ol>`;
-    h+=`<p class="exnote" style="margin:4px 0 0">${lv===3?"키워드만 보고 포인트별로 말한 뒤 확인하세요.":"빈칸을 눌러 확인해요."}</p></div>`+
+    h+=`<p class="exnote" style="margin:4px 0 0">${lv===3?"키워드만 보고 포인트별로 말한 뒤 확인하세요. 확인한 내용을 다시 누르면 가려져요.":"빈칸을 눌러 확인하고, 다시 누르면 가려져요."} <button type="button" class="linkish" id="exHide">모두 다시 가리기</button></p></div>`+
       `<div class="fcrow"><button class="btn no" id="exWrong">헷갈렸어요</button><button class="btn yes" id="exRight">${lv<3?"다 맞혔어요 → 다음 단계":"다 말했어요"}</button></div>`;
   }
   body.innerHTML=h;exModeChips();
@@ -5361,17 +5363,18 @@ function renderEx(body){
     const all=exs.g.every(g=>g==="o");
     exGrade(c,all);if(!all){exSt[c.id].miss=exs.g.map((g,i)=>g==="o"?-1:i).filter(i=>i>=0);saveEx()}
     exs.queue.shift();exs.done++;if(all)exs.full++;else exs.queue.splice(Math.min(3,exs.queue.length),0,c);
-    exs.shown=false;exs.typed="";exs.g=[];exs.hint=false;renderLight();window.scrollTo(0,0);
+    exs.shown=false;exs.typed="";exs.g=[];exs.hint=false;renderLight();exKeep();
   });
-  body.querySelectorAll(".xb").forEach(b=>b.onclick=()=>{b.innerHTML=b.dataset.w;b.classList.add("on")});
-  body.querySelectorAll(".xr").forEach(b=>b.onclick=()=>{b.classList.add("hidden");$("xf"+b.dataset.i).classList.remove("hidden")});
+  body.querySelectorAll(".xb").forEach(b=>{b.dataset.h=b.innerHTML;b.onclick=()=>{const on=b.classList.toggle("on");b.innerHTML=on?b.dataset.w:b.dataset.h;b.setAttribute("aria-label",on?"다시 가리기":"빈칸 보기")}});
+  body.querySelectorAll(".xr").forEach(b=>{const f=$("xf"+b.dataset.i);b.onclick=()=>{b.classList.add("hidden");f.classList.remove("hidden")};f.onclick=()=>{f.classList.add("hidden");b.classList.remove("hidden")}});
+  on("exHide",()=>{body.querySelectorAll(".xb.on").forEach(b=>b.click());body.querySelectorAll(".xfull:not(.hidden)").forEach(f=>f.click())});
   if($("exLv"))chipRow($("exLv"),[{k:1,l:"1단계 빈칸 조금"},{k:2,l:"2단계 빈칸 전부"},{k:3,l:"3단계 키워드만"}],exs.lv,k=>{exs.lv=k;renderLight()});
   const fin=right=>{
     const rr=Object.assign({},exRec(c)),lv=exs.lv;
     if(right){if(lv<3)rr.lv=lv+1;exSt[c.id]=rr;saveEx();if(lv===3)exGrade(c,true)}
     else{rr.lv=lv;exSt[c.id]=rr;saveEx();if(lv===3)exGrade(c,false)}
     exs.queue.shift();exs.done++;if(right)exs.full++;else exs.queue.splice(Math.min(3,exs.queue.length),0,c);
-    exs.lv=null;renderLight();window.scrollTo(0,0);
+    exs.lv=null;renderLight();exKeep();
   };
   on("exRight",()=>fin(true));on("exWrong",()=>fin(false));
 }
@@ -5397,8 +5400,8 @@ function renderDuo(body,cards,h){
   body.querySelectorAll(".duopt").forEach(b=>b.onclick=()=>{const i=+b.dataset.i;d.cur[i]=((d.cur[i]||0)+1)%3;renderLight()});
   const take=()=>{d.n++;d.tot+=c.p.length;c.p.forEach((p,i)=>{if(d.cur[i]===1)d.got++;else if(d.cur[i]===2)d.half++});
     const ms=c.p.filter((p,i)=>d.cur[i]!==1).map(p=>p.l);if(ms.length)d.miss.push({k:c.k,l:ms});d.queue.shift();d.cur=[]};
-  $("duoNext").onclick=()=>{take();renderLight();window.scrollTo(0,0)};
-  $("duoEnd").onclick=()=>{take();d.end=true;renderLight();window.scrollTo(0,0)};
+  $("duoNext").onclick=()=>{take();renderLight();exKeep()};
+  $("duoEnd").onclick=()=>{take();d.end=true;renderLight();exKeep()};
 }
 // ---- LIGHT / DEEP switch + first-visit intro
 let view=null;try{view=localStorage.getItem(KEY+"-view")}catch(e){}
