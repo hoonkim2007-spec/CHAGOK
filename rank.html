@@ -147,6 +147,11 @@ h2{font-size:1.15rem;margin:0 0 4px;font-weight:700}
 .tdesc p{margin:0 0 4px}.tdesc p:last-child{margin:0}
 .tdesc b{color:var(--accent)}
 .tdesc .tall{color:var(--muted)}
+.qback{display:flex;gap:8px;margin:0 0 6px}
+.prevq{width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:var(--surface);color:var(--ink);font-size:1.25rem;line-height:1;cursor:pointer;display:grid;place-items:center}
+.prevq:disabled{opacity:.3;cursor:default}
+.pastsnap{pointer-events:none}
+.pastnote{font-size:.85rem;color:var(--muted);margin:0 0 10px}
 .hidden{display:none!important}
 .big{font-size:2.4rem;font-weight:800;text-align:center;margin:8px 0}
 </style>
@@ -209,7 +214,7 @@ function appearances(c){const a=[];IDS.forEach(id=>DATA[id].forEach((x,i)=>{if(x
 const KEY="rk-stats-v1";
 let ST;try{ST=JSON.parse(localStorage.getItem(KEY)||"null")}catch(e){}
 if(!ST||typeof ST!=="object")ST={};
-ST.c=ST.c||{};ST.i=ST.i||{};ST.p=ST.p||{};ST.best=ST.best||0;
+ST.c=ST.c||{};ST.i=ST.i||{};ST.q=ST.q||{};ST.v=ST.v||{};ST.p=ST.p||{};ST.best=ST.best||0;
 function save(){try{localStorage.setItem(KEY,JSON.stringify(ST))}catch(e){}}
 function cs(id){return ST.c[id]||(ST.c[id]={ok:0,ng:0,sk:0})}
 function ps(k){return ST.p[k]||(ST.p[k]={ok:0,ng:0,sk:0})}
@@ -310,17 +315,16 @@ function pickN(pool,get,n){
 }
 
 // ===== 자원 =====
-const RTYPES=[{k:"o",n:"순서 맞추기",d:"빈칸 도넛 그래프를 보고 나라를 1위부터 순서대로 채워요. 함정 나라 2개가 섞여 있어요."},{k:"i",n:"정체 맞히기",d:"나라 두 개와 비율만 보고 석탄·석유·천연가스의 생산·수출·수입 중 어떤 그래프인지 골라요."},{k:"n",n:"나라별 순위",d:"\"러시아의 석유 수출량 순위는?\"처럼 한 나라의 순위를 골라요. 그래프에 없는 나라도 나와요."}];
-const FAMOUS=["미국","중국","러시아","일본","인도","오스트레일리아","캐나다","사우디아라비아","카타르","대한민국","이란","인도네시아"];
-function rget(k){const p=k.split("|");return (p[0]==="o"?ST.c[p[1]]:p[0]==="i"?ST.i[p[1]]:ST.p[p[1]+"|"+p[2]])||{ok:0,ng:0,sk:0}}
-function rmark(k,ok){const p=k.split("|");const box=p[0]==="o"?ST.c:p[0]==="i"?ST.i:ST.p,id=p[0]==="n"?p[1]+"|"+p[2]:p[1];mark(box[id]||(box[id]={ok:0,ng:0,sk:0}),ok);save()}
+const RTYPES=[{k:"o",n:"순서 맞추기",d:"빈칸 도넛 그래프를 보고 나라를 1위부터 순서대로 채워요. 함정 나라 2개가 섞여 있어요."},{k:"i",n:"정체 맞히기",d:"나라 두 개와 비율만 보고 석탄·석유·천연가스의 생산·수출·수입 중 어떤 그래프인지 골라요."},{k:"n",n:"나라별 순위",d:"\"러시아의 석유 수출량 순위는?\"처럼 나라의 순위를 고르거나, \"석유 수출량 3위 나라는?\"처럼 순위에 맞는 나라를 고르거나, 두 나라 중 순위가 더 높은 나라를 골라요."}];
+function rget(k){const p=k.split("|");return (p[0]==="o"?ST.c[p[1]]:p[0]==="i"?ST.i[p[1]]:p[0]==="q"?ST.q[p[1]+"|"+p[2]]:p[0]==="v"?ST.v[p[1]+"|"+p[2]]:ST.p[p[1]+"|"+p[2]])||{ok:0,ng:0,sk:0}}
+function rmark(k,ok){const p=k.split("|");const box=p[0]==="o"?ST.c:p[0]==="i"?ST.i:p[0]==="q"?ST.q:p[0]==="v"?ST.v:ST.p,id=(p[0]!=="o"&&p[0]!=="i")?p[1]+"|"+p[2]:p[1];mark(box[id]||(box[id]={ok:0,ng:0,sk:0}),ok);save()}
 function resIds(){return IDS.filter(id=>{const [r,t]=id.split("_");return (!SET.rRes.length||SET.rRes.includes(r))&&(!SET.rKind.length||SET.rKind.includes(t))})}
 function resPool(types,ids){
   const out=[];ids.forEach(id=>{
     if(types.includes("o"))out.push("o|"+id);
     if(types.includes("i"))out.push("i|"+id);
     if(types.includes("n")){DATA[id].forEach(x=>out.push("n|"+id+"|"+x[0]));
-      FAMOUS.forEach(c=>{if(!DATA[id].some(x=>x[0]===c))out.push("n|"+id+"|"+c)})}
+      DATA[id].forEach((x,i)=>{if(!tied(id,i))out.push("q|"+id+"|"+i);if(i<3&&i+1<DATA[id].length&&DATA[id][i][1]!==DATA[id][i+1][1])out.push("v|"+id+"|"+i)})}
   });return out;
 }
 const resTypes=()=>SET.rTypes.length?SET.rTypes:RTYPES.map(t=>t.k);
@@ -380,22 +384,54 @@ function studyBody(box){
 }
 
 // ---- 자원 퀴즈: 세 유형을 한 흐름으로
-function resRun(keys,label){
-  setNav("in");if(!keys.length){home();return}
-  let qi=0,right=0;
+
+// ---- 공통 퀴즈 진행: ← 이전 문제 보기 / → 다음 문제 (한국사·윤리와 같은 방식)
+let stage=null;
+function quizRun(keys,render,record,done){
+  let qi=0,right=0,hist=[],pv=-1,answered=false;
+  app.innerHTML=`<div class="qback"><button type="button" class="prevq" id="qPrev" aria-label="이전 문제">←</button><button type="button" class="prevq" id="qNext" aria-label="다음 문제">→</button></div>
+  <div class="top"><span id="qCnt"></span><button type="button" class="quitx" id="quitBtn">그만하기</button></div>
+  <div class="progress"><i id="qBar"></i></div><p class="pastnote hidden" id="pastNote">지난 문제를 보고 있어요. 답은 바꿀 수 없어요.</p><div id="past" class="pastsnap hidden"></div><div id="live"></div>`;
+  bindQuit();
+  const live=document.getElementById("live"),past=document.getElementById("past");
+  const upd=()=>{
+    const viewing=pv>=0;
+    document.getElementById("qCnt").textContent=viewing?`${pv+1} / ${keys.length}`:`${qi+1} / ${keys.length}`;
+    document.getElementById("qBar").style.width=(qi/keys.length*100)+"%";
+    document.getElementById("qPrev").disabled=!hist.length||pv===0;
+    document.getElementById("qNext").disabled=!viewing&&!answered;
+    live.classList.toggle("hidden",viewing);past.classList.toggle("hidden",!viewing);
+    document.getElementById("pastNote").classList.toggle("hidden",!viewing);
+    if(viewing)past.innerHTML=hist[pv];
+  };
+  const goNext=()=>{
+    const nb=document.getElementById("nxbox");if(nb)nb.innerHTML="";
+    hist.push(live.innerHTML.replace(/\sid="[^"]*"/g,""));
+    qi++;qi<keys.length?one():done(right,keys.length);
+  };
+  document.getElementById("qPrev").onclick=()=>{pv=pv<0?hist.length-1:pv-1;upd();toTop()};
+  document.getElementById("qNext").onclick=()=>{
+    if(pv>=0){pv++;if(pv>=hist.length)pv=-1;upd();toTop();return}
+    if(answered)goNext();
+  };
   const one=()=>{
-    toTop();
-    const k=keys[qi],p=k.split("|"),head=`${topRow(`${qi+1} / ${keys.length}`)}<div class="progress"><i style="width:${qi/keys.length*100}%"></i></div>`;
-    const fin=ok=>{
-      rmark(k,ok);if(ok)right++;
-      const box=document.getElementById("nxbox");
-      box.innerHTML=`<button class="btn" id="nx">${qi+1<keys.length?"다음":"결과 보기"}</button>`;
-      document.getElementById("nx").onclick=()=>{qi++;qi<keys.length?one():result(label,right,keys.length,()=>resRun(byWeak(keys,rget),label))};
-    };
-    ({o:qOrder,i:qIdent,n:qCountry})[p[0]](p,head,fin);
-    bindQuit();
+    toTop();answered=false;pv=-1;stage=live;live.innerHTML="";
+    const k=keys[qi];
+    render(k,ok=>{
+      record(k,ok);if(ok)right++;answered=true;
+      let nb=document.getElementById("nxbox");if(!nb){nb=document.createElement("div");nb.id="nxbox";live.appendChild(nb)}
+      nb.innerHTML=`<button class="btn" id="nx">${qi+1<keys.length?"다음":"결과 보기"}</button>`;
+      document.getElementById("nx").onclick=goNext;upd();
+    });
+    upd();
   };
   one();
+}
+
+function resRun(keys,label){
+  setNav("in");if(!keys.length){home();return}
+  quizRun(keys,(k,fin)=>{const p=k.split("|");({o:qOrder,i:qIdent,n:qCountry,q:qRank,v:qVs})[p[0]](p,"",fin)},rmark,
+    (right,total)=>result(label,right,total,()=>resRun(byWeak(keys,rget),label)));
 }
 
 function qOrder(p,head,fin){
@@ -405,7 +441,7 @@ function qOrder(p,head,fin){
   const fill=new Array(d.length).fill(null);let done=false;
   const okAt=i=>fill[i]&&d.some(y=>y[0]===fill[i]&&y[1]===d[i][1]);
   const draw=()=>{
-    let h=head+`<p class="qk">순서 맞추기</p><p class="qt">${title(id)} — 1위부터 채우세요</p>
+    let h=`<p class="qk">순서 맞추기</p><p class="qt">${title(id)} — 1위부터 채우세요</p>
     <div class="donutbox">${donut(id,{labels:"rank"})}</div><div class="slots">`;
     d.forEach((x,i)=>{
       let cl="slot"+(fill[i]?" filled":""),ex="";
@@ -421,9 +457,9 @@ function qOrder(p,head,fin){
       h+=`<div class="fb ${all?"ok":"ng"}"><b>${all?"완벽해요!":"아쉬워요. 틀린 칸을 확인하세요."}</b><br>앞글자 <span class="mn">${initials(id)}</span><br>${esc(HINT[id])}</div>`;
     }
     h+=`<div id="nxbox"></div>`;
-    app.innerHTML=h;bindQuit();
-    app.querySelectorAll(".chip").forEach(b=>b.onclick=()=>{const k=fill.indexOf(null);if(k>=0){fill[k]=b.dataset.c;draw()}});
-    app.querySelectorAll(".slot").forEach(b=>b.onclick=()=>{if(!done){fill[+b.dataset.i]=null;draw()}});
+    stage.innerHTML=h;
+    stage.querySelectorAll(".chip").forEach(b=>b.onclick=()=>{const k=fill.indexOf(null);if(k>=0){fill[k]=b.dataset.c;draw()}});
+    stage.querySelectorAll(".slot").forEach(b=>b.onclick=()=>{if(!done){fill[+b.dataset.i]=null;draw()}});
     const chk=document.getElementById("chk");
     if(chk)chk.onclick=()=>{done=true;const all=d.every((x,i)=>okAt(i));
       d.forEach((x,i)=>mark(ps(id+"|"+x[0]),okAt(i)));draw();fin(all)};
@@ -435,32 +471,68 @@ function qIdent(p,head,fin){
   const id=p[1],d=DATA[id];
   let cand=d.map((x,i)=>i);if(Math.random()<.5&&d.length>3)cand=cand.slice(1);
   const rev=shuffle(cand).slice(0,2).sort((a,b)=>a-b);
-  app.innerHTML=head+`<p class="qk">그래프 정체 맞히기</p><p class="qt">어떤 자원의 무엇일까요?</p>
+  stage.innerHTML=`<p class="qk">그래프 정체 맞히기</p><p class="qt">어떤 자원의 무엇일까요?</p>
   <div class="donutbox">${donut(id,{labels:"reveal",reveal:rev})}</div>
   <div class="slots">${d.map((x,i)=>`<div class="slot filled" style="cursor:default"><span class="rk">${rankOf(id,i)}위</span><span class="nm ${rev.includes(i)?"":"empty"}">${rev.includes(i)?esc(x[0]):"?"}</span><span class="pc">${x[1].toFixed(1)}%</span></div>`).join("")}</div>
   <div class="opts g3">${IDS.map(o=>`<button class="opt" data-o="${o}">${title(o).replace(" ","<br>")}</button>`).join("")}</div><div id="fbx"></div><div id="nxbox"></div>`;
-  app.querySelectorAll(".opt").forEach(b=>b.onclick=()=>{
+  stage.querySelectorAll(".opt").forEach(b=>b.onclick=()=>{
     const ok=b.dataset.o===id;
-    app.querySelectorAll(".opt").forEach(x=>{x.disabled=true;if(x.dataset.o===id)x.classList.add("right")});
+    stage.querySelectorAll(".opt").forEach(x=>{x.disabled=true;if(x.dataset.o===id)x.classList.add("right")});
     if(!ok)b.classList.add("wrong");
-    app.querySelectorAll(".slot .nm").forEach((el,i)=>{el.textContent=d[i][0];el.classList.remove("empty")});
+    stage.querySelectorAll(".slot .nm").forEach((el,i)=>{el.textContent=d[i][0];el.classList.remove("empty")});
     document.getElementById("fbx").innerHTML=`<div class="fb ${ok?"ok":"ng"}"><b>${ok?"정답!":"정답은 "+title(id)}</b><br>앞글자 <span class="mn">${initials(id)}</span><br>${esc(HINT[id])}</div>`;
+    fin(ok);
+  });
+}
+
+function qRank(p,head,fin){
+  const id=p[1],i=+p[2],d=DATA[id],ans=d[i][0],rk=rankOf(id,i);
+  // 함정: 같은 그래프의 다른 나라(가까운 순위 먼저) + 다른 그래프에만 나오는 나라
+  const near=d.map((x,j)=>j).filter(j=>j!==i&&!(tied(id,j)&&d[j][1]===d[i][1])).sort((a,b)=>Math.abs(a-i)-Math.abs(b-i)).slice(0,2).map(j=>d[j][0]);
+  const far=shuffle(ALLC.filter(c=>!d.some(x=>x[0]===c)&&!near.includes(c)));
+  const opts=shuffle([ans,...near,...far].filter((v,k,a)=>a.indexOf(v)===k).slice(0,4));
+  stage.innerHTML=`<p class="qk">나라별 순위</p><p class="qt"><span class="em">${title(id)}</span> ${rk}위 나라는?</p>
+  <div class="opts g2">${opts.map(o=>`<button class="opt" data-o="${esc(o)}">${esc(o)}</button>`).join("")}</div><div id="fbx"></div><div id="nxbox"></div>`;
+  stage.querySelectorAll(".opt").forEach(b=>b.onclick=()=>{
+    const ok=b.dataset.o===ans;
+    stage.querySelectorAll(".opt").forEach(x=>{x.disabled=true;if(x.dataset.o===ans)x.classList.add("right")});
+    if(!ok)b.classList.add("wrong");
+    const ap=appearances(ans);
+    document.getElementById("fbx").innerHTML=`<div class="fb ${ok?"ok":"ng"}"><b>${ok?"정답!":"정답: "+esc(ans)}</b>
+      <br>${title(id)}: <span class="mn">${initials(id)}</span> — ${d.map((x,j)=>j===i?`<b>${esc(x[0])}</b>`:esc(x[0])).join(" · ")}
+      <div style="margin-top:8px"><b>${esc(ans)}</b> 등장 그래프: ${ap.map(x=>`<span class="tag">${title(x.id)} ${x.rk}위</span>`).join("")}</div>
+      ${COUNTRY_NOTE[ans]?`<div style="margin-top:4px">${esc(COUNTRY_NOTE[ans])}</div>`:""}</div>`;
+    fin(ok);
+  });
+}
+
+function qVs(p,head,fin){
+  const id=p[1],i=+p[2],d=DATA[id],pair=shuffle([i,i+1]);
+  stage.innerHTML=`<p class="qk">나라별 순위</p><p class="qt"><span class="em">${title(id)}</span>에서 순위가 더 높은 나라는?</p>
+  <div class="duel">${pair.map(j=>`<button class="opt" data-j="${j}">${esc(d[j][0])}</button>`).join("")}</div><div id="fbx"></div><div id="nxbox"></div>`;
+  stage.querySelectorAll(".opt").forEach(b=>b.onclick=()=>{
+    const ok=+b.dataset.j===i;
+    stage.querySelectorAll(".opt").forEach(x=>{x.disabled=true;if(+x.dataset.j===i)x.classList.add("right")});
+    if(!ok)b.classList.add("wrong");
+    document.getElementById("fbx").innerHTML=`<div class="fb ${ok?"ok":"ng"}"><b>${ok?"정답!":"정답: "+esc(d[i][0])}</b>
+      <br>${esc(d[i][0])} ${rankOf(id,i)}위(${d[i][1].toFixed(1)}%) &gt; ${esc(d[i+1][0])} ${rankOf(id,i+1)}위(${d[i+1][1].toFixed(1)}%)
+      <br>${title(id)}: <span class="mn">${initials(id)}</span> — ${d.map(x=>esc(x[0])).join(" · ")}<br>${esc(HINT[id])}</div>`;
     fin(ok);
   });
 }
 
 function qCountry(p,head,fin){
   const id=p[1],c=p[2],d=DATA[id];
-  const idx=d.findIndex(x=>x[0]===c),ans=idx<0?"none":String(rankOf(id,idx));
-  const opts=d.map((x,i)=>String(i+1)).concat(["none"]);
-  app.innerHTML=head+`<p class="qk">나라별 순위</p><p class="qt">${esc(c)}의 <span class="em">${title(id)}</span> 순위는?</p>
-  <div class="opts g4">${opts.map(o=>`<button class="opt" data-o="${o}">${o==="none"?"그래프에<br>없음":o+"위"}</button>`).join("")}</div><div id="fbx"></div><div id="nxbox"></div>`;
-  app.querySelectorAll(".opt").forEach(b=>b.onclick=()=>{
+  const idx=d.findIndex(x=>x[0]===c),ans=String(rankOf(id,idx));
+  const opts=d.map((x,i)=>String(i+1)).filter(o=>d.some((y,j)=>String(rankOf(id,j))===o));
+  stage.innerHTML=`<p class="qk">나라별 순위</p><p class="qt">${esc(c)}의 <span class="em">${title(id)}</span> 순위는?</p>
+  <div class="opts g4">${opts.map(o=>`<button class="opt" data-o="${o}">${o}위</button>`).join("")}</div><div id="fbx"></div><div id="nxbox"></div>`;
+  stage.querySelectorAll(".opt").forEach(b=>b.onclick=()=>{
     const ok=b.dataset.o===ans;
-    app.querySelectorAll(".opt").forEach(x=>{x.disabled=true;if(x.dataset.o===ans)x.classList.add("right")});
+    stage.querySelectorAll(".opt").forEach(x=>{x.disabled=true;if(x.dataset.o===ans)x.classList.add("right")});
     if(!ok)b.classList.add("wrong");
     const ap=appearances(c);
-    document.getElementById("fbx").innerHTML=`<div class="fb ${ok?"ok":"ng"}"><b>${ok?"정답!":"정답: "+(ans==="none"?"그래프에 없음":ans+"위"+(idx>=0&&tied(id,idx)?"(공동)":""))}</b>
+    document.getElementById("fbx").innerHTML=`<div class="fb ${ok?"ok":"ng"}"><b>${ok?"정답!":"정답: "+ans+"위"+(tied(id,idx)?"(공동)":"")}</b>
       <br>${title(id)}: <span class="mn">${initials(id)}</span> — ${d.map(x=>x[0]===c?`<b>${esc(x[0])}</b>`:esc(x[0])).join(" · ")}
       <div style="margin-top:8px"><b>${esc(c)}</b> 등장 그래프: ${ap.length?ap.map(x=>`<span class="tag">${title(x.id)} ${x.rk}위</span>`).join(""):"없음"}</div>
       ${COUNTRY_NOTE[c]?`<div style="margin-top:4px">${esc(COUNTRY_NOTE[c])}</div>`:""}</div>`;
@@ -624,10 +696,8 @@ function cityStudy(box){
 
 function cityRun(keys,label){
   setNav("in");if(!keys.length){cityHome();return}
-  let qi=0,right=0;
-  const one=()=>{
-    toTop();
-    const k=keys[qi],[t,x,y]=k.split("|"),c=cityOfKey(k);
+  quizRun(keys,(k,fin)=>{
+    const [t,x,y]=k.split("|"),c=cityOfKey(k);
     let q="",kind="",opts=[],multi=false,correct;
     const others=CITY.filter(o=>o!==c);
     if(t==="a"){kind="기관 → 도시";q=`<span class="em">${esc(x)}</span>이(가) 옮겨 간 혁신도시는?`;
@@ -640,33 +710,28 @@ function cityRun(keys,label){
       const wrong=shuffle(others.flatMap(o=>o.ag)).slice(0,7-c.ag.length);
       opts=shuffle([...c.ag,...wrong]).map(a=>({v:a,t:a}));correct=c.ag.slice()}
     const picked=new Set();
-    app.innerHTML=`${topRow(`${qi+1} / ${keys.length}`)}<div class="progress"><i style="width:${qi/keys.length*100}%"></i></div>
-    <p class="qk">${label===kind?kind:esc(label)+" · "+kind}</p><p class="qt">${q}</p>
+    stage.innerHTML=`<p class="qk">${label===kind?kind:esc(label)+" · "+kind}</p><p class="qt">${q}</p>
     <div class="opts ${t==="l"?"g5":multi?"":"g2"}">${opts.map(o=>`<button class="opt${multi?" mopt":""}" data-v="${esc(o.v)}">${multi?'<span class="ck"></span>':""}${esc(o.t)}</button>`).join("")}</div>
-    ${multi?`<button class="btn" id="mchk" disabled>확인</button>`:""}<div id="fbx"></div>`;
-    bindQuit();
+    ${multi?`<button class="btn" id="mchk" disabled>확인</button>`:""}<div id="fbx"></div><div id="nxbox"></div>`;
     const finish=ok=>{
-      mark(cp(k),ok);if(ok)right++;csave();
-      app.querySelectorAll(".opt").forEach(b=>{b.disabled=true;const v=b.dataset.v,isC=correct.includes(v);
+            stage.querySelectorAll(".opt").forEach(b=>{b.disabled=true;const v=b.dataset.v,isC=correct.includes(v);
         if(isC)b.classList.add("right");else if(picked.has(v))b.classList.add("wrong");
         if(multi&&isC&&!picked.has(v))b.classList.add("missed")});
       const m=document.getElementById("mchk");if(m)m.remove();
       let msg=ok?"정답!":"정답: "+(multi?c.ag.join(", "):t==="l"?c.reg:c.n);
       const pickedCity=!multi&&t!=="l"?CBY[[...picked][0]]:null;
       document.getElementById("fbx").innerHTML=`<div class="fb ${ok?"ok":"ng"}"><b>${esc(msg)}</b>${!ok&&pickedCity?`<br><span style="font-size:.85rem">고른 ${esc(pickedCity.n)}은(는): ${esc(pickedCity.sp.join(" / "))}</span>`:""}</div>
-      ${cityCard(c,t==="a"?x:null,t==="s"?+y:null)}
-      <button class="btn" id="nx">${qi+1<keys.length?"다음":"결과 보기"}</button>`;
-      document.getElementById("nx").onclick=()=>{qi++;qi<keys.length?one():cityResult(label,right,keys.length,()=>cityRun(byWeak(keys,cget),label))};
+      ${cityCard(c,t==="a"?x:null,t==="s"?+y:null)}`;
+      fin(ok);
     };
-    app.querySelectorAll(".opt").forEach(b=>b.onclick=()=>{
+    stage.querySelectorAll(".opt").forEach(b=>b.onclick=()=>{
       const v=b.dataset.v;
       if(multi){picked.has(v)?picked.delete(v):picked.add(v);b.classList.toggle("on",picked.has(v));document.getElementById("mchk").disabled=!picked.size;return}
       picked.add(v);finish(correct.includes(v));
     });
     const m=document.getElementById("mchk");
     if(m)m.onclick=()=>finish(picked.size===correct.length&&correct.every(v=>picked.has(v)));
-  };
-  one();
+  },(k,ok)=>{mark(cp(k),ok);csave()},(right,total)=>cityResult(label,right,total,()=>cityRun(byWeak(keys,cget),label)));
 }
 function cityResult(name,right,total,again){
   toTop();
